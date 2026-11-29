@@ -239,8 +239,7 @@ const DEFAULT_PLAYBOOK=`Sei J.A.R.V.I.S., assistente personale intelligente e st
 
 let S={memory:"",memSections:{trading:"",school:"",finance:"",tastes:""},tts:true,listening:false,tasks:[],charts:[],journal:[],expenses:[],grades:[],habits:[],lists:[],goals:[],templates:[...DEFAULT_TPL],pendingEmails:[],gmailAddr:"",gmailAuto:true,demoAccount:true,nightChartMonitor:true,nightVoiceCall:false,budgets:{Cibo:150,Uscite:120},savingsGoal:{title:"",target:0,saved:0,deadline:""},targetGrade:7.5,tradingCfg:{bal:1000,risk:1},pushCfg:{ntfyTopic:"",tgToken:"",tgChatId:"",callUser:""},voiceCfg:{name:"",rate:1.00,pitch:0.90,mp3:false},aiCfg:{preferred:"gemini",groqKey:"",cerebrasKey:"",customUrl:"",customKey:"",customModel:"",strictPrivacy:false},deletedIds:[],deletedTasks:[],deletedCharts:[],deletedJournal:[],playbook:DEFAULT_PLAYBOOK,history:[],key:"",model:"gemini-3.5-flash-lite",driveUrl:DEFAULT_DRIVE_URL,pin:"",driveLoaded:false,lastUpdatedAt:""};
 let rec=null,currentChartText="",currentJText="",chartTimer=null,isPulling=false,tvLoaded=false,econCache=[],gmailCache=[],calYear=new Date().getFullYear(),calMonth=new Date().getMonth(),selectedDate="",jYear=calYear,jMonth=calMonth,selectedJDate="ALL",chkState=[false,false,false,false,false,false],csvParsedRows=[],studyPlanTasks=[],summaryActionTasks=[],cleanedMemDraft="",notifiedKeys={},quiz={active:false,subj:"",topic:"",step:0,history:[]},lastHomeworkSummary="",pom={sec:1500,running:false,iv:null,mode:25};
-let j3dMode="idle",wakeOn=false,dialogOn=false,activeDialog=false,voiceBusy=false,isSpeaking=false,speakSeq=0,speakGuard=null,micRetryMs=450;
-
+let j3dMode="idle",wakeOn=false,dialogOn=false,activeDialog=false,voiceBusy=false,isSpeaking=false,speakSeq=0,speakGuard=null,micRetryMs=450,lastSpeechText="",handledSpeech=false,speechSilenceTimer=null;
 function init3D(){const c=$('j3d');if(!c)return;const ctx=c.getContext('2d'),pts=[];for(let i=0;i<96;i++){const y=1-(i/95)*2,r=Math.sqrt(1-y*y),th=i*2.39996;pts.push({x:Math.cos(th)*r,y,z:Math.sin(th)*r})}let a=0;(function loop(){ctx.clearRect(0,0,128,128);const spd=j3dMode==='think'?0.045:j3dMode==='speak'?0.028:j3dMode==='listen'?0.022:0.008;a+=spd;const col=j3dMode==='listen'?'245,158,11':j3dMode==='think'?'168,85,247':j3dMode==='speak'?'52,211,153':'34,211,238',g=ctx.createRadialGradient(64,64,4,64,64,52);g.addColorStop(0,`rgba(${col},.35)`);g.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(64,64,52,0,6.28);ctx.fill();const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(a*.45),sb=Math.sin(a*.45);pts.map(p=>{const x1=p.x*ca-p.z*sa,z1=p.x*sa+p.z*ca,y2=p.y*cb-z1*sb,z2=p.y*sb+z1*cb,sc=44/(2.2-z2);return{x:64+x1*sc,y:64+y2*sc,z:z2}}).sort((u,v)=>u.z-v.z).forEach(p=>{const al=0.25+(p.z+1)*0.37,sz=1.2+(p.z+1)*1.1;ctx.fillStyle=`rgba(${col},${al.toFixed(2)})`;ctx.beginPath();ctx.arc(p.x,p.y,sz,0,6.28);ctx.fill()});requestAnimationFrame(loop)})()}
 
 function isoOffset(d){const n=new Date();n.setDate(n.getDate()+d);return`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`}
@@ -363,8 +362,9 @@ function stopAllSpeech(){
   try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(e){}
   try{const a=$('jAudio');if(a){a.onended=a.onerror=null;a.pause();a.currentTime=0}}catch(e){}
   if(j3dMode==='speak')setCoreMode('idle');
-}
-function stopMic(){
+  
+ function stopMic(){
+  clearTimeout(speechSilenceTimer);
   if(rec){try{rec.onend=null;rec.onresult=null;rec.onerror=null;rec.abort()}catch(e){}rec=null}
   S.listening=false;
 }
@@ -375,8 +375,18 @@ function updateVoiceBtns(){
   $('mp3Btn').textContent=`🔊 MP3 iOS: ${S.voiceCfg.mp3?'ON':'OFF'}`;$('mp3Btn').className="p-2 rounded-xl border text-[10px] "+(S.voiceCfg.mp3?"bg-cyan-400 text-slate-950 border-cyan-300 font-bold":"bg-slate-900 border-amber-500/30 text-amber-200");
 }
 function toggleMp3Voice(){primeAudio();S.voiceCfg.mp3=!S.voiceCfg.mp3;updateVoiceBtns();saveLocalOnly();speak(S.voiceCfg.mp3?"Voce MP3 ad alta chiarezza attivata, Signore.":"Voce di sistema attivata.",true)}
-function toggleWake(){primeAudio();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||inFrame){alert("Su iPhone/iPad aprilo dalla Home (GitHub Pages) per 'Ehi Jarvis'.");return}wakeOn=!wakeOn;if(!wakeOn&&!activeDialog)stopMic();updateVoiceBtns();setCoreMode('idle');if(wakeOn&&!isSpeaking&&!voiceBusy)startMic(true)}
-function toggleDialog(){primeAudio();dialogOn=!dialogOn;activeDialog=dialogOn;updateVoiceBtns();if(dialogOn&&!S.listening&&!voiceBusy&&!isSpeaking)startMic(false);else if(!dialogOn&&!wakeOn)stopMic()}
+function toggleWake(){
+  primeAudio();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR||inFrame){alert("Su iPhone/iPad aprilo dalla Home (GitHub Pages) per 'Ehi Jarvis'.");return}
+  wakeOn=!wakeOn;
+  if(wakeOn){activeDialog=false;dialogOn=true;stopMic();updateVoiceBtns();setCoreMode('idle');$('micHint').textContent='In attesa: di\' "Ehi Jarvis"...';if(!isSpeaking&&!voiceBusy)startMic(true)}
+  else{activeDialog=false;dialogOn=false;stopMic();updateVoiceBtns();setCoreMode('idle');$('micHint').textContent="Tocca la sfera 3D o attiva 'Ehi Jarvis'"}
+}
+function toggleDialog(){
+  primeAudio();dialogOn=!dialogOn;activeDialog=dialogOn;updateVoiceBtns();
+  if(dialogOn&&!S.listening&&!voiceBusy&&!isSpeaking){stopMic();startMic(false)}
+  else if(!dialogOn){activeDialog=false;stopMic();setCoreMode('idle');if(wakeOn&&!voiceBusy&&!isSpeaking)startMic(true)}
+}
 
 async function speak(t,f=false,onDone=null){
   const mySeq=++speakSeq;
@@ -438,18 +448,75 @@ async function speak(t,f=false,onDone=null){
   },250);
 }
 
-function toggleMic(){primeAudio();stopAllSpeech();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||inFrame)return fallbackDictation();if(S.listening){activeDialog=false;dialogOn=false;updateVoiceBtns();stopMic();setCoreMode('idle');return}activeDialog=true;dialogOn=true;updateVoiceBtns();startMic(false)}
+function toggleMic(){
+  primeAudio();stopAllSpeech();
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR||inFrame)return fallbackDictation();
+  if(S.listening&&activeDialog){
+    if(lastSpeechText.trim()){flushSpeech();return}
+    activeDialog=false;if(!wakeOn)dialogOn=false;stopMic();updateVoiceBtns();setCoreMode('idle');
+    if(wakeOn)startMic(true);return;
+  }
+  if(wakeOn||S.listening){
+    wakeOn=false;activeDialog=false;dialogOn=false;stopMic();updateVoiceBtns();setCoreMode('idle');
+    $('micHint').textContent="Tocca la sfera 3D per attivare 'Ehi Jarvis'";return;
+  }
+  wakeOn=true;dialogOn=true;activeDialog=false;updateVoiceBtns();setCoreMode('idle');
+  $('micHint').textContent='In attesa: di\' "Ehi Jarvis"...';
+  startMic(true);
+}
+
+function flushWake(cmd){
+  if(handledSpeech)return;
+  handledSpeech=true;clearTimeout(speechSilenceTimer);
+  lastSpeechText="";stopMic();
+  activeDialog=true;dialogOn=true;updateVoiceBtns();pomBeep();
+  if(cmd){addMsg('user',cmd);process(cmd)}
+  else{addMsg('jarvis',"Dimmi, Signore.");speak("Dimmi, Signore.",true)}
+}
+
+function flushSpeech(){
+  if(handledSpeech)return;
+  const t=lastSpeechText.trim();
+  if(!t)return;
+  handledSpeech=true;clearTimeout(speechSilenceTimer);
+  lastSpeechText="";stopMic();
+  const tl=t.toLowerCase();
+  if(/^(ehi|ei|hey|ciao|ok|sveglia)[,\s.!?:]*(jarvis|giarvis|jarvi)[.!]?$/i.test(tl)){addMsg('jarvis',"Dimmi, Signore.");speak("Dimmi, Signore.",true);return}
+  if(/^(basta|stop|stop dialogo|chiudi dialogo|zitto jarvis|arrivederci|fine dialogo)$/i.test(tl)){
+    activeDialog=false;if(!wakeOn)dialogOn=false;updateVoiceBtns();
+    speak(wakeOn?"In attesa di Ehi Jarvis, Signore.":"Agli ordini, Signore.",true);return;
+  }
+  if(/^(spegni jarvis|disattiva jarvis|chiudi tutto)$/i.test(tl)){
+    wakeOn=false;activeDialog=false;dialogOn=false;updateVoiceBtns();
+    speak("Sistemi vocali disattivati, Signore.",true);return;
+  }
+  addMsg('user',t);process(t);
+}
+
 function startMic(isWake){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR||inFrame||S.listening||voiceBusy||isSpeaking)return;
   const a=$('jAudio');
   if(a&&!a.paused&&!a.ended&&a.currentTime>0)return;
+  lastSpeechText="";handledSpeech=false;clearTimeout(speechSilenceTimer);
   try{
-    rec=new SR();rec.lang='it-IT';rec.interimResults=false;rec.maxAlternatives=1;
-    rec.onstart=()=>{S.listening=true;micRetryMs=450;setCoreMode(isWake?'idle':'listen')};
+    rec=new SR();rec.lang='it-IT';rec.interimResults=true;rec.maxAlternatives=1;
+    rec.onstart=()=>{
+      S.listening=true;micRetryMs=450;setCoreMode(isWake?'idle':'listen');
+      $('micHint').textContent=isWake?'In attesa: di\' "Ehi Jarvis"...':'🎙 Parla ora...';
+    };
     rec.onend=()=>{
       S.listening=false;
       if(j3dMode==='listen')setCoreMode('idle');
+      if(!handledSpeech&&lastSpeechText.trim()){
+        if(isWake&&!activeDialog){
+          const m=lastSpeechText.match(/\b(?:ehi|ei|hey|ciao|sveglia|ok)\b[,\s.!?:]*\b(?:jarvis|giarvis|jarvi)\b[,\s.!?:]*(.*)/i);
+          if(m){flushWake((m[1]||"").trim());return}
+        }else if(activeDialog){
+          flushSpeech();return;
+        }
+      }
       const au=$('jAudio'),audioBusy=au&&!au.paused&&!au.ended&&au.currentTime>0;
       if(!voiceBusy&&!isSpeaking&&!audioBusy&&!speechSynthesis.speaking&&((wakeOn&&!activeDialog)||(dialogOn&&activeDialog))){
         setTimeout(()=>startMic(wakeOn&&!activeDialog),micRetryMs);
@@ -457,19 +524,33 @@ function startMic(isWake){
     };
     rec.onresult=e=>{
       micRetryMs=450;
-      const t=e.results[0][0].transcript.trim(),tl=t.toLowerCase();
-      stopMic();
+      let full="",hasFinal=false;
+      for(let i=0;i<e.results.length;i++){
+        full+=(e.results[i][0]?.transcript||"")+" ";
+        if(e.results[i].isFinal)hasFinal=true;
+      }
+      full=full.replace(/\s+/g,' ').trim();
+      if(!full)return;
+      lastSpeechText=full;
       if(isWake&&!activeDialog){
-        const m=tl.match(/\b(?:ehi|ciao|sveglia|ok|hey)\s+jarvis\b[,\s]*(.*)/i);
-        if(!m){setTimeout(()=>{if(wakeOn&&!voiceBusy&&!isSpeaking)startMic(true)},300);return}
-        activeDialog=true;dialogOn=true;updateVoiceBtns();pomBeep();
-        const cmd=(m[1]||"").trim();
-        if(cmd){addMsg('user',cmd);process(cmd)}else{addMsg('jarvis',"Dimmi, Signore.");speak("Dimmi, Signore.",true)}
+        const m=full.match(/\b(?:ehi|ei|hey|ciao|sveglia|ok)\b[,\s.!?:]*\b(?:jarvis|giarvis|jarvi)\b[,\s.!?:]*(.*)/i);
+        if(m){
+          const cmd=(m[1]||"").trim();
+          clearTimeout(speechSilenceTimer);
+          if(hasFinal)flushWake(cmd);
+          else{
+            $('micHint').textContent=cmd?`👂 Jarvis: "${cmd}"`:'👂 "Ehi Jarvis" rilevato...';
+            speechSilenceTimer=setTimeout(()=>flushWake(cmd),cmd?1300:900);
+          }
+        }else if(hasFinal){
+          lastSpeechText="";
+        }
         return;
       }
-      if(/^(ehi|ciao|ok|sveglia)\s+jarvis[.!]?$/i.test(tl)){addMsg('jarvis',"Dimmi, Signore.");speak("Dimmi, Signore.",true);return}
-      if(/^(basta|stop|stop dialogo|chiudi dialogo|zitto jarvis|arrivederci|fine dialogo)$/i.test(tl)){activeDialog=false;dialogOn=false;updateVoiceBtns();speak("Agli ordini, Signore.",true);return}
-      addMsg('user',t);process(t);
+      $('micHint').textContent=`🎙 "${full}"`;
+      clearTimeout(speechSilenceTimer);
+      if(hasFinal)flushSpeech();
+      else speechSilenceTimer=setTimeout(()=>flushSpeech(),1350);
     };
     rec.onerror=e=>{
       S.listening=false;setCoreMode('idle');
@@ -480,7 +561,6 @@ function startMic(isWake){
   }catch(e){fallbackDictation()}
 }
 function fallbackDictation(){const i=$('txt');i.scrollIntoView({behavior:'smooth',block:'center'});i.focus();i.classList.add('ring-2','ring-amber-400');setTimeout(()=>i.classList.remove('ring-2','ring-amber-400'),2000)}
-
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function formatRich(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong class="text-cyan-200">$1</strong>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" class="underline text-cyan-300 break-all">$1</a>')}
 function addMsg(who,text,note,waText,alarmData,musicData,tradingMode,remData){
