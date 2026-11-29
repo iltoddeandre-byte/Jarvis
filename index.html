@@ -362,7 +362,7 @@ function stopAllSpeech(){
   try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(e){}
   try{const a=$('jAudio');if(a){a.onended=a.onerror=null;a.pause();a.currentTime=0}}catch(e){}
   if(j3dMode==='speak')setCoreMode('idle');
-  
+}
  function stopMic(){
   clearTimeout(speechSilenceTimer);
   if(rec){try{rec.onend=null;rec.onresult=null;rec.onerror=null;rec.abort()}catch(e){}rec=null}
