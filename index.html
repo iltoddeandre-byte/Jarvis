@@ -1571,16 +1571,26 @@ function renderTradingVideos(){
 
 /* ===== BOT WIN-RATE AUTOMATICO (/winrate) ===== */
 async function checkBotWinRate(force=false,fromChat=false){
-  if(!S.driveUrl){if(fromChat)addMsg('jarvis',"Drive non collegato.");return}
+  if(!S.driveUrl||!S.pin){if(fromChat){addMsg('jarvis',"⚠️ Collega Drive e sblocca con il PIN per verificare il Bot Win Rate.");speak("Collega Drive per verificare il win rate.",true)}return}
   const el=$('botWrBox');if(el&&force)el.textContent="Verifica candele live dei segnali bot in corso...";
+  if(fromChat)$('status').textContent="VERIFICA WIN-RATE BOT...";
   try{
     const r=await driveRequest("bot_winrate",S.pin,{});
     if(r.ok){
       if(Array.isArray(r.signals))S.botSignals=r.signals;
       saveLocalOnly();renderBotWinRate(r);
-      if(fromChat){addMsg('jarvis',r.report||"Nessun segnale ancora registrato.","🎯 Bot Win-Rate");speak(r.report||"Nessun segnale registrato.",true)}
-    }else if(el)el.textContent="Errore: "+(r.error||"");
-  }catch(e){if(el)el.textContent="Errore: "+e.message}
+      const rep=r.report||"Nessun segnale bot ancora registrato.";
+      if(fromChat){addMsg('jarvis',rep,"🎯 Bot Win-Rate");speak(rep,true)}
+    }else{
+      const err="Errore: "+(r.error||"aggiorna il deployment di Code.gs");
+      if(el)el.textContent=err;
+      if(fromChat){addMsg('jarvis',"⚠️ "+err);speak("Errore verifica win rate.",true)}
+    }
+  }catch(e){
+    if(el)el.textContent="Errore: "+e.message;
+    if(fromChat){addMsg('jarvis',"⚠️ Errore Bot Win-Rate: "+e.message);speak("Errore di connessione.",true)}
+  }
+  updateStatus();
 }
 function renderBotWinRate(rOpt=null){
   const el=$('botWrBox');if(!el)return;
@@ -1588,7 +1598,7 @@ function renderBotWinRate(rOpt=null){
   if(!sigs.length){el.textContent="Nessun segnale bot ancora registrato. Appena lo scanner conferma BUY/SELL viene tracciato automaticamente qui.";return}
   const wins=sigs.filter(x=>x.status==='WIN').length,losses=sigs.filter(x=>x.status==='LOSS').length,open=sigs.filter(x=>x.status==='OPEN'||x.status==='PENDING').length,closed=wins+losses;
   const wr=closed?Math.round(wins*100/closed):0;
-  el.innerHTML=`<div class="flex justify-between items-center"><b class="text-emerald-300">Win Rate: ${wr}% (${wins}V / ${losses}P)</b><span class="mono text-[10px] text-sky-300">Aperti/In attesa: ${open}</span></div>`+(wr<45&&closed>=5?'<div class="text-amber-300 text-[11px]">⚠️ Win-Rate sotto il 45%: valuta di aggiornare i video/regole strategia!</div>':'')+sigs.slice(0,5).map(s=>`<div class="text-[11px] flex justify-between border-t border-white/10 pt-1"><span>${s.direction==='BUY'?'🟢':'🔴'} <b>${esc(s.symbol||'XAUUSD')}</b> @${esc(s.entry)} (${esc(s.signalTime||'')})</span><span class="mono ${s.status==='WIN'?'text-emerald-300':s.status==='LOSS'?'text-rose-400':'text-amber-300'}">${esc(s.status)}</span></div>`).join('');
+  el.innerHTML=`<div class="flex justify-between items-center"><b class="text-emerald-300">Win Rate: ${wr}% (${wins}V / ${losses}P)</b><span class="mono text-[10px] text-sky-300">Aperti/In attesa: ${open}</span></div>`+(wr<45&&closed>=5?'<div class="text-amber-300 text-[11px]">⚠️ Win-Rate sotto il 45%: valuta di aggiornare i video/regole strategia!</div>':'')+sigs.slice(0,8).map(s=>`<div class="text-[11px] flex justify-between border-t border-white/10 pt-1"><span>${s.direction==='BUY'?'🟢':'🔴'} <b>${esc(s.symbol||'XAUUSD')}</b> @${esc(s.entry)} (${esc(s.signalTime||'')})</span><span class="mono ${s.status==='WIN'?'text-emerald-300':s.status==='LOSS'?'text-rose-400':'text-amber-300'}">${esc(s.status)}${s.closeTime?' · '+esc(s.closeTime):''}</span></div>`).join('');
 }
 
 /* ===== PROGETTI / SIDE-HUSTLE (PIPELINE RICCHEZZA) ===== */
