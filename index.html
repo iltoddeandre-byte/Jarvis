@@ -1324,7 +1324,7 @@ async function speak(t,f=false,onDone=null){
         const vs=speechSynthesis.getVoices();let v=S.voiceCfg.name?vs.find(x=>x.name===S.voiceCfg.name):null;
         if(!v)v=vs.find(x=>(x.lang||'').startsWith('it')&&/luca|migliorata|premium|enhanced/i.test(x.name))||vs.find(x=>(x.lang||'').startsWith('it'));
         if(v)u.voice=v;
-        let done=false;const end=()=>{if(done)return;done=true;u.onend=u.onerror=null;finish()};
+        let done=false;const end=()=>{if(done)return;done=true;u.onend=u.onerror=null;try{if(speechSynthesis.speaking)speechSynthesis.cancel()}catch(e){}finish()};
         u.onstart=()=>{if(mySeq===speakSeq)setCoreMode('speak')};u.onend=end;u.onerror=end;
         speakGuard=setTimeout(end,Math.max(4000,clean.length*95));speechSynthesis.resume();speechSynthesis.speak(u);
       },90);
@@ -1465,7 +1465,7 @@ function matchTaskQuery(t,rawQ){const q=String(rawQ||"").trim().toLowerCase();if
 
 async function process(text){
   const tl=text.trim();
-  if(/^\/winrate\b/i.test(tl)){await checkBotWinRate(true,true);return}
+  if(/^\/winrate\b/i.test(tl)||(/\b(win\s*rate|winrate)\b/i.test(tl)&&/\bbot\b/i.test(tl))){await checkBotWinRate(true,true);return}
   const alM=tl.match(/^\/alert\s+([A-Za-z0-9:._-]+)\s+(\d+(?:[.,]\d+)?)/i);
   if(alM){await addPriceAlert(alM[1].toUpperCase(),parseFloat(alM[2].replace(',','.')),true);return}
   const ctM=tl.match(/^\/court\s+(.+)/i);
@@ -1511,7 +1511,7 @@ async function process(text){
       $('status').textContent="CREO DOCUMENTO...";
       try{
         const dr=await driveRequest("create_doc",S.pin,{kind:parsed.create_doc.kind||"doc",title:parsed.create_doc.title,prompt:parsed.create_doc.content||text,email:S.gmailAddr,gammaKey:S.aiCfg.gammaKey||""});
-        if(dr.ok){parsed.reply=(parsed.reply||"")+"\n\n📄 **File creato!**\n"+(dr.url?`Link: ${dr.url}`:"")+(dr.pdfUrl?`\nPDF: ${dr.pdfUrl}`:"");notes.push("📄 Doc creato")}
+        if(dr.ok){parsed.reply=(parsed.reply||"")+"\n\n📄 **File creato!**\n"+(dr.url?`Link: ${dr.url}`:"")+(dr.pdfUrl?`\nPDF: ${dr.pdfUrl}`:"");notes.push("📄 Doc creato")}else{notes.push("⚠️ Doc: "+(dr.error||"errore"))}
       }catch(de){notes.push("⚠️ Doc: "+de.message)}
     }
 
@@ -1625,13 +1625,14 @@ function cycleProjectStatus(id){
   renderProjects();syncSave();
 }
 function delProject(id){markDeleted('proj',id);S.projects=S.projects.filter(x=>x.id!==id);renderProjects();syncSave()}
+function courtProject(id){const p=S.projects.find(x=>x.id===id);if(!p)return;tab('hub');hbSub('skills');const t=`Progetto "${p.name}" (${p.status}): costi ${p.cost}€, ore ${p.hours}h, ricavi ${p.rev}€, note: ${p.notes||'nessuna'}`;$('courtTopic').value=t;runCourtSkill(t,false)}
+function sharkProject(id){const p=S.projects.find(x=>x.id===id);if(!p)return;tab('hub');hbSub('skills');const t=`Progetto "${p.name}" (${p.status}): costi ${p.cost}€, ore ${p.hours}h, ricavi ${p.rev}€, note: ${p.notes||'nessuna'}`;$('courtTopic').value=t;runSharkSkill(t,false)}
 function renderProjects(){
   const el=$('projectsList'),totEl=$('projTotalNet');if(!el)return;
   let totNet=0;
   el.innerHTML=S.projects.map(p=>{
     const net=(+p.rev||0)-(+p.cost||0),roiH=p.hours>0?(net/p.hours):0;totNet+=net;
-    const topic=`Progetto "${p.name}" (${p.status}): costi ${p.cost}€, ore ${p.hours}h, ricavi ${p.rev}€, note: ${p.notes||'nessuna'}`;
-    return `<div class="rb space-y-2"><div class="flex justify-between items-center gap-2"><div class="min-w-0"><button type="button" onclick="cycleProjectStatus(${p.id})" class="mono text-[9px] px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 mr-1.5">${esc(p.status)}</button><b class="text-white text-xs">${esc(p.name)}</b></div><span class="mono text-xs font-bold ${net>=0?'text-emerald-300':'text-rose-400'}">${net>=0?'+':''}${net.toFixed(2)}€</span></div><div class="mono text-[10px] text-slate-400 flex justify-between"><span>Ricavi: ${p.rev}€ · Costi: ${p.cost}€ · ${p.hours}h</span><span class="text-amber-300">${p.hours>0?roiH.toFixed(2)+' €/h':'0 €/h'}</span></div>${p.notes?`<p class="text-[11px] text-slate-300">${esc(p.notes)}</p>`:''}<div class="flex flex-wrap gap-1.5 pt-1"><button type="button" onclick="updateProjectRev(${p.id})" class="px-2.5 py-1 rounded-full bg-white/10 text-[10px]">✏️ Aggiorna</button><button type="button" onclick="tab('hub');hbSub('skills');runCourtSkill('${esc(topic.replace(/'/g,""))}')" class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 text-[10px]">⚖️ Valida /court</button><button type="button" onclick="tab('hub');hbSub('skills');runSharkSkill('${esc(topic.replace(/'/g,""))}')" class="px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-200 text-[10px]">🦈 Pitch /shark</button><button type="button" onclick="delProject(${p.id})" class="ml-auto text-slate-500 text-xs px-1">✕</button></div></div>`;
+    return `<div class="rb space-y-2"><div class="flex justify-between items-center gap-2"><div class="min-w-0"><button type="button" onclick="cycleProjectStatus(${p.id})" class="mono text-[9px] px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 mr-1.5">${esc(p.status)}</button><b class="text-white text-xs">${esc(p.name)}</b></div><span class="mono text-xs font-bold ${net>=0?'text-emerald-300':'text-rose-400'}">${net>=0?'+':''}${net.toFixed(2)}€</span></div><div class="mono text-[10px] text-slate-400 flex justify-between"><span>Ricavi: ${p.rev}€ · Costi: ${p.cost}€ · ${p.hours}h</span><span class="text-amber-300">${p.hours>0?roiH.toFixed(2)+' €/h':'0 €/h'}</span></div>${p.notes?`<p class="text-[11px] text-slate-300">${esc(p.notes)}</p>`:''}<div class="flex flex-wrap gap-1.5 pt-1"><button type="button" onclick="updateProjectRev(${p.id})" class="px-2.5 py-1 rounded-full bg-white/10 text-[10px]">✏️ Aggiorna</button><button type="button" onclick="courtProject(${p.id})" class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 text-[10px]">⚖️ Valida /court</button><button type="button" onclick="sharkProject(${p.id})" class="px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-200 text-[10px]">🦈 Pitch /shark</button><button type="button" onclick="delProject(${p.id})" class="ml-auto text-slate-500 text-xs px-1">✕</button></div></div>`;
   }).join('')||'<p class="text-xs text-slate-400">Nessun progetto nella Pipeline Ricchezza. Aggiungine uno e validalo con /court!</p>';
   if(totEl){totEl.textContent=`${totNet>=0?'+':''}${totNet.toFixed(2)} €`;totEl.className=`mono text-xs font-bold ${totNet>=0?'text-emerald-300':'text-rose-400'}`}
 }
