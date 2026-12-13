@@ -15,7 +15,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* HOLO: Design System HOLO-GLASS (Iron Man HUD + iOS Liquid Glass) */
+/* HOLO: Design System HOLO-GLASS v14 (Brain-First HUD + iOS Liquid Glass) */
 :root{
   --bg:#050810;--s1:rgba(255,255,255,.045);--s2:rgba(255,255,255,.085);
   --line:rgba(160,220,255,.17);--tx:#e8eefc;--mut:#7d8aa8;
@@ -78,7 +78,7 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
     linear-gradient(to left,rgba(143,227,255,.22) 8px,transparent 8px) 100% 0/100% 1px no-repeat,
     linear-gradient(to right,rgba(143,227,255,.18) 8px,transparent 8px) 0 100%/100% 1px no-repeat,
     linear-gradient(to left,rgba(143,227,255,.18) 8px,transparent 8px) 100% 100%/100% 1px no-repeat;
-  opacity:.45;
+  opacity:.42;
 }
 .amber{border-color:rgba(255,180,84,.34)!important;border-top-color:rgba(255,214,140,.44)!important;background:linear-gradient(155deg,rgba(255,180,84,.085),rgba(255,255,255,.02))!important}
 .hud-wallet{
@@ -98,11 +98,23 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
   position:relative;overflow:hidden;
   background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
   border:1px solid var(--line);border-top-color:rgba(255,255,255,.22);border-bottom-color:rgba(3,6,14,.8);
-  border-radius:20px;padding:11px 12px;min-width:0;backdrop-filter:blur(18px);
+  border-radius:20px;padding:10px 11px;min-width:0;backdrop-filter:blur(18px);
 }
-.tile b{display:block;font-size:12.5px;font-weight:600;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile b{display:block;font-size:12px;font-weight:600;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp{padding:7px 13px;border-radius:9999px;font-size:11.5px;font-weight:500;color:var(--mut);border:1px solid var(--line);background:var(--s1);white-space:nowrap;min-height:36px}
 .sp.on{background:rgba(143,227,255,.16);color:var(--ice);border-color:rgba(143,227,255,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+
+/* HOLO: Barra Ask in basso stile mockup + Pill Invia */
+.ask-bar{
+  background:linear-gradient(155deg,rgba(14,22,40,.78),rgba(8,13,25,.88));
+  border:1px solid rgba(160,220,255,.22);border-top-color:rgba(255,255,255,.24);
+  border-radius:9999px;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:0 16px 36px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.15);
+}
+.ask-send{
+  background:linear-gradient(135deg,#99e6ff,#fde68a);color:#04101a;
+  box-shadow:0 6px 20px rgba(143,227,255,.25);
+}
 
 /* HOLO: Tab bar flottante + gocciolina liquida */
 .nav-wrap{position:relative;z-index:20;margin:0 10px 8px;border-radius:26px;border:1px solid rgba(160,220,255,.2);border-top-color:rgba(255,255,255,.26);background:rgba(8,14,28,.76);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);box-shadow:0 14px 34px rgba(0,0,0,.65)}
@@ -117,7 +129,7 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 #brainCard.think{border-color:rgba(255,180,84,.48)}
 #nodeCard{background:linear-gradient(155deg,rgba(12,20,38,.92),rgba(8,14,26,.95));border:1px solid rgba(160,220,255,.28);border-top-color:rgba(255,255,255,.3);border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(28px)}
 
-/* HOLO: HUD Waveform & Scanline + Heatmap + Spring animazioni */
+/* HOLO: HUD Scanline + Sheet + Heatmap + Spring */
 .holo-scan{position:relative;overflow:hidden}
 .holo-scan::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(143,227,255,.025) 3px 4px)}
 .sheet-panel{transform:translateY(105%);transition:transform .36s cubic-bezier(.22,1,.36,1)}
@@ -135,7 +147,7 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 <body class="hud env-night flex flex-col">
 <audio id="jAudio" playsinline class="hidden"></audio>
 
-<!-- LOCK (2 STEP: EMAIL -> PIN + SESSION TOKEN HMAC + REVOCA JTI) -->
+<!-- LOCK (2 STEP: EMAIL -> PIN + REVOCA JTI) -->
 <div id="lock" class="fixed inset-0 bg-[#050810]/96 z-50 flex items-center justify-center p-5 overflow-y-auto backdrop-blur-2xl">
   <form id="lockForm" class="card p-6 max-w-sm w-full space-y-3.5 text-center tab-anim">
     <div class="mx-auto w-20 h-20 rounded-full bg-[#8fe3ff]/10 border border-[#8fe3ff]/30 flex items-center justify-center shadow-[0_0_36px_rgba(143,227,255,.25)]">
@@ -143,7 +155,7 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
     </div>
     <div>
       <h2 class="text-lg font-light tracking-[0.22em] text-white">J.A.R.V.I.S.</h2>
-      <p class="text-[11px] text-[#7d8aa8] mt-0.5">HOLO-GLASS · IndexedDB WebCrypto + Revoca JTI</p>
+      <p class="text-[11px] text-[#7d8aa8] mt-0.5">HOLO-GLASS · IndexedDB WebCrypto + Sync Totale</p>
     </div>
 
     <div id="lockStepEmail" class="text-left space-y-3">
@@ -172,8 +184,8 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
   </form>
 </div>
 
-<!-- HEADER HUD -->
-<header class="relative z-10 px-4 pb-2 pt-2.5 shrink-0" style="padding-top:max(10px,env(safe-area-inset-top))">
+<!-- HEADER HUD NITIDO SU IPADOS -->
+<header class="relative z-20 px-4 pb-2 bg-[#050810]/85 backdrop-blur-xl border-b border-white/5 shrink-0" style="padding-top:max(14px,env(safe-area-inset-top))">
   <div class="flex items-center justify-between max-w-2xl mx-auto gap-2">
     <div class="min-w-0 flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-[#8fe3ff] shadow-[0_0_10px_#8fe3ff]"></span>
@@ -199,37 +211,37 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 <!-- ===== HTML PART 1 END ===== -->
 
 <!-- ===== HTML PART 2 START ===== -->
-  <!-- TAB HOME: CERVELLO 3D HOLO + TILE CONTESTUALI + CHAT -->
-  <section id="tab-core" class="space-y-3 tab-anim">
-    <div id="keyBanner" class="hidden card amber p-3 flex items-center justify-between gap-2">
+  <!-- TAB HOME: BRAIN-FIRST FULL HERO + BARRA IN BASSO CHE APRE LA CHAT -->
+  <section id="tab-core" class="h-full flex flex-col gap-2.5 tab-anim">
+    <div id="keyBanner" class="hidden card amber p-3 flex items-center justify-between gap-2 shrink-0">
       <div class="text-xs text-[#ffb454]">Configura una chiave AI sul server in ⚙ per attivare il motore neurale.</div>
       <button type="button" data-act="openSettingsFocus" class="px-3.5 py-1.5 rounded-full bg-[#ffb454] text-[#050810] font-semibold text-xs shrink-0">Configura</button>
     </div>
 
-    <!-- HOLO: PANNELLO CERVELLO ASTRATTO 3D (THREE.JS + GRAFO FATTI + WAVEFORM) -->
-    <div id="brainCard" class="card holo-scan p-3.5 space-y-2">
-      <div class="flex items-center justify-between gap-3">
-        <div class="min-w-0 flex-1">
-          <div class="flex items-baseline gap-2">
-            <span id="lvlNum" class="text-2xl font-bold text-[#8fe3ff] mono">1</span>
+    <!-- HOLO: CERVELLO ASTRATTO 3D A SCHERMO PIENO -->
+    <div id="brainCard" class="card holo-scan flex-1 min-h-0 flex flex-col p-3.5">
+      <div class="shrink-0 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-baseline gap-2 min-w-0">
+            <span id="lvlNum" class="text-2xl font-light text-[#8fe3ff] mono">1</span>
             <span class="text-xs text-[#7d8aa8]">livello di intelligenza</span>
           </div>
-          <div class="w-full max-w-[210px] h-1 bg-white/10 rounded-full overflow-hidden mt-1.5">
-            <div id="lvlBar" class="h-full bg-gradient-to-r from-[#8fe3ff] to-[#ffb454] transition-all duration-500" style="width:15%"></div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="fpsBadge" class="px-2 py-0.5 rounded-full bg-white/5 text-[10px] text-[#7d8aa8] mono">60fps</span>
+            <span id="neuronCnt" class="px-3 py-1 rounded-full bg-white/8 border border-white/15 text-[11px] text-[#e8eefc] mono">0 neuroni</span>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <span id="fpsBadge" class="px-2 py-0.5 rounded-full bg-white/5 text-[10px] text-[#7d8aa8] mono">60fps</span>
-          <span id="neuronCnt" class="px-3 py-1 rounded-full bg-white/8 border border-white/15 text-[11px] text-[#e8eefc] mono">0 neuroni</span>
+        <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+          <div id="lvlBar" class="h-full bg-gradient-to-r from-[#8fe3ff] via-[#a7f3d0] to-[#ffb454] transition-all duration-500" style="width:15%"></div>
         </div>
       </div>
 
-      <div class="relative w-full">
-        <canvas id="cv" class="w-full block rounded-2xl touch-none" style="height:315px"></canvas>
+      <div class="relative flex-1 min-h-[260px] w-full mt-1">
+        <canvas id="cv" class="w-full h-full block rounded-2xl touch-none"></canvas>
         <!-- HOLO: Stato AI progressivo a fasi -->
-        <div id="aiStagePill" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#050810]/85 border border-[#ffb454]/45 text-[10.5px] text-[#ffb454] mono z-10 whitespace-nowrap backdrop-blur-xl"></div>
+        <div id="aiStagePill" class="hidden absolute top-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#050810]/85 border border-[#ffb454]/45 text-[10.5px] text-[#ffb454] mono z-10 whitespace-nowrap backdrop-blur-xl"></div>
 
-        <!-- HOLO: CARD ISPETTORE INLINE LIQUID GLASS -->
+        <!-- HOLO: CARD ISPETTORE INLINE LIQUID GLASS (IDENTICA AI MOCKUP) -->
         <div id="nodeCard" class="hidden absolute inset-x-1 bottom-1 p-4 space-y-2.5 z-20 tab-anim">
           <div class="flex items-center gap-2">
             <span id="nmIco" class="text-base"></span>
@@ -244,38 +256,25 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         </div>
       </div>
 
-      <div class="flex items-center justify-between gap-2 pt-0.5 px-0.5">
+      <div class="flex items-center justify-between gap-2 pt-1 px-0.5 shrink-0">
         <div class="flex items-center gap-2 min-w-0">
           <span id="micHint" class="text-[11px] text-[#7d8aa8] truncate">Trascina il cervello · Tocca un nodo · Swipe su</span>
           <span id="engine" class="hidden"></span><span id="badge" class="hidden"></span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" data-act="toggleMic" id="micPill" class="px-3 py-1.5 rounded-full bg-[#8fe3ff]/15 border border-[#8fe3ff]/35 text-[11px] font-medium text-[#8fe3ff]">🎙 <span id="micLabel">Parla</span></button>
-          <button type="button" data-act="openVoiceDock" class="px-2.5 py-1.5 rounded-full bg-white/8 border border-white/14 text-[11px] text-[#e8eefc]">▲ Dock</button>
+          <button type="button" data-act="toggleMic" id="micPill" class="px-3 py-1 rounded-full bg-[#8fe3ff]/15 border border-[#8fe3ff]/35 text-[11px] font-medium text-[#8fe3ff]">🎙 <span id="micLabel">Parla</span></button>
+          <button type="button" data-act="openVoiceDock" class="px-2.5 py-1 rounded-full bg-white/8 border border-white/14 text-[11px] text-[#e8eefc]">▲ Dock</button>
         </div>
       </div>
     </div>
 
-    <!-- 3 TILE CONTESTUALI (Mattino / Pomeriggio / Sera) -->
-    <div id="dash" class="grid grid-cols-3 gap-2"></div>
-
-    <!-- CHAT -->
-    <div class="card p-3.5">
-      <div class="flex justify-between items-center pb-2 mb-2.5 border-b border-white/10 gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="text-xs font-medium text-[#7d8aa8]">Conversazione</span>
-          <span id="learnBadge" class="px-2 py-0.5 rounded-full bg-white/8 text-[10px] text-[#8fe3ff] truncate mono">0 regole</span>
-        </div>
-        <div class="flex gap-3 shrink-0">
-          <button type="button" data-act="copyLastClean" class="text-[11px] text-[#8fe3ff]">Copia pulita</button>
-          <button type="button" data-act="clearChat" class="text-[11px] text-[#7d8aa8]">Pulisci</button>
-        </div>
-      </div>
-      <div id="chat" class="space-y-2.5 max-h-72 overflow-y-auto text-sm"></div>
-      <form id="chatForm" class="mt-3 flex gap-2">
-        <input id="txt" type="text" placeholder="Chiedi o usa ⌘K per comandi..." autocomplete="off" class="inp-d flex-1">
-        <button type="submit" class="px-4 rounded-2xl bg-gradient-to-r from-[#8fe3ff] to-[#fde68a] text-[#050810] font-semibold text-xs">Invia</button>
-      </form>
+    <!-- HOLO: BARRA IN BASSO STILE MOCKUP (TOCCA PER APRIRE TUTTA LA CHAT) -->
+    <div id="homeAskBar" class="ask-bar p-1.5 pl-4 flex items-center gap-2 shrink-0">
+      <button type="button" data-act="openChatSheet" class="flex-1 text-left text-[13.5px] text-[#7d8aa8] py-2 truncate">
+        Chiedi qualcosa a Jarvis...
+      </button>
+      <span id="chatCountBadge" class="px-2 py-0.5 rounded-full bg-white/8 text-[10px] text-[#8fe3ff] mono shrink-0">Chat</span>
+      <button type="button" data-act="openChatSheet" class="ask-send px-4 py-2 rounded-full font-semibold text-xs shrink-0">Invia</button>
     </div>
   </section>
 
@@ -288,7 +287,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
       <button id="trp-econ" type="button" data-tr="econ" class="sp">Calendario Econ.</button>
     </div>
 
-    <!-- PRE-NEWS HIGH ALERT BANNER -->
     <div id="preNewsBanner" class="hidden card amber p-3 space-y-1.5 text-xs"></div>
 
     <div id="tr-live" class="space-y-3">
@@ -303,7 +301,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         <div id="mktBars" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
       </div>
 
-      <!-- ALERT MULTI-CONDIZIONE (PREZZO + ORARIO + NEWS) -->
       <div class="card p-4 space-y-2.5">
         <div class="flex justify-between items-center">
           <h3 class="text-xs font-semibold text-[#ffb454]">Allarmi multi-condizione (0 token AI)</h3>
@@ -415,7 +412,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         <p class="text-[#e8eefc]/85">Prezzi <b>deterministici lato codice</b>. Promozione strategie solo con <b>N ≥ 30 trade su Holdout</b>, Expectancy positiva dopo costi reali e <b>IC 95% Wilson</b>. Conto demo finché N &lt; 100 trade reali.</p>
       </div>
 
-      <!-- DASHBOARD RISCHIO TRADING: ESPOSIZIONE, DD LIVE, CORRELAZIONI -->
       <div class="card p-4 space-y-2.5">
         <div class="flex justify-between items-center">
           <h3 class="text-xs font-semibold text-[#8fe3ff]">Dashboard Rischio, Esposizione & Correlazioni</h3>
@@ -430,7 +426,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         <div id="riskStatusBox" class="rb text-xs text-[#8fe3ff]">Rischio fisso 1% · Kill-switch pronto.</div>
       </div>
 
-      <!-- SIMULATORE MONTE CARLO CONTO + CURVA DI ROVINA -->
       <div class="card p-4 space-y-2.5">
         <div class="flex justify-between items-center">
           <h3 class="text-xs font-semibold text-[#ffb454]">Simulatore Monte Carlo Conto & Rovina</h3>
@@ -445,7 +440,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         <canvas id="mcCanvas" class="hidden w-full rounded-xl bg-[#050810]/70 border border-white/10" style="height:125px"></canvas>
       </div>
 
-      <!-- IMPORT STORICO REALE DUKASCOPY / MT5 CSV -->
       <div class="card p-4 space-y-2.5">
         <div class="flex justify-between items-center">
           <h3 class="text-xs font-semibold text-[#8fe3ff]">Dati Storici Intraday (Dukascopy / MT5 CSV)</h3>
@@ -581,6 +575,7 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         <div class="flex gap-1.5 flex-wrap">
           <button type="button" data-act="genMonthlyPdf" class="px-3 py-1.5 rounded-full bg-white/10 border border-white/18 text-[#e8eefc] text-[11px] font-medium whitespace-nowrap">Report PDF</button>
           <button type="button" data-act="calibrateWalletPrompt" class="px-3 py-1.5 rounded-full bg-[#8fe3ff]/18 border border-[#8fe3ff]/35 text-[#8fe3ff] text-[11px] font-medium whitespace-nowrap">Sistema saldo</button>
+          <button type="button" data-act="resetWalletZero" class="px-3 py-1.5 rounded-full bg-[#ff7a6b]/18 border border-[#ff7a6b]/35 text-[#ff7a6b] text-[11px] font-medium whitespace-nowrap">Azzera 0€</button>
           <label for="receiptFile" class="px-3 py-1.5 rounded-full bg-[#ffb454]/18 border border-[#ffb454]/35 text-[#ffb454] text-[11px] font-medium whitespace-nowrap">Scontrino</label>
           <input id="receiptFile" type="file" accept="image/*" class="hidden">
         </div>
@@ -744,7 +739,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
       <div id="agenda" class="space-y-2"></div>
     </div>
 
-    <!-- VISTA SETTIMANALE DRAG & DROP -->
     <div id="ag-weekly" class="hidden card p-4 space-y-3">
       <div class="flex justify-between items-center">
         <h2 class="text-sm font-semibold text-[#8fe3ff]">Settimana Drag & Drop</h2>
@@ -754,7 +748,7 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
           <button type="button" data-act="nextWeek" class="px-2.5 py-1 rounded-full bg-white/8 text-xs text-[#8fe3ff]">▶</button>
         </div>
       </div>
-      <p class="text-[11px] text-[#7d8aa8]">Trascina (o usa ⇄ su mobile) per spostare un impegno tra i giorni della settimana.</p>
+      <p class="text-[11px] text-[#7d8aa8]">Trascina (o usa → su mobile) per spostare un impegno tra i giorni della settimana.</p>
       <div id="weekGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
     </div>
 
@@ -784,7 +778,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
     </div>
 
     <div id="ag-lists" class="hidden space-y-3">
-      <!-- HEATMAP ABITUDINI & STUDIO (STILE GITHUB) -->
       <div class="card p-4 space-y-2.5">
         <div class="flex justify-between items-center">
           <h2 class="text-sm font-semibold text-[#8fe3ff]">Heatmap Abitudini & Studio (12 sett.)</h2>
@@ -847,7 +840,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         <p id="gradesImgStatus" class="hidden rb text-[11px] text-[#8fe3ff] text-center"></p>
         <div id="subjAverages" class="flex flex-wrap gap-1.5"></div>
 
-        <!-- PREVISIONE VOTI + OBIETTIVO -->
         <div class="rb space-y-2">
           <div class="text-[10px] text-[#ffb454] font-semibold">Simulatore & Obiettivo ("Se prendo X la media sale a...")</div>
           <div class="grid grid-cols-3 gap-2">
@@ -927,7 +919,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         </div>
       </div>
 
-      <!-- RIPETIZIONE SPAZIATA SM-2 -->
       <div id="sm2Box" class="card p-4 space-y-2.5">
         <div class="flex justify-between items-center">
           <span class="text-xs font-semibold text-[#8fe3ff]">Ripasso Spaziato SM-2</span>
@@ -959,7 +950,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
     </div>
 
     <div id="hb-comm" class="space-y-3">
-      <!-- INBOX UNIFICATA (GMAIL + TELEGRAM + NOTE CON PRIORITÀ AI) -->
       <div class="card p-4 space-y-2.5">
         <div class="flex justify-between items-center gap-2">
           <h2 class="text-sm font-semibold text-[#8fe3ff]">Inbox Unificata (Gmail + TG + Note)</h2>
@@ -1036,7 +1026,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         <div id="docOut" class="hidden card amber p-3 text-xs whitespace-pre-line"></div>
       </div>
 
-      <!-- SCANSIONE DOCUMENTI OCR + ARCHIVIO RICERCABILE -->
       <div class="card p-4 space-y-2.5">
         <div class="flex justify-between items-center">
           <h2 class="text-sm font-semibold text-[#ffb454]">Scansione Documenti OCR & Archivio</h2>
@@ -1045,7 +1034,7 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         </div>
         <p id="ocrStatus" class="hidden rb text-[11px] text-[#8fe3ff]"></p>
         <div class="flex gap-2">
-          <input id="ocrSearch" type="search" placeholder="Cerca nei documenti scansionati (es. ricevuta, appunti, IBAN)..." class="inp-d flex-1 text-xs">
+          <input id="ocrSearch" type="search" placeholder="Cerca nei documenti scansionati..." class="inp-d flex-1 text-xs">
           <button type="button" data-act="searchOcrArchive" class="px-3.5 rounded-2xl bg-[#8fe3ff]/18 border border-[#8fe3ff]/35 text-[#8fe3ff] text-xs font-semibold">Cerca</button>
         </div>
         <div id="ocrList" class="space-y-2 max-h-56 overflow-y-auto text-xs"></div>
@@ -1138,7 +1127,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         </div>
         <div id="memSearchOut" class="hidden rb space-y-1.5 max-h-64 overflow-y-auto text-xs"></div>
 
-        <!-- GRAFO DEI FATTI COLLEGABILI -->
         <div class="rb space-y-2">
           <div class="flex justify-between items-center">
             <span class="text-[11px] font-semibold text-[#8fe3ff]">Fatti permanenti & Collegamenti Grafo 3D</span>
@@ -1207,7 +1195,40 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
   </div>
 </nav>
 
-<!-- ===== MODALI & SHEET FUORI DA <main> (STACKING CONTEXT PULITO) ===== -->
+<!-- ===== CHAT SHEET LIQUID GLASS ESPANDIBILE (SI APRE TOCCANDO LA BARRA IN BASSO) ===== -->
+<div id="chatSheetBackdrop" class="hidden fixed inset-0 bg-[#050810]/72 z-40 backdrop-blur-md"></div>
+<div id="chatSheet" class="sheet-panel fixed inset-x-0 bottom-0 z-40 max-w-2xl mx-auto p-2.5 pointer-events-none" style="height:88dvh">
+  <div class="card h-full flex flex-col p-3.5 gap-2.5 pointer-events-auto" style="padding-bottom:max(14px,env(safe-area-inset-bottom))">
+    <div id="chatSheetDrag" class="w-12 h-1.5 rounded-full bg-white/25 mx-auto shrink-0"></div>
+    <div class="flex justify-between items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-xs font-semibold text-[#8fe3ff]">Conversazione J.A.R.V.I.S.</span>
+        <span id="learnBadge" class="px-2 py-0.5 rounded-full bg-white/8 text-[10px] text-[#8fe3ff] truncate mono">0 regole</span>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button type="button" data-act="copyLastClean" class="text-[11px] text-[#8fe3ff]">Copia pulita</button>
+        <button type="button" data-act="clearChat" class="text-[11px] text-[#7d8aa8]">Pulisci</button>
+        <button type="button" data-act="closeChatSheet" class="px-2.5 py-1 rounded-full bg-white/8 text-xs text-[#e8eefc]">✕</button>
+      </div>
+    </div>
+
+    <!-- 3 Tile Contestuali dentro il pannello rapido -->
+    <div id="dash" class="grid grid-cols-3 gap-2 shrink-0"></div>
+
+    <!-- Ricerca istantanea dentro la Chat -->
+    <input id="chatSearchInp" type="search" placeholder="🔍 Filtra messaggi nella chat..." class="inp w-full text-xs shrink-0">
+
+    <!-- Messaggi -->
+    <div id="chat" class="flex-1 min-h-0 overflow-y-auto space-y-2.5 text-sm pr-0.5"></div>
+
+    <!-- Form invio + Mic -->
+    <form id="chatForm" class="flex gap-2 shrink-0 pt-1">
+      <input id="txt" type="text" placeholder="Chiedi qualcosa a Jarvis..." autocomplete="off" class="inp-d flex-1">
+      <button type="button" data-act="toggleMic" class="px-3.5 rounded-2xl bg-white/8 border border-white/14 text-[#8fe3ff] text-sm">🎙</button>
+      <button type="submit" class="ask-send px-4 rounded-2xl font-semibold text-xs">Invia</button>
+    </form>
+  </div>
+</div>
 
 <!-- VOICE & SHORTCUTS SWIPE-UP DOCK -->
 <div id="voiceDockBackdrop" class="hidden fixed inset-0 bg-[#050810]/70 z-40 backdrop-blur-sm"></div>
@@ -1432,7 +1453,7 @@ let S={
   driveLoaded:false,lastUpdatedAt:""
 };
 
-let activeTab="core",rec=null,currentChartText="",currentJText="",chartTimer=null,isPulling=false,tvLoaded=false,tvCurrentKey="",econCache=[],gmailCache=[],watchCache={},unifiedInboxCache=[];
+let activeTab="core",rec=null,currentChartText="",currentJText="",chartTimer=null,isPulling=false,tvLoaded=false,tvCurrentKey="",econCache=[],gmailCache=[],watchCache={};
 let calYear=new Date().getFullYear(),calMonth=new Date().getMonth(),selectedDate="",weekOffset=0,jYear=calYear,jMonth=calMonth,selectedJDate="ALL",expFilter="curr",curAssetCat="ALL",customTvSym="",chkState=[false,false,false,false,false,false],csvParsedRows=[],studyPlanTasks=[],summaryActionTasks=[],cleanedMemDraft="",notifiedKeys={},quiz={active:false,subj:"",topic:"",step:0,history:[],voiceMode:false},lastHomeworkSummary="",currentFlashcards=[],pom={sec:1500,running:false,iv:null,mode:25},pendingImproveCtx=null,pendingConfirmResolver=null,sm2ActiveCard=null,replayState={trade:null,candles:[],step:0,timer:null};
 let j3dMode="idle",wakeOn=false,dialogOn=false,activeDialog=false,voiceBusy=false,isSpeaking=false,speakSeq=0,speakGuard=null,micRetryMs=450,lastSpeechText="",handledSpeech=false,speechSilenceTimer=null,audioCtx=null,analyserNode=null,micStream=null,voiceLevel=0;
 
@@ -1443,13 +1464,14 @@ function prevMonthISO(mo){const[y,m]=mo.split('-').map(Number);const d=new Date(
 function dowFromISO(iso){if(!iso||iso==='ALL')return"";const p=iso.split('-');return DOW_CODES[new Date(+p[0],+p[1]-1,+p[2],12,0,0).getDay()]}
 function formatDateBadge(iso){if(!iso)return"";const p=iso.split('-');return p.length===3?`${p[2]}/${p[1]}`:iso}
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function formatRich(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong class="text-[#8fe3ff]">$1</strong>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" class="underline text-[#8fe3ff] break-all">$1</a>')}
+/* Fix URL Drive/Docs: esclude punteggiatura finale (.,;:!?)]}) dall'href */
+function formatRich(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong class="text-[#8fe3ff]">$1</strong>').replace(/(https?:\/\/[^\s<]+?)([.,;:!?)\]}]*)(?=\s|$|<)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" class="underline text-[#8fe3ff] break-all">$1</a>$2')}
 function stripMarkdown(s){return String(s||"").replace(/^#{1,6}\s*/gm,'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1').replace(/__(.+?)__/g,'$1').replace(/`{1,3}([^`]+)`{1,3}/g,'$1').replace(/^\s*>\s?/gm,'').replace(/\n{3,}/g,'\n\n').trim()}
 function normModel(m){return FREE_GEMINI_MODELS.includes(m)?m:"gemini-3.5-flash-lite"}
 function haptic(ms=12){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
 function calcWilsonCI(wins,n){if(!n||n<=0)return{wr:0,lo:0,hi:0,n:0};const z=1.96,p=wins/n,den=1+(z*z)/n,ctr=(p+(z*z)/(2*n))/den,rad=(z*Math.sqrt((p*(1-p))/n+(z*z)/(4*n*n)))/den;return{wr:Math.round(p*100),lo:Math.max(0,Math.round((ctr-rad)*100)),hi:Math.min(100,Math.round((ctr+rad)*100)),n}}
 
-/* ===== INDEXEDDB + WEBCRYPTO AES-GCM (CIFRATURA LOCALE SENSIBILE) ===== */
+/* ===== INDEXEDDB + WEBCRYPTO AES-GCM (CHIAVE COERENTE PIN & FACEID + CODA OFFLINE) ===== */
 const SecureIDB=(()=>{
   const DB_NAME="jarvis_vault_v14",STORE_NAME="vault";
   let aesKey=null;
@@ -1465,9 +1487,9 @@ const SecureIDB=(()=>{
     const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(String(secretStr)),"PBKDF2",false,["deriveKey"]);
     return crypto.subtle.deriveKey({name:"PBKDF2",salt:new TextEncoder().encode(String(saltStr)),iterations:15000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
   }
-  async function setPassphrase(pinOrToken,devId){
-    if(!window.crypto?.subtle||!pinOrToken)return;
-    aesKey=await deriveKey(pinOrToken+"::"+devId,"jarvis_idb_salt_"+devId);
+  async function setPassphrase(tokenStr,devId){
+    if(!window.crypto?.subtle||!tokenStr)return;
+    aesKey=await deriveKey(tokenStr+"::"+devId,"jarvis_idb_salt_"+devId);
   }
   function clearKey(){aesKey=null}
   async function saveState(obj){
@@ -1498,11 +1520,24 @@ const SecureIDB=(()=>{
       return JSON.parse(new TextDecoder().decode(pt));
     }catch(e){return null}
   }
-  async function clearAll(){try{const db=await openDb();const tx=db.transaction(STORE_NAME,"readwrite");tx.objectStore(STORE_NAME).clear()}catch(e){}}
-  return{setPassphrase,clearKey,saveState,loadState,clearAll};
+  return{setPassphrase,clearKey,saveState,loadState};
 })();
 
-/* ===== CONTRATTO API + GESTIONE ERRORI UNICA (AUTH / RATE / QUOTA / VALIDATION / SERVER) ===== */
+/* ===== CONTRATTO API + CODA OFFLINE BADGE ===== */
+function countDirty(){
+  let n=0;Object.values(S.dirtyEntities||{}).forEach(m=>{n+=Object.keys(m||{}).length});return n;
+}
+function setDriveBadge(s){
+  const el=$('driveBadge');if(!el)return;
+  const q=countDirty();
+  if(!navigator.onLine){el.textContent=q?`Offline (${q})`:'Offline';return}
+  if(s==='saving')el.textContent='Sync...';
+  else if(s==='ok')el.textContent=q?`Coda (${q})`:'Cloud ✓';
+  else if(q)el.textContent=`Coda (${q})`;
+  else el.textContent=S.driveLoaded?'Cloud ✓':'Locale';
+}
+function updateStatus(){setDriveBadge(S.driveLoaded?'ok':'locale')}
+
 function notifyRateLimit(msg){
   const b=$('driveBadge');if(b)b.textContent="Rate-limit";
   if($('micHint'))$('micHint').textContent=msg||"Troppe richieste: attendo 3s...";
@@ -1529,7 +1564,7 @@ async function driveRequest(action,data=null,timeoutMs=45000,keepalive=false,ext
   }finally{clearTimeout(tm)}
 }
 
-/* ===== DELTA SYNC & GESTIONE TOMBSTONE (SERVER UPDATED_AT + CURSORE -3S) ===== */
+/* ===== DELTA SYNC & TOMBSTONE ENGINE ===== */
 function isDeleted(id){return S.deletedIds.includes(id)||S.deletedTasks.includes(id)||S.deletedCharts.includes(id)||S.deletedJournal.includes(id)}
 function markDeleted(t,id){
   if(!S.deletedIds.includes(id))S.deletedIds.push(id);
@@ -1562,8 +1597,8 @@ function mergeEntityList(currArr,deltaArr){
   return Array.from(map.values());
 }
 
-function exportState(clearedChat=false){
-  return{
+function exportState(clearedChat=false,includeLocalDirty=false){
+  const out={
     schemaVersion:CLIENT_SCHEMA_VERSION,
     tasks:S.tasks,charts:S.charts.slice(0,15),journal:S.journal,expenses:S.expenses,grades:S.grades,
     habits:S.habits,lists:S.lists,goals:S.goals,templates:S.templates,pendingEmails:S.pendingEmails,
@@ -1579,6 +1614,8 @@ function exportState(clearedChat=false){
     memSections:S.memSections,deletedIds:S.deletedIds.slice(-200),deletedTasks:S.deletedTasks.slice(-80),deletedCharts:S.deletedCharts.slice(-80),deletedJournal:S.deletedJournal.slice(-80),
     memory:S.memory,playbook:S.playbook,history:S.history.slice(-50),clearedChat:Boolean(clearedChat),model:normModel(S.model),tts:S.tts,updatedAt:new Date().toISOString()
   };
+  if(includeLocalDirty){out.dirtyEntities=S.dirtyEntities;out.syncCursor=S.syncCursor}
+  return out;
 }
 function hasRemoteContent(d){return d&&typeof d==='object'&&((Array.isArray(d.tasks)&&d.tasks.length>0)||(Array.isArray(d.journal)&&d.journal.length>0)||(Array.isArray(d.expenses)&&d.expenses.length>0)||(Array.isArray(d.grades)&&d.grades.length>0)||(typeof d.memory==='string'&&d.memory.trim().length>0))}
 function applyEntitiesBundle(ent){
@@ -1592,18 +1629,19 @@ function applyEntitiesBundle(ent){
 }
 function applyRemoteState(d,entities=null,serverTs=""){
   if(!d||typeof d!=='object')return;
-  if(d.schemaVersion&&Number(d.schemaVersion)>CLIENT_SCHEMA_VERSION){
-    console.warn("Schema server più recente:",d.schemaVersion);
-  }
   if(Array.isArray(d.deletedIds))S.deletedIds=[...new Set([...S.deletedIds,...d.deletedIds])].slice(-200);
   if(Array.isArray(d.deletedTasks))S.deletedTasks=[...new Set([...S.deletedTasks,...d.deletedTasks])].slice(-80);
   if(Array.isArray(d.deletedCharts))S.deletedCharts=[...new Set([...S.deletedCharts,...d.deletedCharts])].slice(-80);
   if(Array.isArray(d.deletedJournal))S.deletedJournal=[...new Set([...S.deletedJournal,...d.deletedJournal])].slice(-80);
-  if(Array.isArray(d.tasks))S.tasks=d.tasks.filter(t=>!isDeleted(t.id));
+
+  /* Non sovrascrivere con JSON stantio se Sheets è già attivo e non stiamo ricevendo entities */
+  const useJsonEntities=!S.syncCursor||Boolean(entities);
+  if(useJsonEntities&&Array.isArray(d.tasks))S.tasks=d.tasks.filter(t=>!isDeleted(t.id));
   if(Array.isArray(d.charts))S.charts=d.charts.filter(c=>!isDeleted(c.id));
-  if(Array.isArray(d.journal))S.journal=d.journal.filter(j=>!isDeleted(j.id));
-  if(Array.isArray(d.expenses))S.expenses=d.expenses.filter(x=>!isDeleted(x.id));
-  if(Array.isArray(d.grades))S.grades=d.grades.filter(g=>!isDeleted(g.id));
+  if(useJsonEntities&&Array.isArray(d.journal))S.journal=d.journal.filter(j=>!isDeleted(j.id));
+  if(useJsonEntities&&Array.isArray(d.expenses))S.expenses=d.expenses.filter(x=>!isDeleted(x.id));
+  if(useJsonEntities&&Array.isArray(d.grades))S.grades=d.grades.filter(g=>!isDeleted(g.id));
+
   if(Array.isArray(d.habits))S.habits=d.habits.filter(h=>!isDeleted(h.id));
   if(Array.isArray(d.lists))S.lists=d.lists.filter(l=>!isDeleted(l.id));
   if(Array.isArray(d.goals))S.goals=d.goals.filter(g=>!isDeleted(g.id));
@@ -1619,8 +1657,9 @@ function applyRemoteState(d,entities=null,serverTs=""){
   if(Array.isArray(d.lessons))S.lessons=d.lessons.filter(x=>!isDeleted(x.id));
   if(Array.isArray(d.facts))S.facts=d.facts.filter(x=>!isDeleted(x.id));
   if(Array.isArray(d.factLinks))S.factLinks=d.factLinks;
-  if(Array.isArray(d.ocrDocs))S.ocrDocs=d.ocrDocs;
-  if(Array.isArray(d.flashcardsSm2))S.flashcardsSm2=d.flashcardsSm2;
+  if(useJsonEntities&&Array.isArray(d.ocrDocs))S.ocrDocs=d.ocrDocs;
+  if(useJsonEntities&&Array.isArray(d.flashcardsSm2))S.flashcardsSm2=d.flashcardsSm2;
+  if(d.dirtyEntities&&typeof d.dirtyEntities==='object')S.dirtyEntities={journal:{},expenses:{},grades:{},tasks:{},flashcards:{},...d.dirtyEntities};
   if(Array.isArray(d.telemetry))S.telemetry=d.telemetry;
   if(Array.isArray(d.netWorthHistory))S.netWorthHistory=d.netWorthHistory;
   if(d.learning&&typeof d.learning==='object')S.learning={rules:Array.isArray(d.learning.rules)?d.learning.rules.filter(r=>!isDeleted(r.id)):[],positive:Number(d.learning.positive||0),negative:Number(d.learning.negative||0),logs:Array.isArray(d.learning.logs)?d.learning.logs.slice(0,40):[]};
@@ -1651,6 +1690,7 @@ function applyRemoteState(d,entities=null,serverTs=""){
   if(serverTs)S.syncCursor=serverTs;
   S.lastPullTs=Date.now();
   const added=ensureWeeklyFixed();
+  if($('chatCountBadge'))$('chatCountBadge').textContent=S.history.length?`${S.history.length} msg`:"Chat";
   saveLocalOnly();syncInputs();renderAll();updateStatus();
   if(added)syncSave();
 }
@@ -1658,10 +1698,11 @@ function saveLocalOnly(){
   store.set('jarvis_drive_url_v1',S.driveUrl);
   store.set('jarvis_tts_v1',S.tts?'1':'0');
   store.set('jarvis_sync_cursor_v1',S.syncCursor||"");
-  SecureIDB.saveState(exportState(false));
+  SecureIDB.saveState(exportState(false,true));
+  setDriveBadge(S.driveLoaded?'ok':'locale');
 }
 async function runDeltaSync(forceFull=false){
-  if(!S.driveUrl||!S.token)return false;
+  if(!S.driveUrl||!S.token||!navigator.onLine)return false;
   const changes={};let hasChanges=false;
   ['journal','expenses','grades','tasks','flashcards'].forEach(k=>{
     const vals=Object.values(S.dirtyEntities[k]||{}).slice(0,200);
@@ -1671,9 +1712,7 @@ async function runDeltaSync(forceFull=false){
   try{
     const res=await driveRequest("delta_sync",{since,changes},35000);
     if(!res||!res.ok)return false;
-    if(hasChanges){
-      Object.keys(changes).forEach(k=>{changes[k].forEach(it=>{delete S.dirtyEntities[k][String(it.id)]})});
-    }
+    if(hasChanges){Object.keys(changes).forEach(k=>{changes[k].forEach(it=>{delete S.dirtyEntities[k][String(it.id)]})})}
     if(res.delta)applyEntitiesBundle(res.delta);
     if(res.serverTs)S.syncCursor=res.serverTs;
     S.lastPullTs=Date.now();
@@ -1682,10 +1721,10 @@ async function runDeltaSync(forceFull=false){
   }catch(e){return false}
 }
 function flushSaveKeepalive(){if(!S.driveUrl||!S.token)return;try{const payload=JSON.stringify({action:"save",token:S.token,deviceId:S.deviceId,data:exportState(false)});if(payload.length<60000)fetch(S.driveUrl,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload}).catch(()=>{});else store.set('jarvis_pending_sync_v1','1')}catch(e){}}
-async function flushPendingQueue(){if(store.get('jarvis_pending_sync_v1')==='1'&&S.driveUrl&&S.token){store.set('jarvis_pending_sync_v1','0');await syncSave()}}
+async function flushPendingQueue(){if(store.get('jarvis_pending_sync_v1')==='1'&&S.driveUrl&&S.token&&navigator.onLine){store.set('jarvis_pending_sync_v1','0');await syncSave()}}
 async function syncSave(clearedChat=false){
   saveLocalOnly();renderDash();Brain.refresh();
-  if(!S.driveUrl||!S.token)return;
+  if(!S.driveUrl||!S.token||!navigator.onLine){setDriveBadge('err');return}
   setDriveBadge('saving');store.set('jarvis_pending_sync_v1','1');
   try{
     await runDeltaSync(false);
@@ -1700,12 +1739,12 @@ async function syncSave(clearedChat=false){
   }catch(e){setDriveBadge('err')}
 }
 async function checkRemoteVersion(force=false){
-  if(document.hidden||!S.driveUrl||!S.token||isPulling||voiceBusy)return;
+  if(document.hidden||!S.driveUrl||!S.token||isPulling||voiceBusy||!navigator.onLine)return;
   if(!force&&Date.now()-S.lastPullTs<24000)return;
   try{
     const v=await driveRequest("version",null,4000);
     if(v.ok){
-      if((v.sheetsUpdatedAt&&v.sheetsUpdatedAt!==S.syncCursor))await runDeltaSync(false);
+      if(v.sheetsUpdatedAt&&v.sheetsUpdatedAt!==S.syncCursor)await runDeltaSync(false);
       if(v.updatedAt&&v.updatedAt!==S.lastUpdatedAt)await pullFromDrive(false,false);
       else S.lastPullTs=Date.now();
     }
@@ -1715,13 +1754,14 @@ async function pullFromDrive(show=false,silentChat=false){
   if(!S.driveUrl||!S.token||isPulling){if(show)alert("Accedi prima con email e PIN.");return}
   isPulling=true;if(show)setDriveBadge('saving');
   try{
+    await runDeltaSync(false);
     const res=await driveRequest("load",null,silentChat?6000:45000);
     if(res.ok&&res.data){
       S.driveLoaded=true;S.lastPullTs=Date.now();
       applyRemoteState(res.data,res.entities||null,res.serverTs||"");
       if(!silentChat)renderChatHistory();
       if(S.charts.length)showChartEntry(S.charts[0]);
-      setDriveBadge('ok');if(show)alert("Sincronizzato (Sheets Delta Sync)!");
+      setDriveBadge('ok');if(show)alert("Sincronizzato (Drive + Sheets + Telegram)!");
     }else if(!res.ok){setDriveBadge('err');if(show)alert("Errore: "+(res.error||""))}
   }catch(e){setDriveBadge('err');if(show)alert("Errore: "+e.message)}finally{isPulling=false}
 }
@@ -1731,7 +1771,7 @@ function handleLockSubmit(){if($('lockStepPin').classList.contains('hidden'))goP
 function goPinStep(){const em=($('loginEmail').value||"").trim().toLowerCase(),msg=$('pinMsg');if(!em||!em.includes('@')){msg.textContent="Inserisci una email valida.";msg.classList.remove('hidden');return}msg.classList.add('hidden');$('lockEmailPreview').textContent=em;$('lockStepEmail').classList.add('hidden');$('lockStepPin').classList.remove('hidden');$('pin').value="";setTimeout(()=>$('pin').focus(),80)}
 function backToEmailStep(){$('pinMsg').classList.add('hidden');$('pin').value="";$('lockStepPin').classList.add('hidden');$('lockStepEmail').classList.remove('hidden');setTimeout(()=>$('loginEmail').focus(),80)}
 async function lockJarvis(notifyServer=true){
-  stopAllSpeech();stopMic();wakeOn=false;dialogOn=false;activeDialog=false;updateVoiceBtns();setCoreMode('idle');
+  stopAllSpeech();stopMic();wakeOn=false;dialogOn=false;activeDialog=false;updateVoiceBtns();setCoreMode('idle');closeChatSheet();
   if(notifyServer&&S.driveUrl&&S.token){try{fetch(S.driveUrl,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:"logout",token:S.token,deviceId:S.deviceId})}).catch(()=>{})}catch(e){}}
   SecureIDB.clearKey();S.token="";S.authEmail="";S.driveLoaded=false;
   $('chat').innerHTML="";$('loginEmail').value="";$('pin').value="";
@@ -1743,19 +1783,30 @@ async function unlock(overrideToken=null){
   if(!overrideToken&&(!emailVal||!entered)){msg.textContent="Inserisci email e codice.";msg.classList.remove('hidden');return}
   msg.classList.add('hidden');btn.disabled=true;btn.textContent="Autenticazione...";
   try{
-    await SecureIDB.setPassphrase(entered||overrideToken,S.deviceId);
-    const cached=await SecureIDB.loadState();
-    if(cached&&typeof cached==='object')applyRemoteState(cached);
     let res;
-    if(overrideToken){S.token=overrideToken;res=await driveRequest("load",null,45000)}
-    else{res=await driveRequest("login",null,45000,false,{email:emailVal,pin:entered})}
+    if(overrideToken){
+      S.token=overrideToken;
+      await SecureIDB.setPassphrase(S.token,S.deviceId);
+      const cached=await SecureIDB.loadState();
+      if(cached&&typeof cached==='object')applyRemoteState(cached);
+      res=await driveRequest("load",null,45000);
+    }else{
+      res=await driveRequest("login",null,45000,false,{email:emailVal,pin:entered});
+      if(res.ok&&res.sessionToken){
+        S.token=res.sessionToken;
+        if(store.get('jarvis_bio_cred_v1'))store.set('jarvis_bio_tok_v1',S.token);
+        await SecureIDB.setPassphrase(S.token,S.deviceId);
+        const cached=await SecureIDB.loadState();
+        if(cached&&cached.dirtyEntities)S.dirtyEntities=cached.dirtyEntities;
+      }
+    }
     if(!res.ok){S.token="";SecureIDB.clearKey();msg.textContent=res.error||"Credenziali non valide.";msg.classList.remove('hidden');btn.disabled=false;btn.textContent="Sblocca";return}
-    if(res.sessionToken)S.token=res.sessionToken;
     S.authEmail=emailVal||res.email||S.authEmail;S.driveLoaded=true;
     if(S.authEmail&&!S.gmailAddr)S.gmailAddr=S.authEmail;
     if(!hasRemoteContent(res.data))await driveRequest("save",exportState());
     else{applyRemoteState(res.data,res.entities||null,res.serverTs||"");if(S.authEmail&&!res.data.gmailAddr){S.gmailAddr=S.authEmail;await syncSave()}}
     $('loginEmail').value="";$('pin').value="";
+    await runDeltaSync(false);
     await flushPendingQueue();setDriveBadge('ok');$('lock').classList.add('hidden');primeAudio();renderChatHistory();if(S.charts.length)showChartEntry(S.charts[0]);speak("Bentornato, Signore.")
   }catch(err){msg.textContent=err.message||"Server non raggiungibile.";msg.classList.remove('hidden')}
   btn.disabled=false;btn.textContent="Sblocca";
@@ -1764,7 +1815,7 @@ async function registerBiometric(){
   if(!window.PublicKeyCredential||!S.token||!S.authEmail)return alert("Sblocca prima con email e codice su HTTPS.");
   try{
     const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"J.A.R.V.I.S."},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:S.authEmail,displayName:"Signore"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});
-    if(cred){store.set('jarvis_bio_cred_v1',btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));store.set('jarvis_bio_tok_v1',S.token);store.set('jarvis_bio_email_v1',await sha256Hex(S.authEmail.toLowerCase()));if($('bioBtn'))$('bioBtn').classList.remove('hidden');alert("FaceID / TouchID associato al tuo Session Token!")}
+    if(cred){store.set('jarvis_bio_cred_v1',btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));store.set('jarvis_bio_tok_v1',S.token);store.set('jarvis_bio_email_v1',await sha256Hex(S.authEmail.toLowerCase()));if($('bioBtn'))$('bioBtn').classList.remove('hidden');alert("FaceID / TouchID associato!")}
   }catch(e){alert("Biometria non disponibile: "+e.message)}
 }
 async function unlockBiometric(){
@@ -1780,7 +1831,7 @@ const ACT={};
 function regAct(map){Object.assign(ACT,map)}
 function setupDelegation(){
   document.addEventListener('click',e=>{
-    const el=e.target.closest('[data-act],[data-tab],[data-tr],[data-mn],[data-ag],[data-sc],[data-hb],[data-ef],[data-cat],[data-cmd]');
+    const el=e.target.closest('[data-act],[data-tab],[data-tr],[data-mn],[data-ag],[data-sc],[data-hb],[data-ef],[data-cat]');
     if(!el)return;
     haptic(8);
     if(el.dataset.tab){tab(el.dataset.tab);return}
@@ -1864,29 +1915,29 @@ function sampleVoiceLevel(t){
   voiceLevel*=0.88;return voiceLevel;
 }
 
-/* HOLO: CERVELLO ASTRATTO 3D WEBGL (THREE.JS + FALLBACK 2D + OBJECT POOL + QUALITY SCALER) */
+/* HOLO: CERVELLO ASTRATTO 3D WEBGL GRANDE & RESPONSIVE (THREE.JS + QUALITY SCALER) */
 const Brain=(()=>{
   const NODES=[
-    {id:'memoria',label:'Memoria',ico:'🧠',orbit:1.05,ang:0.3,tab:'hub',sub:()=>hbSub('mem')},
-    {id:'skill',label:'Skill',ico:'✨',orbit:1.1,ang:2.4,tab:'hub',sub:()=>hbSub('skills')},
-    {id:'trading',label:'Trading',ico:'📈',orbit:1.52,ang:0.9,tab:'trading',sub:()=>trSub('quant')},
-    {id:'bot',label:'Bot',ico:'🎯',orbit:1.56,ang:2.9,tab:'trading',sub:()=>trSub('journal')},
-    {id:'mail',label:'Mail',ico:'📬',orbit:1.54,ang:4.8,tab:'hub',sub:()=>hbSub('comm')},
-    {id:'soldi',label:'Soldi',ico:'💎',orbit:1.96,ang:1.7,tab:'money',sub:()=>mnSub('expenses')},
-    {id:'agenda',label:'Agenda',ico:'📅',orbit:2.0,ang:3.8,tab:'agenda',sub:()=>agSub('cal')},
-    {id:'scuola',label:'Scuola',ico:'🎓',orbit:1.98,ang:5.7,tab:'school',sub:()=>scSub('plan')}
+    {id:'memoria',label:'Memoria',ico:'🧠',orbit:1.25,ang:0.3,tab:'hub',sub:()=>hbSub('mem')},
+    {id:'skill',label:'Skill',ico:'✨',orbit:1.30,ang:2.4,tab:'hub',sub:()=>hbSub('skills')},
+    {id:'trading',label:'Trading',ico:'📈',orbit:1.72,ang:0.9,tab:'trading',sub:()=>trSub('quant')},
+    {id:'bot',label:'Bot',ico:'🎯',orbit:1.78,ang:2.9,tab:'trading',sub:()=>trSub('journal')},
+    {id:'mail',label:'Mail',ico:'📬',orbit:1.75,ang:4.8,tab:'hub',sub:()=>hbSub('comm')},
+    {id:'soldi',label:'Soldi',ico:'💎',orbit:2.18,ang:1.7,tab:'money',sub:()=>mnSub('expenses')},
+    {id:'agenda',label:'Agenda',ico:'📅',orbit:2.22,ang:3.8,tab:'agenda',sub:()=>agSub('cal')},
+    {id:'scuola',label:'Scuola',ico:'🎓',orbit:2.20,ang:5.7,tab:'school',sub:()=>scSub('plan')}
   ];
-  const MAX_NEURONS=480,MAX_PULSES=72,MAX_FACTS=24;
+  const MAX_NEURONS=520,MAX_PULSES=84,MAX_FACTS=28;
   let renderer=null,scene=null,camera=null,brainGrp=null,useWebGL=false;
   let neuronPts=null,neuronGeo=null,neuronPos=null,neuronCol=null,neuronMeta=[];
   let synGeo=null,synMat=null,synPairs=[];
   let pulseGeo=null,pulsePos=null,pulseCol=null,pulses=[];
   let factGeo=null,factLineGeo=null,factPos=null,factLinePos=null;
-  let waveRingGeo=null,waveRingPos=null,waveBaseR=2.25;
+  let waveRingGeo=null,waveRingPos=null,waveBaseR=2.48;
   let shockRing=null,shockScale=0,shockAlpha=0;
   let nodeMeshes=[],nodeScreen=[],selectedNodeId=null,synLit={};
   let dragRotX=0,dragRotY=0,velX=0,velY=0,tiltX=0,tiltY=0,isDragging=false,lastPtr={x:0,y:0};
-  let raf=null,lastTs=0,fpsFrames=0,fpsAcc=0,qualityLevel=1.0,activeNeurons=420;
+  let raf=null,lastTs=0,fpsFrames=0,fpsAcc=0,qualityLevel=1.0,activeNeurons=460,targetCamZ=6.0;
   const redMot=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tmpVec=typeof THREE!=='undefined'?new THREE.Vector3():null;
 
@@ -1914,25 +1965,34 @@ const Brain=(()=>{
     return{score,lvl,prog,neurons,nodeData};
   }
 
-  /* HOLO: Offscreen Sprite Texture pre-renderizzata (zero allocazioni per frame) */
   function makeGlowSprite(){
     const c=document.createElement('canvas');c.width=64;c.height=64;
     const x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,32);
-    g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.28,'rgba(255,255,255,.65)');g.addColorStop(1,'rgba(255,255,255,0)');
+    g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.32,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');
     x.fillStyle=g;x.fillRect(0,0,64,64);
-    const tex=new THREE.CanvasTexture(c);return tex;
+    return new THREE.CanvasTexture(c);
   }
   function makeNodeTexture(nd){
-    const c=document.createElement('canvas');c.width=160;c.height=160;
+    const c=document.createElement('canvas');c.width=176;c.height=176;
     const x=c.getContext('2d');
-    const g=x.createRadialGradient(80,74,10,80,74,66);
-    g.addColorStop(0,'rgba(143,227,255,0.45)');g.addColorStop(0.55,'rgba(12,24,46,0.88)');g.addColorStop(1,'rgba(143,227,255,0)');
-    x.fillStyle=g;x.beginPath();x.arc(80,74,66,0,6.283);x.fill();
-    x.beginPath();x.arc(80,74,34,0,6.283);x.fillStyle='rgba(8,16,32,0.9)';x.fill();
-    x.strokeStyle='rgba(143,227,255,0.9)';x.lineWidth=3;x.stroke();
-    x.font='30px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(nd.ico,80,74);
-    x.font='600 18px Sora,sans-serif';x.fillStyle='#e8eefc';x.fillText(nd.label,80,130);
+    const g=x.createRadialGradient(88,80,10,88,80,72);
+    g.addColorStop(0,'rgba(143,227,255,0.48)');g.addColorStop(0.55,'rgba(12,24,46,0.9)');g.addColorStop(1,'rgba(143,227,255,0)');
+    x.fillStyle=g;x.beginPath();x.arc(88,80,72,0,6.283);x.fill();
+    x.beginPath();x.arc(88,80,36,0,6.283);x.fillStyle='rgba(8,16,32,0.92)';x.fill();
+    x.strokeStyle='rgba(143,227,255,0.92)';x.lineWidth=3.2;x.stroke();
+    x.font='32px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(nd.ico,88,80);
+    x.font='600 19px Sora,sans-serif';x.fillStyle='#e8eefc';x.fillText(nd.label,88,142);
     return new THREE.CanvasTexture(c);
+  }
+
+  function updateViewportSize(){
+    const cv=$('cv');if(!cv||!renderer||!camera)return;
+    const W=cv.clientWidth||320,H=cv.clientHeight||360;
+    renderer.setSize(W,H,false);
+    const aspect=W/Math.max(1,H);
+    camera.aspect=aspect;camera.updateProjectionMatrix();
+    /* Camera adattiva: garantisce che tutti gli 8 nodi orbitali restino dentro lo schermo su iPhone e iPad */
+    targetCamZ=aspect<0.85?7.6:aspect<1.15?6.5:5.75;
   }
 
   function initWebGL(cv){
@@ -1940,49 +2000,50 @@ const Brain=(()=>{
     try{
       renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
       renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
-      renderer.setSize(cv.clientWidth||320,cv.clientHeight||315,false);
       scene=new THREE.Scene();
-      scene.fog=new THREE.FogExp2(0x050810,0.085);
-      camera=new THREE.PerspectiveCamera(46,(cv.clientWidth||320)/(cv.clientHeight||315),0.1,40);
-      camera.position.set(0,0.15,6.4);
+      scene.fog=new THREE.FogExp2(0x050810,0.068);
+      camera=new THREE.PerspectiveCamera(46,1,0.1,40);
+      updateViewportSize();
+      camera.position.set(0,0.08,targetCamZ);
       brainGrp=new THREE.Group();
       scene.add(brainGrp);
       const glowTex=makeGlowSprite();
 
-      /* 2 Emisferi a nuvola + 480 neuroni pooled */
+      /* 2 Emisferi scolpiti più grandi e ricchi (~520 neuroni) */
       neuronPos=new Float32Array(MAX_NEURONS*3);
       neuronCol=new Float32Array(MAX_NEURONS*3);
       neuronMeta=[];
       for(let i=0;i<MAX_NEURONS;i++){
         const hemi=i%2===0?-1:1;
-        const u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=Math.pow(Math.random(),0.42);
+        const u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=Math.pow(Math.random(),0.40);
         const s=Math.sqrt(1-u*u);
-        const x=hemi*(0.16+Math.abs(s*Math.cos(th)*r)*0.82);
-        const y=u*r*0.74;
-        const z=s*Math.sin(th)*r*1.08;
+        const x=hemi*(0.18+Math.abs(s*Math.cos(th)*r)*0.96);
+        const y=u*r*0.86;
+        const z=s*Math.sin(th)*r*1.22;
         neuronPos[i*3]=x;neuronPos[i*3+1]=y;neuronPos[i*3+2]=z;
-        neuronCol[i*3]=0.56;neuronCol[i*3+1]=0.89;neuronCol[i*3+2]=1.0;
+        const isGold=i%7===0;
+        neuronCol[i*3]=isGold?1.0:0.56;neuronCol[i*3+1]=isGold?0.72:0.89;neuronCol[i*3+2]=isGold?0.33:1.0;
         neuronMeta.push({x,y,z,phase:Math.random()*6.28});
       }
       neuronGeo=new THREE.BufferGeometry();
       neuronGeo.setAttribute('position',new THREE.BufferAttribute(neuronPos,3));
       neuronGeo.setAttribute('color',new THREE.BufferAttribute(neuronCol,3));
-      neuronPts=new THREE.Points(neuronGeo,new THREE.PointsMaterial({size:0.11,map:glowTex,vertexColors:true,transparent:true,opacity:0.9,depthWrite:false,blending:THREE.AdditiveBlending}));
+      neuronPts=new THREE.Points(neuronGeo,new THREE.PointsMaterial({size:0.135,map:glowTex,vertexColors:true,transparent:true,opacity:0.94,depthWrite:false,blending:THREE.AdditiveBlending}));
       brainGrp.add(neuronPts);
 
-      /* Sinapsi curve di Bézier tra neuroni vicini */
+      /* Sinapsi curve di Bézier */
       const synVerts=[];
-      for(let i=0;i<260;i++){
+      for(let i=0;i<320;i++){
         let bestJ=-1,bestD=99;
         const a=neuronMeta[i];
-        for(let t=0;t<14;t++){
-          const j=Math.floor(Math.random()*260);if(j===i)continue;
+        for(let t=0;t<16;t++){
+          const j=Math.floor(Math.random()*320);if(j===i)continue;
           const b=neuronMeta[j],d=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
-          if(d<0.65&&d<bestD){bestD=d;bestJ=j}
+          if(d<0.72&&d<bestD){bestD=d;bestJ=j}
         }
         if(bestJ>=0){
           const b=neuronMeta[bestJ];
-          const mx=(a.x+b.x)*0.55,my=(a.y+b.y)*0.55+0.12,mz=(a.z+b.z)*0.55;
+          const mx=(a.x+b.x)*0.55,my=(a.y+b.y)*0.55+0.14,mz=(a.z+b.z)*0.55;
           for(let s=0;s<4;s++){
             const t0=s/4,t1=(s+1)/4;
             const bx0=(1-t0)*(1-t0)*a.x+2*(1-t0)*t0*mx+t0*t0*b.x,by0=(1-t0)*(1-t0)*a.y+2*(1-t0)*t0*my+t0*t0*b.y,bz0=(1-t0)*(1-t0)*a.z+2*(1-t0)*t0*mz+t0*t0*b.z;
@@ -1994,10 +2055,10 @@ const Brain=(()=>{
       }
       synGeo=new THREE.BufferGeometry();
       synGeo.setAttribute('position',new THREE.Float32BufferAttribute(synVerts,3));
-      synMat=new THREE.LineBasicMaterial({color:0x8fe3ff,transparent:true,opacity:0.14,blending:THREE.AdditiveBlending,depthWrite:false});
+      synMat=new THREE.LineBasicMaterial({color:0x8fe3ff,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false});
       brainGrp.add(new THREE.LineSegments(synGeo,synMat));
 
-      /* Pool di impulsi luminosi che viaggiano sulle sinapsi */
+      /* Impulsi sulle sinapsi */
       pulsePos=new Float32Array(MAX_PULSES*3);
       pulseCol=new Float32Array(MAX_PULSES*3);
       for(let i=0;i<MAX_PULSES;i++){
@@ -2008,42 +2069,41 @@ const Brain=(()=>{
       pulseGeo=new THREE.BufferGeometry();
       pulseGeo.setAttribute('position',new THREE.BufferAttribute(pulsePos,3));
       pulseGeo.setAttribute('color',new THREE.BufferAttribute(pulseCol,3));
-      brainGrp.add(new THREE.Points(pulseGeo,new THREE.PointsMaterial({size:0.15,map:glowTex,vertexColors:true,transparent:true,opacity:0.95,depthWrite:false,blending:THREE.AdditiveBlending})));
+      brainGrp.add(new THREE.Points(pulseGeo,new THREE.PointsMaterial({size:0.17,map:glowTex,vertexColors:true,transparent:true,opacity:0.96,depthWrite:false,blending:THREE.AdditiveBlending})));
 
-      /* Anelli orbitali + 8 Nodi Modulo + Raggi nucleo->nodo */
-      [1.08,1.54,1.98].forEach((r,idx)=>{
-        const pts=[];for(let k=0;k<=64;k++){const a=(k/64)*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r*0.72,0))}
-        const g=new THREE.BufferGeometry().setFromPoints(pts);
-        brainGrp.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0x8fe3ff,transparent:true,opacity:0.16-idx*0.04})));
+      /* Anelli orbitali + 8 Nodi Modulo + Raggi curvi/diretti nucleo->nodo */
+      [1.28,1.75,2.20].forEach((r,idx)=>{
+        const pts=[];for(let k=0;k<=64;k++){const a=(k/64)*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r*0.74,0))}
+        brainGrp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8fe3ff,transparent:true,opacity:0.16-idx*0.04})));
       });
       nodeMeshes=NODES.map(nd=>{
         const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:makeNodeTexture(nd),transparent:true,depthWrite:false}));
-        sp.scale.set(0.68,0.68,1);
+        sp.scale.set(0.76,0.76,1);
         brainGrp.add(sp);
         const lGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(0,0,0)]);
-        const lMat=new THREE.LineBasicMaterial({color:0x8fe3ff,transparent:true,opacity:0.08});
+        const lMat=new THREE.LineBasicMaterial({color:0x8fe3ff,transparent:true,opacity:0.09});
         const line=new THREE.Line(lGeo,lMat);
         brainGrp.add(line);
         return{nd,sp,line,lMat};
       });
 
-      /* Memoria a Grafo: nodi Fatti collegabili */
+      /* Memoria a Grafo: Fatti collegabili */
       factPos=new Float32Array(MAX_FACTS*3);
       factGeo=new THREE.BufferGeometry();
       factGeo.setAttribute('position',new THREE.BufferAttribute(factPos,3));
-      brainGrp.add(new THREE.Points(factGeo,new THREE.PointsMaterial({size:0.13,map:glowTex,color:0xffb454,transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending})));
+      brainGrp.add(new THREE.Points(factGeo,new THREE.PointsMaterial({size:0.15,map:glowTex,color:0xffb454,transparent:true,opacity:0.88,depthWrite:false,blending:THREE.AdditiveBlending})));
       factLinePos=new Float32Array(MAX_FACTS*2*3);
       factLineGeo=new THREE.BufferGeometry();
       factLineGeo.setAttribute('position',new THREE.BufferAttribute(factLinePos,3));
-      brainGrp.add(new THREE.LineSegments(factLineGeo,new THREE.LineBasicMaterial({color:0xffb454,transparent:true,opacity:0.35,blending:THREE.AdditiveBlending})));
+      brainGrp.add(new THREE.LineSegments(factLineGeo,new THREE.LineBasicMaterial({color:0xffb454,transparent:true,opacity:0.38,blending:THREE.AdditiveBlending})));
 
       /* Anello Waveform WebAudio */
       waveRingPos=new Float32Array(65*3);
       waveRingGeo=new THREE.BufferGeometry();
       waveRingGeo.setAttribute('position',new THREE.BufferAttribute(waveRingPos,3));
-      brainGrp.add(new THREE.Line(waveRingGeo,new THREE.LineBasicMaterial({color:0x8fe3ff,transparent:true,opacity:0.42})));
+      brainGrp.add(new THREE.Line(waveRingGeo,new THREE.LineBasicMaterial({color:0x8fe3ff,transparent:true,opacity:0.4})));
 
-      /* Onda d'urto crescita neurone */
+      /* Onda d'urto */
       const shPts=[];for(let k=0;k<=48;k++){const a=(k/48)*Math.PI*2;shPts.push(new THREE.Vector3(Math.cos(a),Math.sin(a),0))}
       shockRing=new THREE.Line(new THREE.BufferGeometry().setFromPoints(shPts),new THREE.LineBasicMaterial({color:0xffb454,transparent:true,opacity:0}));
       brainGrp.add(shockRing);
@@ -2056,8 +2116,8 @@ const Brain=(()=>{
     const fs=(S.facts||[]).slice(0,MAX_FACTS),coords=[];
     for(let i=0;i<MAX_FACTS;i++){
       if(i<fs.length){
-        const a=i*2.39996,r=1.35+(i%3)*0.22;
-        const x=Math.cos(a)*r,y=Math.sin(a)*r*0.72,z=((i%5)-2)*0.25;
+        const a=i*2.39996,r=1.45+(i%3)*0.22;
+        const x=Math.cos(a)*r,y=Math.sin(a)*r*0.74,z=((i%5)-2)*0.26;
         factPos[i*3]=x;factPos[i*3+1]=y;factPos[i*3+2]=z;
         coords.push({id:String(fs[i].id),x,y,z});
       }else{factPos[i*3]=999;factPos[i*3+1]=999;factPos[i*3+2]=999}
@@ -2079,7 +2139,7 @@ const Brain=(()=>{
 
   function refresh(){
     const m=metrics();
-    activeNeurons=Math.min(MAX_NEURONS,Math.round((240+m.lvl*26)*qualityLevel));
+    activeNeurons=Math.min(MAX_NEURONS,Math.round((280+m.lvl*26)*qualityLevel));
     if(neuronGeo)neuronGeo.setDrawRange(0,activeNeurons);
     syncFactGraph();
     if($('lvlNum'))$('lvlNum').textContent=m.lvl;
@@ -2103,26 +2163,25 @@ const Brain=(()=>{
       else if(fps>54&&qualityLevel<1.0){qualityLevel=Math.min(1.0,qualityLevel+0.1);refresh()}
       fpsFrames=0;fpsAcc=0;
     }
-    const cv=$('cv');if(!cv)return;
-    const W=cv.clientWidth||320,H=cv.clientHeight||315;
-    if(!useWebGL)return;
-    if(cv.width!==Math.round(W*renderer.getPixelRatio())||cv.height!==Math.round(H*renderer.getPixelRatio())){
-      renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
-    }
-
+    const cv=$('cv');if(!cv||!useWebGL)return;
+    const W=cv.clientWidth||320,H=cv.clientHeight||360;
     const rm=redMot(),now=Date.now(),m=metrics(),vl=sampleVoiceLevel(ts);
     const isAmb=(j3dMode==='listen'||j3dMode==='think');
     const cR=isAmb?1.0:0.56,cG=isAmb?0.71:0.89,cB=isAmb?0.33:1.0;
 
-    if(!isDragging){dragRotY+=velY+(rm?0:0.0028);dragRotX+=velX;velX*=0.92;velY*=0.92;dragRotX*=0.96}
+    if(!isDragging){dragRotY+=velY+(rm?0:0.0026);dragRotX+=velX;velX*=0.92;velY*=0.92;dragRotX*=0.96}
     brainGrp.rotation.y=dragRotY+tiltX;
     brainGrp.rotation.x=Math.max(-0.55,Math.min(0.55,dragRotX+tiltY));
+    /* Shift dolce verso l'alto quando la card ispettore è aperta così nessun nodo viene coperto */
+    const targetY=selectedNodeId?0.42:0.05;
+    brainGrp.position.y+=(targetY-brainGrp.position.y)*0.12;
+    camera.position.z+=((selectedNodeId?targetCamZ+0.45:targetCamZ)-camera.position.z)*0.1;
+
     const coreScale=1+Math.min(0.18,m.lvl*0.015)+vl*0.08;
     neuronPts.scale.setScalar(coreScale);
 
-    /* Colore sinapsi & impulsi per stato */
     synMat.color.setRGB(cR,cG,cB);
-    synMat.opacity=(j3dMode==='think'?0.28:j3dMode==='speak'?0.24:0.14)+vl*0.14;
+    synMat.opacity=(j3dMode==='think'?0.3:j3dMode==='speak'?0.25:0.15)+vl*0.14;
     const pSpdMult=j3dMode==='think'?2.6:j3dMode==='speak'?2.1:j3dMode==='listen'?1.6:1.0;
     const activePulses=Math.round(MAX_PULSES*qualityLevel);
     for(let i=0;i<activePulses;i++){
@@ -2137,38 +2196,35 @@ const Brain=(()=>{
     pulseGeo.attributes.position.needsUpdate=true;
     pulseGeo.attributes.color.needsUpdate=true;
 
-    /* Anello Waveform WebAudio intorno al cervello */
     for(let k=0;k<=64;k++){
       const a=(k/64)*Math.PI*2;
       const bin=waveFreqBuf.length?waveFreqBuf[k%waveFreqBuf.length]/255:0;
       const amp=(j3dMode==='listen'?bin*0.45:vl*0.28*Math.sin(a*6+ts*0.01));
       const r=waveBaseR+amp;
-      waveRingPos[k*3]=Math.cos(a)*r;waveRingPos[k*3+1]=Math.sin(a)*r*0.72;waveRingPos[k*3+2]=0;
+      waveRingPos[k*3]=Math.cos(a)*r;waveRingPos[k*3+1]=Math.sin(a)*r*0.74;waveRingPos[k*3+2]=0;
     }
     waveRingGeo.attributes.position.needsUpdate=true;
 
-    /* Onda d'urto */
     if(shockAlpha>0.02&&shockRing){
       shockScale+=0.06;shockAlpha*=0.93;
       shockRing.scale.setScalar(shockScale);shockRing.material.opacity=shockAlpha;
     }else if(shockRing)shockRing.material.opacity=0;
 
-    /* 8 Nodi Modulo + Hitbox schermo 2D */
     nodeScreen=[];
     nodeMeshes.forEach((nm,idx)=>{
       const nd=nm.nd,ang=nd.ang+(rm?0:ts*0.00018*(idx%2===0?1:-0.8));
-      const nx=Math.cos(ang)*nd.orbit,ny=Math.sin(ang)*nd.orbit*0.72,nz=Math.sin(ang*2)*0.28;
+      const nx=Math.cos(ang)*nd.orbit,ny=Math.sin(ang)*nd.orbit*0.74,nz=Math.sin(ang*2)*0.26;
       nm.sp.position.set(nx,ny,nz);
       const isLit=selectedNodeId===nd.id||(synLit[nd.id]&&synLit[nd.id]>now);
       const info=m.nodeData[nd.id]||{big:'',desc:'',w:0.3};
-      nm.sp.scale.setScalar(0.62+info.w*0.18+(isLit?0.16:0));
+      nm.sp.scale.setScalar(0.68+info.w*0.2+(isLit?0.18:0));
       const posArr=nm.line.geometry.attributes.position.array;
       posArr[3]=nx;posArr[4]=ny;posArr[5]=nz;
       nm.line.geometry.attributes.position.needsUpdate=true;
-      nm.lMat.opacity=isLit?0.65:0.1;
+      nm.lMat.opacity=isLit?0.78:0.1;
       nm.lMat.color.setHex(selectedNodeId===nd.id?0xffb454:0x8fe3ff);
       tmpVec.set(nx,ny,nz).applyMatrix4(brainGrp.matrixWorld).project(camera);
-      nodeScreen.push({nd,info,sx:(tmpVec.x*0.5+0.5)*W,sy:(-tmpVec.y*0.5+0.5)*H,rad:30});
+      nodeScreen.push({nd,info,sx:(tmpVec.x*0.5+0.5)*W,sy:(-tmpVec.y*0.5+0.5)*H,rad:34});
     });
     renderer.render(scene,camera);
   }
@@ -2177,7 +2233,9 @@ const Brain=(()=>{
   function bind(){
     const cv=$('cv');if(!cv)return;
     useWebGL=initWebGL(cv);
-    cv.addEventListener('pointerdown',e=>{isDragging=true;lastPtr={x:e.clientX,y:e.clientY}});
+    if(window.ResizeObserver){new ResizeObserver(()=>updateViewportSize()).observe(cv)}
+    window.addEventListener('resize',updateViewportSize,{passive:true});
+    cv.addEventListener('pointerdown',e=>{isDragging=true;velX=0;velY=0;lastPtr={x:e.clientX,y:e.clientY}});
     window.addEventListener('pointermove',e=>{
       if(!isDragging)return;
       const dx=e.clientX-lastPtr.x,dy=e.clientY-lastPtr.y;
@@ -2190,12 +2248,12 @@ const Brain=(()=>{
       const rc=cv.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top;
       const hit=nodeScreen.find(h=>Math.hypot(h.sx-x,h.sy-y)<=h.rad);
       if(hit){fire([hit.nd.id]);openNodeModal(hit.nd,hit.info);return}
-      if(Math.hypot(x-rc.width/2,y-rc.height/2)<58)toggleMic();
+      if(Math.hypot(x-rc.width/2,y-rc.height/2)<66)toggleMic();
     });
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeTab==='core')resume()});
     refresh();resume();
   }
-  return{bind,refresh,fire,grow,metrics,setSel,setTilt,resume};
+  return{bind,refresh,fire,grow,metrics,setSel,setTilt,resume,updateViewportSize};
 })();
 
 function openNodeModal(nd,info){
@@ -2209,12 +2267,31 @@ function closeNodeModal(){Brain.setSel(null);$('nodeCard').classList.add('hidden
 function openVoiceDock(){$('voiceDockBackdrop').classList.remove('hidden');$('voiceDock').classList.add('open')}
 function closeVoiceDock(){$('voiceDock').classList.remove('open');$('voiceDockBackdrop').classList.add('hidden')}
 
-/* HOLO: Bottom Sheet Swipe-up & Swipe-down con inerzia */
+/* HOLO: Apertura/chiusura Chat Sheet Liquid Glass dalla barra inferiore */
+function openChatSheet(focusInput=true){
+  $('chatSheetBackdrop').classList.remove('hidden');
+  $('chatSheet').classList.add('open');
+  const ch=$('chat');if(ch)setTimeout(()=>{ch.scrollTop=ch.scrollHeight},80);
+  if(focusInput&&$('txt'))setTimeout(()=>$('txt').focus(),260);
+}
+function closeChatSheet(){
+  $('chatSheet').classList.remove('open');
+  $('chatSheetBackdrop').classList.add('hidden');
+}
+
 (function initSwipeSheets(){
   let sy=0,sx=0;const el=$('tab-core');
   if(el){
     el.addEventListener('touchstart',e=>{if(e.touches.length===1){sy=e.touches[0].clientY;sx=e.touches[0].clientX}},{passive:true});
-    el.addEventListener('touchend',e=>{if(!sy)return;const dy=e.changedTouches[0].clientY-sy,dx=Math.abs(e.changedTouches[0].clientX-sx);if(dy<-55&&dx<45&&e.target.closest('#brainCard'))openVoiceDock();sy=0},{passive:true});
+    el.addEventListener('touchend',e=>{
+      if(!sy)return;
+      const dy=e.changedTouches[0].clientY-sy,dx=Math.abs(e.changedTouches[0].clientX-sx);
+      if(dy<-55&&dx<45){
+        if(e.target.closest('#homeAskBar'))openChatSheet(true);
+        else if(e.target.closest('#brainCard'))openVoiceDock();
+      }
+      sy=0;
+    },{passive:true});
   }
   const dk=$('voiceDock');
   if(dk){
@@ -2222,11 +2299,17 @@ function closeVoiceDock(){$('voiceDock').classList.remove('open');$('voiceDockBa
     dk.addEventListener('touchstart',e=>{if(e.touches.length===1)dsy=e.touches[0].clientY},{passive:true});
     dk.addEventListener('touchend',e=>{if(dsy&&e.changedTouches[0].clientY-dsy>50)closeVoiceDock();dsy=0},{passive:true});
   }
+  const cs=$('chatSheetDrag');
+  if(cs){
+    let csy=0;
+    cs.addEventListener('touchstart',e=>{if(e.touches.length===1)csy=e.touches[0].clientY},{passive:true});
+    cs.addEventListener('touchend',e=>{if(csy&&e.changedTouches[0].clientY-csy>45)closeChatSheet();csy=0},{passive:true});
+  }
 })();
 
-/* HOLO: Navigazione Tab con Gocciolina Liquida + Pausa Cervello fuori Home + Lazy TradingView */
+/* HOLO: Navigazione Tab con Gocciolina Liquida */
 function tab(n){
-  activeTab=n;
+  activeTab=n;closeChatSheet();
   const order=['core','trading','money','agenda','school','hub'];
   order.forEach(t=>{
     const el=$('tab-'+t);el.classList.add('hidden');el.classList.remove('tab-anim');
@@ -2241,7 +2324,7 @@ function tab(n){
     if(!Object.keys(watchCache).length&&S.driveUrl)loadWatchlist(false);
     if(!econCache.length&&S.driveUrl)loadEconCal(false);
   }
-  if(n==='core'){Brain.refresh();Brain.resume()}
+  if(n==='core'){Brain.refresh();Brain.resume();setTimeout(()=>Brain.updateViewportSize(),60)}
   if(S.driveLoaded)checkRemoteVersion(true);
 }
 function trSub(s){['live','quant','journal','econ'].forEach(x=>{$('tr-'+x).classList.toggle('hidden',x!==s);$('trp-'+x).classList.toggle('on',x===s)});if(s==='econ'&&!econCache.length)loadEconCal(true);if(s==='quant'){loadQuantConfluence(false);renderRiskDashboard()}}
@@ -2250,7 +2333,6 @@ function agSub(s){['cal','weekly','plans','goals','lists'].forEach(x=>{$('ag-'+x
 function scSub(s){['plan','quiz','photo'].forEach(x=>{$('sc-'+x).classList.toggle('hidden',x!==s);$('scp-'+x).classList.toggle('on',x===s)});if(s==='photo')renderSm2Queue()}
 function hbSub(s){['comm','docs','skills','mem','backup'].forEach(x=>{$('hb-'+x).classList.toggle('hidden',x!==s);$('hbp-'+x).classList.toggle('on',x===s)});if(s==='backup')loadTelemetry(false);if(s==='docs')renderOcrArchive()}
 
-/* TILE CONTESTUALI DELLA HOME (Mattino / Pomeriggio / Sera) */
 function renderDash(){
   const t=todayISO(),n=new Date(),hr=n.getHours(),hm=String(hr).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
   const js=journalStats(),nw=calcNetWorth(),tod=dowFromISO(t),tom=dowFromISO(tomorrowISO());
@@ -2258,32 +2340,31 @@ function renderDash(){
   const sg=v=>(v>=0?'+':'')+v.toFixed(0),sg2=v=>(v>=0?'+':'')+v.toFixed(2);
   let t1,t2,t3;
   if(hr>=6&&hr<13){
-    t1=`<button type="button" data-tab="agenda" class="tile text-left"><div class="text-[11px] text-[#7d8aa8]">Prossimo</div><b class="text-[#8fe3ff]">${nx?esc(nx.time+' '+nx.title):'Libero'}</b></button>`;
-    t2=`<button type="button" data-tab="school" class="tile text-left"><div class="text-[11px] text-[#7d8aa8]">Scuola oggi</div><b class="text-[#ffb454]">${esc((SCHOOL_TIMETABLE[tod]||'Riposo').split('·')[0])}</b></button>`;
-    t3=`<button type="button" data-tab="money" class="tile text-left"><div class="text-[11px] text-[#7d8aa8]">Liquidità</div><b class="text-[#8fe3ff]">${sg2(nw.liquid)} €</b></button>`;
+    t1=`<button type="button" data-tab="agenda" class="tile text-left"><div class="text-[10.5px] text-[#7d8aa8]">Prossimo</div><b class="text-[#8fe3ff]">${nx?esc(nx.time+' '+nx.title):'Libero'}</b></button>`;
+    t2=`<button type="button" data-tab="school" class="tile text-left"><div class="text-[10.5px] text-[#7d8aa8]">Scuola oggi</div><b class="text-[#ffb454]">${esc((SCHOOL_TIMETABLE[tod]||'Riposo').split('·')[0])}</b></button>`;
+    t3=`<button type="button" data-tab="money" class="tile text-left"><div class="text-[10.5px] text-[#7d8aa8]">Liquidità</div><b class="text-[#8fe3ff]">${sg2(nw.liquid)} €</b></button>`;
   }else if(hr>=13&&hr<19){
     const lows=getLowGradeSubjects();
-    t1=`<button type="button" data-tab="agenda" class="tile text-left"><div class="text-[11px] text-[#7d8aa8]">Prossimo</div><b class="text-[#8fe3ff]">${nx?esc(nx.time+' '+nx.title):'Libero'}</b></button>`;
-    t2=`<button type="button" data-tab="trading" class="tile text-left"><div class="text-[11px] text-[#7d8aa8]">Trading oggi</div><b class="${js.todT>=0?'text-[#8fe3ff]':'text-[#ffb454]'}">${sg(js.todT)} €</b></button>`;
-    t3=`<button type="button" data-tab="school" class="tile text-left"><div class="text-[11px] text-[#7d8aa8]">Focus Studio</div><b class="text-[#ffb454]">${lows.length?esc(lows[0].subj+' '+lows[0].avg.toFixed(1)):'Tutto OK ✓'}</b></button>`;
+    t1=`<button type="button" data-tab="agenda" class="tile text-left"><div class="text-[10.5px] text-[#7d8aa8]">Prossimo</div><b class="text-[#8fe3ff]">${nx?esc(nx.time+' '+nx.title):'Libero'}</b></button>`;
+    t2=`<button type="button" data-tab="trading" class="tile text-left"><div class="text-[10.5px] text-[#7d8aa8]">Trading oggi</div><b class="${js.todT>=0?'text-[#8fe3ff]':'text-[#ffb454]'}">${sg(js.todT)} €</b></button>`;
+    t3=`<button type="button" data-tab="school" class="tile text-left"><div class="text-[10.5px] text-[#7d8aa8]">Focus Studio</div><b class="text-[#ffb454]">${lows.length?esc(lows[0].subj+' '+lows[0].avg.toFixed(1)):'Tutto OK ✓'}</b></button>`;
   }else{
-    t1=`<button type="button" data-tab="agenda" class="tile text-left"><div class="text-[11px] text-[#7d8aa8]">Zaino domani</div><b class="text-[#8fe3ff]">${esc((SCHOOL_TIMETABLE[tom]||'Riposo').split('·')[0])}</b></button>`;
-    t2=`<button type="button" data-tab="money" class="tile text-left"><div class="text-[11px] text-[#7d8aa8]">Net Worth</div><b class="${nw.total>=0?'text-[#8fe3ff]':'text-[#ffb454]'}">${sg(nw.total)} €</b></button>`;
-    t3=`<button type="button" data-tab="trading" class="tile text-left"><div class="text-[11px] text-[#7d8aa8]">Trading oggi</div><b class="${js.todT>=0?'text-[#8fe3ff]':'text-[#ffb454]'}">${sg(js.todT)} €</b></button>`;
+    t1=`<button type="button" data-tab="agenda" class="tile text-left"><div class="text-[10.5px] text-[#7d8aa8]">Zaino domani</div><b class="text-[#8fe3ff]">${esc((SCHOOL_TIMETABLE[tom]||'Riposo').split('·')[0])}</b></button>`;
+    t2=`<button type="button" data-tab="money" class="tile text-left"><div class="text-[10.5px] text-[#7d8aa8]">Net Worth</div><b class="${nw.total>=0?'text-[#8fe3ff]':'text-[#ffb454]'}">${sg(nw.total)} €</b></button>`;
+    t3=`<button type="button" data-tab="trading" class="tile text-left"><div class="text-[10.5px] text-[#7d8aa8]">Trading oggi</div><b class="${js.todT>=0?'text-[#8fe3ff]':'text-[#ffb454]'}">${sg(js.todT)} €</b></button>`;
   }
   $('dash').innerHTML=t1+t2+t3;
 }
 /* ===== HTML PART 6 END ===== */
 
 /* ===== HTML PART 7 START ===== */
-/* HOLO: Stato AI progressivo a fasi */
 function setAiStage(txt){
   const el=$('aiStagePill');if(!el)return;
   if(!txt){el.classList.add('hidden');el.textContent="";return}
   el.textContent=txt;el.classList.remove('hidden');
 }
 
-/* ===== AUDIO, VOCE PROGRESSIVA & BARGE-IN ===== */
+/* ===== AUDIO, VOCE PROGRESSIVA, WATCHDOG iOS & SPEGNIMENTO REALE ===== */
 function primeAudio(){
   try{
     const a=$('jAudio');
@@ -2328,7 +2409,9 @@ function toggleDialog(){
   else if(!dialogOn){activeDialog=false;stopMic();setCoreMode('idle');if(wakeOn&&!voiceBusy&&!isSpeaking)startMic(true)}
 }
 
-/* Sintesi vocale progressiva per frasi + interruzione istantanea (barge-in) */
+/* Watchdog iOS: resetta stato speak se Safari sospende l'audio su chiamata/blocco schermo */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&isSpeaking)stopAllSpeech()});
+
 async function speak(t,f=false,onDone=null){
   const mySeq=++speakSeq;
   const finish=()=>{
@@ -2336,7 +2419,7 @@ async function speak(t,f=false,onDone=null){
     isSpeaking=false;clearTimeout(speakGuard);setCoreMode('idle');
     if(onDone)onDone();
     else if(!voiceBusy&&((dialogOn&&activeDialog)||wakeOn))
-      setTimeout(()=>{if(mySeq===speakSeq&&!isSpeaking&&!voiceBusy)startMic(wakeOn&&!activeDialog)},650);
+      setTimeout(()=>{if(mySeq===speakSeq&&!isSpeaking&&!voiceBusy&&((dialogOn&&activeDialog)||wakeOn))startMic(wakeOn&&!activeDialog)},650);
   };
   if((!S.tts&&!f)||!t){finish();return}
   isSpeaking=true;stopMic();
@@ -2383,9 +2466,26 @@ async function speak(t,f=false,onDone=null){
   setTimeout(speakNextSentence,180);
 }
 
+function checkVoiceShutdownCmd(t){
+  const tl=String(t||"").toLowerCase();
+  const stopMicRe=/\b(spegn[ie]|disattiva|ferma|chiudi|stop|blocca|togli)\b.*\b(comando vocale|microfono|ascolto|dialogo|riconoscimento|ehi jarvis)\b|\b(non ascoltare|smetti di ascoltare|chiudi microfono)\b/i;
+  const stopAudioRe=/\b(spegn[ie]|disattiva|ferma|togli|abbassa|muta)\b.*\b(audio|voce|risposte vocali|tts|suono)\b|\b(modalità silenziosa|senza voce|non parlare|stai zitto|zitto)\b/i;
+  const hitMic=stopMicRe.test(tl),hitAudio=stopAudioRe.test(tl);
+  if(!hitMic&&!hitAudio)return false;
+  if(hitMic){
+    wakeOn=false;dialogOn=false;activeDialog=false;quiz.voiceMode=false;
+    stopMic();updateVoiceBtns();setCoreMode('idle');
+    $('micHint').textContent="Comando vocale spento · Tocca Parla per riattivare";
+  }
+  if(hitAudio){S.tts=false;stopAllSpeech();syncInputs();syncSave()}
+  const msg=hitMic&&hitAudio?"Comando vocale e audio disattivati, Signore.":hitMic?"Comando vocale disattivato, Signore.":"Modalità silenziosa attivata, Signore.";
+  addMsg('jarvis',msg,"Sistema Vocale");
+  if(!hitAudio&&S.tts)speak(msg,true);
+  return true;
+}
+
 function toggleMic(){
   primeAudio();
-  /* Barge-in istantaneo con tap mentre sta parlando */
   if(isSpeaking){stopAllSpeech();haptic(20);if(dialogOn||wakeOn||quiz.voiceMode)setTimeout(()=>startMic(false),280);return}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR||inFrame)return fallbackDictation();
@@ -2416,6 +2516,7 @@ function flushSpeech(){
   addMsg('user',t);handleVoiceOrText(t);
 }
 function handleVoiceOrText(t){
+  if(checkVoiceShutdownCmd(t))return;
   const tl=t.toLowerCase().trim();
   if(/^apri\s+(trading|grafici|mercati)$/i.test(tl)){tab('trading');speak("Apro trading, Signore.",true);return}
   if(/^apri\s+(quant|backtest)$/i.test(tl)){tab('trading');trSub('quant');speak("Apro Quant Lab.",true);return}
@@ -2464,9 +2565,9 @@ async function startMic(isWake){
     rec.start();
   }catch(e){fallbackDictation()}
 }
-function fallbackDictation(){const i=$('txt');i.scrollIntoView({behavior:'smooth',block:'center'});i.focus()}
+function fallbackDictation(){openChatSheet(true)}
 
-/* ===== MESSAGGI CHAT & LOG "PERCHÉ L'HO DETTO" (EVENT DELEGATION) ===== */
+/* ===== MESSAGGI CHAT, RICERCA NELLA CHAT & LOG "PERCHÉ L'HO DETTO" ===== */
 const msgStore=[];
 function addMsg(who,text,note="",waText="",alarmData=null,musicData=null,tradingMode=false,remData="",userPrompt="",usedSources=[]){
   const d=document.createElement('div'),nH=note?`<div class="text-[10px] text-[#8fe3ff] mt-1">${esc(note)}</div>`:'';
@@ -2490,6 +2591,14 @@ function addMsg(who,text,note="",waText="",alarmData=null,musicData=null,trading
     d.innerHTML=`<div class="flex justify-between items-center mb-1"><span class="text-[10px] text-[#8fe3ff] font-semibold">J.A.R.V.I.S.</span><div class="flex items-center gap-1.5"><button type="button" data-msg-idx="${idx}" data-msg-act="pos" class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/6 hover:bg-[#8fe3ff]/20" title="Utile">👍</button><button type="button" data-msg-idx="${idx}" data-msg-act="imp" class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/6 hover:bg-[#ffb454]/20" title="Migliora">👎</button><button type="button" data-msg-idx="${idx}" data-msg-act="clean" class="text-[11px] text-[#7d8aa8] px-1">📄</button><button type="button" data-msg-idx="${idx}" data-msg-act="speak" class="text-[11px] text-[#7d8aa8] px-1">🔊</button><button type="button" data-msg-idx="${idx}" data-msg-act="wa" class="text-[11px] text-[#7d8aa8] px-1">💬</button><button type="button" data-msg-idx="${idx}" data-msg-act="share" class="text-[11px] text-[#7d8aa8] px-1">📤</button></div></div><p class="text-[#e8eefc] text-[13px] leading-relaxed whitespace-pre-line">${formatRich(text)}</p><div class="flex flex-wrap">${btns}</div>${whyHtml}<span class="fb-status text-[10px] text-[#8fe3ff] block mt-1"></span>${nH}`;
   }
   $('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;
+  if($('chatCountBadge'))$('chatCountBadge').textContent=`${S.history.length||msgStore.length} msg`;
+}
+function filterChatMessages(q){
+  const ql=String(q||"").trim().toLowerCase(),nodes=$('chat')?.children||[];
+  for(let i=0;i<nodes.length;i++){
+    const el=nodes[i],txt=(el.textContent||"").toLowerCase();
+    el.classList.toggle('hidden',Boolean(ql)&&!txt.includes(ql));
+  }
 }
 function bindChatDelegation(){
   const c=$('chat');if(!c)return;
@@ -2568,7 +2677,7 @@ async function submitImproveFeedback(e){
 }
 
 /* ===== AI PROXY (2-PASS READ-ONLY ANTI-INJECTION) & PROCESS ===== */
-const CHAT_SCHEMA={type:"OBJECT",properties:{reply:{type:"STRING"},used_sources:{type:"ARRAY",items:{type:"STRING"}},web_query:{type:"STRING"},reach_type:{type:"STRING"},music_query:{type:"STRING"},analyze_sym:{type:"STRING"},analyze_tf:{type:"STRING"},read_emails:{type:"BOOLEAN"},reply_email_query:{type:"STRING"},trading_mode:{type:"BOOLEAN"},alarm_time:{type:"STRING"},reminder_text:{type:"STRING"},whatsapp_text:{type:"STRING"},create_doc:{type:"OBJECT",properties:{kind:{type:"STRING"},title:{type:"STRING"},content:{type:"STRING"}}},learn_lesson:{type:"STRING"},save_facts:{type:"ARRAY",items:{type:"STRING"}},add_journal:{type:"ARRAY",items:{type:"OBJECT",properties:{date:{type:"STRING"},asset:{type:"STRING"},pnl:{type:"NUMBER"},note:{type:"STRING"}},required:["pnl"]}},add_expense:{type:"ARRAY",items:{type:"OBJECT",properties:{date:{type:"STRING"},type:{type:"STRING",enum:["out","in"]},cat:{type:"STRING"},amount:{type:"NUMBER"},note:{type:"STRING"}},required:["type","amount"]}},add_grade:{type:"ARRAY",items:{type:"OBJECT",properties:{date:{type:"STRING"},subj:{type:"STRING"},val:{type:"NUMBER"}},required:["subj","val"]}},add_tasks:{type:"ARRAY",items:{type:"OBJECT",properties:{date:{type:"STRING"},repeat:{type:"STRING"},time:{type:"STRING"},category:{type:"STRING"},title:{type:"STRING"}},required:["time","category","title"]}},complete_tasks:{type:"ARRAY",items:{type:"STRING"}},delete_tasks:{type:"ARRAY",items:{type:"STRING"}},add_list_item:{type:"ARRAY",items:{type:"OBJECT",properties:{list:{type:"STRING"},item:{type:"STRING"}},required:["item"]}},add_habit:{type:"ARRAY",items:{type:"STRING"}},complete_habit:{type:"ARRAY",items:{type:"STRING"}},add_goal:{type:"ARRAY",items:{type:"OBJECT",properties:{period:{type:"STRING"},title:{type:"STRING"},steps:{type:"ARRAY",items:{type:"STRING"}}},required:["title"]}},set_savings_goal:{type:"OBJECT",properties:{title:{type:"STRING"},target:{type:"NUMBER"},deadline:{type:"STRING"}}},remember:{type:"ARRAY",items:{type:"STRING"}}},required:["reply"]};
+const CHAT_SCHEMA={type:"OBJECT",properties:{reply:{type:"STRING"},used_sources:{type:"ARRAY",items:{type:"STRING"}},stop_voice:{type:"BOOLEAN"},disable_tts:{type:"BOOLEAN"},web_query:{type:"STRING"},reach_type:{type:"STRING"},music_query:{type:"STRING"},analyze_sym:{type:"STRING"},analyze_tf:{type:"STRING"},read_emails:{type:"BOOLEAN"},reply_email_query:{type:"STRING"},trading_mode:{type:"BOOLEAN"},alarm_time:{type:"STRING"},reminder_text:{type:"STRING"},whatsapp_text:{type:"STRING"},create_doc:{type:"OBJECT",properties:{kind:{type:"STRING"},title:{type:"STRING"},content:{type:"STRING"}}},learn_lesson:{type:"STRING"},save_facts:{type:"ARRAY",items:{type:"STRING"}},add_journal:{type:"ARRAY",items:{type:"OBJECT",properties:{date:{type:"STRING"},asset:{type:"STRING"},pnl:{type:"NUMBER"},note:{type:"STRING"}},required:["pnl"]}},add_expense:{type:"ARRAY",items:{type:"OBJECT",properties:{date:{type:"STRING"},type:{type:"STRING",enum:["out","in"]},cat:{type:"STRING"},amount:{type:"NUMBER"},note:{type:"STRING"}},required:["type","amount"]}},add_grade:{type:"ARRAY",items:{type:"OBJECT",properties:{date:{type:"STRING"},subj:{type:"STRING"},val:{type:"NUMBER"}},required:["subj","val"]}},add_tasks:{type:"ARRAY",items:{type:"OBJECT",properties:{date:{type:"STRING"},repeat:{type:"STRING"},time:{type:"STRING"},category:{type:"STRING"},title:{type:"STRING"}},required:["time","category","title"]}},complete_tasks:{type:"ARRAY",items:{type:"STRING"}},delete_tasks:{type:"ARRAY",items:{type:"STRING"}},add_list_item:{type:"ARRAY",items:{type:"OBJECT",properties:{list:{type:"STRING"},item:{type:"STRING"}},required:["item"]}},add_habit:{type:"ARRAY",items:{type:"STRING"}},complete_habit:{type:"ARRAY",items:{type:"STRING"}},add_goal:{type:"ARRAY",items:{type:"OBJECT",properties:{period:{type:"STRING"},title:{type:"STRING"},steps:{type:"ARRAY",items:{type:"STRING"}}},required:["title"]}},set_savings_goal:{type:"OBJECT",properties:{title:{type:"STRING"},target:{type:"NUMBER"},deadline:{type:"STRING"}}},remember:{type:"ARRAY",items:{type:"STRING"}}},required:["reply"]};
 const READONLY_SCHEMA={type:"OBJECT",properties:{reply:{type:"STRING"},used_sources:{type:"ARRAY",items:{type:"STRING"}},web_query:{type:"STRING"},reach_type:{type:"STRING"},music_query:{type:"STRING"},analyze_sym:{type:"STRING"},analyze_tf:{type:"STRING"},read_emails:{type:"BOOLEAN"}},required:["reply"]};
 
 function sanitizeContents(arr){const clean=[];(arr||[]).forEach(turn=>{if(!turn||!turn.parts||!turn.parts.length)return;const role=turn.role==='model'?'model':'user';if(clean.length&&clean[clean.length-1].role===role)clean[clean.length-1]={role,parts:[...clean[clean.length-1].parts,...turn.parts]};else clean.push({role,parts:turn.parts})});while(clean.length&&clean[0].role!=='user')clean.shift();while(clean.length&&clean[clean.length-1].role!=='user')clean.pop();return clean}
@@ -2588,6 +2697,7 @@ async function callGemini(sys,contents,useSchema=false,maxTokens=null,customSche
 
 async function process(text){
   const tl=text.trim();
+  if(checkVoiceShutdownCmd(tl))return;
   if(/^\/winrate\b/i.test(tl)||(/\b(win\s*rate|winrate|expectancy)\b/i.test(tl)&&/\bbot\b/i.test(tl))){Brain.fire(['bot','trading']);await checkBotWinRate(true,true);return}
   const alM=tl.match(/^\/alert\s+([A-Za-z0-9:._-]+)\s+(\d+(?:[.,]\d+)?)/i);if(alM){Brain.fire(['trading']);await addPriceAlert(alM[1].toUpperCase(),parseFloat(alM[2].replace(',','.')),true);return}
   const ctM=tl.match(/^\/court\s+(.+)/i);if(ctM){Brain.fire(['skill','memoria','soldi']);tab('hub');hbSub('skills');$('courtTopic').value=ctM[1];await runCourtSkill(ctM[1],true);return}
@@ -2602,7 +2712,7 @@ async function process(text){
   const notes=[];let memCh=false;const urls=text.match(/https?:\/\/[^\s]+/gi)||[];
   if(urls.length||/^\s*(ricordati|ricorda|memorizza|tieni a mente|non dimenticare|salva)\b/i.test(text)){const cn=`[${formatDateBadge(todayISO())}] ${tl}`,dup=urls.length?urls.every(u=>S.memory.includes(u)):S.memory.toLowerCase().includes(tl.toLowerCase());if(!dup){S.memory=(S.memory?S.memory+"\n":"")+cn;$('memory').value=S.memory;memCh=true;notes.push("Memoria")}}
   const loc=localAnswer(text);
-  if(loc&&(!canUseAi()||/quanto ho fatto|ultimi voti|che voti ho|quanti soldi ho/i.test(text))){const tNow=Date.now();S.history.push({role:"user",parts:[{text}],ts:tNow},{role:"model",parts:[{text:loc}],ts:tNow+1});addMsg('jarvis',loc,notes.join(" · "),"",null,null,false,"",text,["Database locale"]);speak(loc,true);await syncSave();return}
+  if(loc&&(!canUseAi()||/quanto ho fatto|ultimi voti|che voti ho|quanti soldi ho/i.test(text))){const tNow=Date.now();S.history.push({id:tNow,role:"user",parts:[{text}],ts:tNow},{id:tNow+1,role:"model",parts:[{text:loc}],ts:tNow+1});addMsg('jarvis',loc,notes.join(" · "),"",null,null,false,"",text,["Database locale"]);speak(loc,true);await syncSave();return}
   if(!canUseAi()){if(memCh){await syncSave();addMsg('jarvis',"Salvato in memoria, Signore.",notes.join(" · "),"",null,null,false,"",text);return}addMsg('jarvis',"Configura una chiave AI sul server in ⚙.",notes.join(" · "));return}
 
   voiceBusy=true;stopMic();setCoreMode('think');setAiStage("1/3 Contesto & Memoria...");
@@ -2623,15 +2733,18 @@ async function process(text){
   const memAll=[S.memSections.finance?"SOLDI:\n"+S.memSections.finance:"",S.memSections.school?"SCUOLA:\n"+S.memSections.school:"",S.memSections.trading?"TRADING:\n"+S.memSections.trading:"",S.memSections.tastes?"GUSTI:\n"+S.memSections.tastes:"","GENERALE:\n"+(S.memory||"vuota")].filter(Boolean).join("\n\n");
   const isSchematic=/\b(schematic[oa]|sintetic[oa]|breve|solo punti|elenco|riassumi in breve)\b/i.test(text);
   const styleRule=isSchematic?"STILE: Risposta SCHEMATICA a elenco puntato.":"STILE: Risposta PRECISA, ARTICOLATA e COMPLETA collegando tutto il database.";
-  const dbRules=`\n\n${WEALTH_DIRECTIVE}\n${styleRule}${learningContextBlock()}\nREGOLE:\n- Oggi=${todayISO()} (${DOW_NAMES[td]}), Domani=${tomorrowISO()} (${DOW_NAMES[tm]}). Email: ${S.gmailAddr||S.authEmail||'non impostata'}.\n- Compila SEMPRE used_sources[] con i fatti, regole o sezioni del DB che hanno influenzato la risposta.\n- ONESTÀ ASSOLUTA: se un link esterno (es. TikTok) non fornisce trascrizione leggibile, dillo chiaramente.\n- TRADING DETERMINISTICO: NON inventare prezzi. Per analisi live compila analyze_tf e analyze_sym.\n- ${S.demoAccount?'CONTO DEMO: registra i trade SOLO in add_journal e MAI add_expense!':'CONTO REALE.'}\nORARIO SCUOLA:\n${fullSchool}`;
+  const dbRules=`\n\n${WEALTH_DIRECTIVE}\n${styleRule}${learningContextBlock()}\nREGOLE:\n- Oggi=${todayISO()} (${DOW_NAMES[td]}), Domani=${tomorrowISO()} (${DOW_NAMES[tm]}). Email: ${S.gmailAddr||S.authEmail||'non impostata'}.\n- Compila SEMPRE used_sources[] con i fatti, regole o sezioni del DB usati.\n- SOLDI: Non inventare mai voci di calibrazione in add_expense. Distingui rigorosamente type:"out" (spese, cibo, uscite) vs type:"in" (entrate reali).\n- VOCE: Se l'utente chiede di spegnere microfono/ascolto imposta stop_voice:true; se chiede modalità silenziosa imposta disable_tts:true.\n- ${S.demoAccount?'CONTO DEMO: registra i trade SOLO in add_journal e MAI add_expense!':'CONTO REALE.'}\nORARIO SCUOLA:\n${fullSchool}`;
   const sys=`${S.playbook}${dbRules}\n\nLEZIONI:\n${lessonsCtx}\n\nFATTI:\n${factsCtx}\n\n${skillsPrompt}\n\n${memAll}\nOra:${now}\n${lowCtx}\nVoti: ${gCtx}\nPiani: ${plansCtx}\nProgetti: ${projCtx}\nProcessi /court: ${ctCtx}\nStrategie: ${stratCtx}\nVideo TG:\n${tvCtx}\nJournal: ${jCtx}\nNet Worth: ${nw.total.toFixed(2)}€ (Liquidità: ${ms.totalBal.toFixed(2)}€)\nAgenda:\n${agenda}`;
-  const tUser=Date.now();S.history.push({role:"user",parts:[{text}],ts:tUser});
-  const userPos=/\b(trovato|guadagnato|ricevuto|entrata|entrate|aggiung|vinto|incassato|regalo|in più|differenza)\b/i.test(text)&&!/\b(speso|pagato|comprato|perso|uscita|uscite|spesa|costo)\b/i.test(text);
+  const tUser=Date.now();S.history.push({id:tUser,role:"user",parts:[{text}],ts:tUser});
+
+  /* Fix definitivo userPos: tolto "aggiung", distingue chiaramente verbi di entrata vs spesa */
+  const isIncVerb=/\b(trovato|guadagnato|ricevuto|entrata|entrate|vinto|incassato|regalo|rimborso|stipendio|paghetta)\b/i.test(text);
+  const isExpVerb=/\b(speso|pagato|comprato|perso|uscita|uscite|spesa|costo|abbonamento|pagare|comprare)\b/i.test(text);
+  const userPos=isIncVerb&&!isExpVerb;
   let untrustedSourceUsed=false;
 
   try{
     setAiStage("2/3 Motore Neurale (Pass 1)...");
-    /* Pass 1: se chiede email/web viene trattato in readOnly lato server! */
     const needsReadOnlyFirst=/\b(leggi|controlla|riassumi)\b.*\b(mail|email|gmail|link|url|sito|web|tiktok|reddit|github|youtube)\b|https?:\/\//i.test(text);
     let raw=await callGemini(sys,S.history.slice(-26),true,null,null,needsReadOnlyFirst),parsed;
     try{parsed=safeParseJson(raw)}catch(e){parsed={reply:raw||"Nessuna risposta."}}
@@ -2693,7 +2806,20 @@ async function process(text){
     if(Array.isArray(parsed.add_tasks)&&parsed.add_tasks.length){parsed.add_tasks.forEach((nt,i)=>{if(!nt?.title)return;const rep=["DAILY","MON","TUE","WED","THU","FRI","SAT","SUN"].includes(String(nt.repeat||"").toUpperCase())?String(nt.repeat).toUpperCase():"";const tk={id:Date.now()+i*10+Math.floor(Math.random()*9),date:rep?"":(/^\d{4}-\d{2}-\d{2}$/.test(nt.date||"")?nt.date:todayISO()),repeat:rep,time:/^\d{2}:\d{2}$/.test(nt.time||"")?nt.time:"09:00",category:normalizeCat(nt.category),title:String(nt.title).trim(),done:false,doneDates:[]};S.tasks.push(tk);markEntityDirty('tasks',tk);agCh=true});if(agCh)notes.push(`+${parsed.add_tasks.length} impegni`)}
     if(Array.isArray(parsed.complete_tasks)){parsed.complete_tasks.forEach(q=>{S.tasks.forEach(t=>{if(matchTaskQuery(t,q)){if(t.repeat){t.doneDates=t.doneDates||[];if(!t.doneDates.includes(todayISO()))t.doneDates.push(todayISO())}else t.done=true;markEntityDirty('tasks',t);agCh=true}})});if(agCh)notes.push("Fatto")}
     if(Array.isArray(parsed.add_journal)&&parsed.add_journal.length){parsed.add_journal.forEach((nj,i)=>{if(nj&&typeof nj.pnl==='number'&&!isNaN(nj.pnl)){const tr={id:Date.now()+i*10+Math.floor(Math.random()*9),date:/^\d{4}-\d{2}-\d{2}$/.test(nj.date||"")?nj.date:todayISO(),asset:String(nj.asset||"XAUUSD").toUpperCase(),pnl:Number(nj.pnl),emotion:"Calma",note:String(nj.note||"").trim()};S.journal.unshift(tr);markEntityDirty('journal',tr);jCh=true}});if(jCh)notes.push("Journal")}
-    if(Array.isArray(parsed.add_expense)&&parsed.add_expense.length&&!(S.demoAccount&&/\b(tp|sl|trade|trading|xau|xauusd|mt5|journal)\b/i.test(text))){parsed.add_expense.forEach((ne,i)=>{if(ne&&typeof ne.amount==='number'&&ne.amount!==0){const cat=EXP_CATS.find(c=>c.toLowerCase()===String(ne.cat||"").toLowerCase())||"Altro",ns=String(ne.note||'').trim(),fIn=userPos||/\b(entrata|guadagn|trovat|ricevut|rimborso|regalo)\b/i.test(ns)||(ne.amount>0&&String(ne.type).toLowerCase()==='in');const ex={id:Date.now()+i*10+Math.floor(Math.random()*9),date:/^\d{4}-\d{2}-\d{2}$/.test(ne.date||"")?ne.date:todayISO(),type:(String(ne.type).toLowerCase()==='in'||fIn)?'in':'out',cat,amount:Math.abs(Number(ne.amount)),note:ns};S.expenses.unshift(ex);markEntityDirty('expenses',ex);mnCh=true}});if(mnCh)notes.push("Soldi")}
+    if(Array.isArray(parsed.add_expense)&&parsed.add_expense.length&&!(S.demoAccount&&/\b(tp|sl|trade|trading|xau|xauusd|mt5|journal)\b/i.test(text))){
+      const spendCats=["Cibo","Uscite","Trasporti","Abbonamenti","Scuola","Shopping"];
+      parsed.add_expense.forEach((ne,i)=>{
+        if(ne&&typeof ne.amount==='number'&&ne.amount!==0){
+          const cat=EXP_CATS.find(c=>c.toLowerCase()===String(ne.cat||"").toLowerCase())||"Altro",ns=String(ne.note||'').trim();
+          const isSpendCat=spendCats.includes(cat)&&!/rimborso|entrata/i.test(ns+text);
+          const fIn=!isSpendCat&&(userPos||String(ne.type).toLowerCase()==='in'||/\b(entrata|guadagn|trovat|ricevut|rimborso|regalo)\b/i.test(ns));
+          const ex={id:Date.now()+i*10+Math.floor(Math.random()*9),date:/^\d{4}-\d{2}-\d{2}$/.test(ne.date||"")?ne.date:todayISO(),type:fIn?'in':'out',cat,amount:Math.abs(Number(ne.amount)),note:ns};
+          const dup=S.expenses.slice(0,15).some(x=>x&&x.date===ex.date&&x.type===ex.type&&Math.abs((+x.amount||0)-ex.amount)<0.01);
+          if(!dup){S.expenses.unshift(ex);markEntityDirty('expenses',ex);mnCh=true}
+        }
+      });
+      if(mnCh)notes.push("Soldi");
+    }
     if(parsed.set_savings_goal&&parsed.set_savings_goal.target>0){S.savingsGoal={title:parsed.set_savings_goal.title||"Risparmio",target:+parsed.set_savings_goal.target,saved:S.savingsGoal.saved||0,deadline:parsed.set_savings_goal.deadline||isoOffset(180)};mnCh=true;notes.push("Risparmio")}
     if(Array.isArray(parsed.add_grade)&&parsed.add_grade.length){parsed.add_grade.forEach((ng,i)=>{if(ng&&ng.subj&&typeof ng.val==='number'){const gr={id:Date.now()+i*10+Math.floor(Math.random()*9),date:/^\d{4}-\d{2}-\d{2}$/.test(ng.date||"")?ng.date:todayISO(),subj:String(ng.subj).trim(),val:Number(ng.val)};S.grades.unshift(gr);markEntityDirty('grades',gr);scCh=true}});if(scCh)notes.push("Voti")}
     if(Array.isArray(parsed.add_list_item)&&parsed.add_list_item.length){parsed.add_list_item.forEach(li=>{if(!li?.item)return;const ln=String(li.list||"Spesa").trim();let l=S.lists.find(x=>x.name.toLowerCase()===ln.toLowerCase());if(!l){l={id:Date.now()+Math.floor(Math.random()*99),name:ln,items:[]};S.lists.unshift(l)}l.items.push({text:String(li.item).trim(),done:false});hbCh=true});if(hbCh)notes.push("Lista")}
@@ -2704,13 +2830,17 @@ async function process(text){
 
     if(agCh){sortTasks();renderAgenda()} if(jCh)renderJournal(); if(mnCh){syncInputs();renderMoney()} if(scCh)renderGrades(); if(hbCh)renderHabitsLists(); if(glCh)renderGoals();
     const usedSrc=Array.isArray(parsed.used_sources)?parsed.used_sources:[];
-    S.history.push({role:"model",parts:[{text:reply}],ts:tUser+1,usedSources:usedSrc});if(S.history.length>50)S.history=S.history.slice(-50);
+    S.history.push({id:tUser+1,role:"model",parts:[{text:reply}],ts:tUser+1,usedSources:usedSrc});if(S.history.length>50)S.history=S.history.slice(-50);
     if(S.driveUrl&&S.token){driveRequest("archive_turn",{userText:text,reply,facts:parsed.save_facts||[]},6000,true).catch(()=>{})}
     if(S.memory.length>4500&&memCh)setTimeout(()=>autoCompressMemorySilently(),500);
 
-    voiceBusy=false;setAiStage("");setCoreMode('idle');Brain.refresh();
+    if(parsed.stop_voice){wakeOn=false;dialogOn=false;activeDialog=false;quiz.voiceMode=false;stopMic();updateVoiceBtns();setCoreMode('idle');$('micHint').textContent="Comando vocale spento"}
+    if(parsed.disable_tts){S.tts=false;stopAllSpeech();syncInputs()}
+
+    voiceBusy=false;setAiStage("");if(!parsed.stop_voice)setCoreMode('idle');Brain.refresh();
     addMsg('jarvis',reply,notes.join(" · "),waText,alarmData,musicData,tradingMode,remData,text,usedSrc);
-    speak(reply,activeDialog);await syncSave();
+    if(!parsed.disable_tts)speak(reply,activeDialog&&!parsed.stop_voice);
+    await syncSave();
     if(musicData)openExternal(musicData.url);else if(tradingMode)tab('trading');
   }catch(err){voiceBusy=false;setAiStage("");setCoreMode('idle');S.history.pop();addMsg('jarvis',"Errore AI: "+err.message);if(memCh)await syncSave();speak("Errore temporaneo, Signore.",activeDialog)}
   updateStatus();
@@ -2722,6 +2852,7 @@ function closeCmdPalette(){$('cmdPalette').classList.add('hidden')}
 function renderCmdPalette(rawQ){
   const q=String(rawQ||"").trim().toLowerCase(),res=[];
   const quickCmds=[
+    {ico:"💬",lbl:"Apri Chat Completa",run:()=>openChatSheet(true)},
     {ico:"📈",lbl:"Vai a Quant Lab & Monte Carlo",run:()=>{tab('trading');trSub('quant')}},
     {ico:"🎯",lbl:"Verifica Bot Expectancy & Win Rate (/winrate)",run:()=>{tab('trading');trSub('journal');checkBotWinRate(true,false)}},
     {ico:"📅",lbl:"Sincronizza Google Calendar (Bidirezionale)",run:()=>{tab('agenda');syncGoogleCal()}},
@@ -2729,7 +2860,7 @@ function renderCmdPalette(rawQ){
     {ico:"🔍",lbl:"Scansiona Documento OCR",run:()=>{tab('hub');hbSub('docs')}},
     {ico:"🧠",lbl:"Ricerca Semantica Vettoriale",run:()=>{tab('hub');hbSub('mem');$('memSearch').focus()}}
   ];
-  quickCmds.forEach((c,i)=>{if(!q||c.lbl.toLowerCase().includes(q))res.push({ico:c.ico,tag:"Azione",txt:c.lbl,fn:c.run})});
+  quickCmds.forEach(c=>{if(!q||c.lbl.toLowerCase().includes(q))res.push({ico:c.ico,tag:"Azione",txt:c.lbl,fn:c.run})});
   (S.tasks||[]).forEach(t=>{if(q&&(t.title||'').toLowerCase().includes(q))res.push({ico:"📅",tag:t.date||t.repeat,txt:`${t.time} ${t.title}`,fn:()=>{tab('agenda');if(t.date)selectDay(t.date)}})});
   (S.journal||[]).forEach(j=>{if(q&&((j.asset||'')+' '+(j.note||'')).toLowerCase().includes(q))res.push({ico:"💹",tag:j.date,txt:`${j.asset} ${j.pnl>=0?'+':''}${j.pnl}€ (${j.emotion||'Calma'})`,fn:()=>{tab('trading');trSub('journal')}})});
   (S.expenses||[]).forEach(x=>{if(q&&((x.cat||'')+' '+(x.note||'')).toLowerCase().includes(q))res.push({ico:"💶",tag:x.date,txt:`${x.type==='in'?'+':'-'}${x.amount}€ ${x.cat} · ${x.note||''}`,fn:()=>tab('money')})});
@@ -2740,7 +2871,7 @@ function renderCmdPalette(rawQ){
     ?window._cmdFns.map((r,i)=>`<button type="button" data-cmd-idx="${i}" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-[#8fe3ff]/15 border border-white/10 flex items-center gap-2"><span>${r.ico}</span><span class="flex-1 truncate text-[#e8eefc]">${esc(r.txt)}</span><span class="text-[10px] text-[#8fe3ff] mono shrink-0">${esc(r.tag)}</span></button>`).join('')
     :'<p class="text-[#7d8aa8] p-2">Nessun risultato.</p>';
 }
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if($('cmdPalette').classList.contains('hidden'))openCmdPalette();else closeCmdPalette()}else if(e.key==='Escape')closeCmdPalette()});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if($('cmdPalette').classList.contains('hidden'))openCmdPalette();else closeCmdPalette()}else if(e.key==='Escape'){closeCmdPalette();closeChatSheet()}});
 /* ===== HTML PART 7 END ===== */
 
 /* ===== HTML PART 8 START ===== */
@@ -2773,7 +2904,6 @@ function getTvSymbol(){if(customTvSym)return customTvSym;const sym=$('trSym')?.v
 function onAssetChange(){customTvSym="";if($('trCustomSym'))$('trCustomSym').value="";initTV(false);calcLots();renderWatchBars()}
 function loadCustomTicker(e){e.preventDefault();const raw=($('trCustomSym').value||"").trim().toUpperCase();if(!raw)return;customTvSym=raw;initTV(false);calcLots()}
 
-/* Riuso widget TradingView: non ricarica l'iframe se simbolo e timeframe non cambiano */
 function initTV(force=false){
   const box=$('tvBox');if(!box)return;
   const sym=getTvSymbol(),tf=TV_INT[$('trTf').value]||"15",key=sym+"|"+tf;
@@ -3070,9 +3200,8 @@ function addTrade(e){
   S.journal.unshift(tr);markEntityDirty('journal',tr);selectedJDate=dt;$('jPnl').value='';$('jNote').value='';
   chkState=[false,false,false,false,false,false];renderChecklist();renderJournal();renderMoney();syncSave();
 }
-function delTrade(id){markDeleted('journal',id);S.journal=S.journal.filter(x=>x.id!==id);renderJournal();renderMoney();syncSave()}
+function delTrade(id){markDeleted('journal',id);S.journal=S.journal.filter(x=>String(x.id)!==String(id));renderJournal();renderMoney();syncSave()}
 
-/* TRADE REPLAY SU CANVAS INTERATTIVO */
 function openTradeReplay(id){
   const tr=S.journal.find(x=>String(x.id)===String(id));if(!tr)return;
   clearInterval(replayState.timer);replayState.timer=null;
@@ -3107,7 +3236,6 @@ async function analyzeJournal(){if(!S.journal.length||!canUseAi())return alert("
 async function weeklyTradingReport(){if(!S.journal.length||!canUseAi())return alert("Servono trade.");const wk=S.journal.filter(j=>(j.date||"")>=isoOffset(-7)),use=wk.length?wk:S.journal.slice(0,15);$('jAiBox').classList.remove('hidden');$('jAiTitle').textContent="Report settimanale";$('jAiOut').textContent="Generazione...";try{const out=await callGemini(S.playbook,[{role:"user",parts:[{text:`Report settimanale:\n${use.map(j=>`${j.date}|${j.asset}|${j.pnl}|${j.emotion||'Calma'}|${j.note}`).join('\n')}\n1) Risultati 2) Errori 3) UNA sola cosa da correggere.`}]}],false,700,null,true);currentJText=out;$('jAiOut').innerHTML=formatRich(out);speak("Report settimanale pronto.",true)}catch(err){$('jAiOut').textContent=err.message}}
 function saveStrategyToMemory(){if(!currentJText)return;S.memSections.trading=(S.memSections.trading?S.memSections.trading+"\n\n":"")+stripMarkdown(currentJText);$('memTrading').value=S.memSections.trading;syncSave();speak("Salvato.",true)}
 
-/* CALENDARIO ECONOMICO + PRE-NEWS HIGH CHECKLIST */
 function renderPreNewsBanner(){
   const b=$('preNewsBanner');if(!b)return;const nowMs=Date.now();
   const soon=econCache.find(ev=>ev.impact==='High'&&ev.epochMs&&ev.epochMs>nowMs-15*60000&&ev.epochMs<nowMs+90*60000);
@@ -3127,7 +3255,7 @@ async function loadEconCal(show=true){
 /* ===== HTML PART 8 END ===== */
 
 /* ===== HTML PART 9 START ===== */
-/* ===== SOLDI: NET WORTH, BUDGET PREDITTIVO, WHAT-IF & REPORT PDF ===== */
+/* ===== SOLDI: NET WORTH, BUDGET PREDITTIVO, WHAT-IF, AZZERA 0€ & REPORT PDF ===== */
 function moneyStats(){
   const mo=todayISO().slice(0,7),prevMo=prevMonthISO(mo),moStart=mo+'-01';
   let inn=0,out=0,prevBal=0,prevIn=0,prevOut=0,allIn=0,allOut=0,byCat={};
@@ -3155,16 +3283,23 @@ async function genMonthlyPdf(){
     else out.textContent="Errore: "+(r.error||"");
   }catch(e){out.textContent="Errore: "+e.message}
 }
+async function resetWalletZero(){
+  if(!confirm("Vuoi azzerare tutti i movimenti attuali del portafoglio per ripartire pulito da 0.00 € (anche su Google Sheets)?"))return;
+  S.expenses.forEach(x=>{if(x&&x.id!=null)markDeleted('exp',x.id)});
+  S.expenses=[];
+  renderMoney();await syncSave();
+  speak("Portafoglio azzerato a zero euro, Signore.",true);
+}
 async function calibrateWalletPrompt(){
   const seen=new Set();
   S.expenses=S.expenses.filter(x=>{
     const note=(x.note||'').trim().toLowerCase();
-    if(/calibrazione portafoglio|rettifica saldo/i.test(note)){markDeleted('exp',x.id);return false}
+    if(/calibrazione portafoglio|rettifica saldo|spesa calcolata per lasciare/i.test(note)){markDeleted('exp',x.id);return false}
     const k=`${x.date||''}|${x.type}|${(+x.amount||0).toFixed(2)}|${note}`;
     if(seen.has(k)){markDeleted('exp',x.id);return false}
     seen.add(k);return true;
   });
-  const cur=moneyStats().totalBal,ans=prompt(`Totale dopo pulizia duplicati: ${cur.toFixed(2)} €.\nInserisci il saldo REALE attuale:`,cur.toFixed(2));
+  const cur=moneyStats().totalBal,ans=prompt(`Totale dopo pulizia duplicati: ${cur.toFixed(2)} €.\nInserisci il saldo REALE attuale (es. 0):`,cur.toFixed(2));
   if(ans===null)return;const target=parseFloat(ans.replace(',','.'));if(isNaN(target))return alert("Importo non valido.");
   const diff=+(target-cur).toFixed(2);
   if(Math.abs(diff)>=0.01){
@@ -3216,7 +3351,6 @@ function renderMoney(){
   const ms=moneyStats(),sg=S.savingsGoal||{},fmt=v=>(v>=0?'+':'')+v.toFixed(2),totFlow=Math.max(1,ms.inn+ms.out),inPct=Math.round(ms.inn*100/totFlow);
   if($('walletCard')){const pct=(sg.target>0)?Math.min(100,Math.round(((sg.saved||0)*100)/sg.target)):0;$('walletCard').innerHTML=`<div class="flex items-start justify-between gap-2"><div><div class="text-[11px] text-[#8fe3ff] font-medium tracking-wide">PORTAFOGLIO LIQUIDO</div><div class="text-3xl font-light ${ms.totalBal>=0?'text-[#8fe3ff]':'text-[#ffb454]'} mt-0.5 mono whitespace-nowrap">${fmt(ms.totalBal)} €</div></div><div class="text-right text-[11px] text-[#7d8aa8] mono space-y-0.5 shrink-0"><div>Riporto: <b class="${ms.prevBal>=0?'text-[#8fe3ff]':'text-[#ffb454]'}">${fmt(ms.prevBal)} €</b></div><div>Flusso mese: <b class="${ms.bal>=0?'text-[#8fe3ff]':'text-[#ffb454]'}">${fmt(ms.bal)} €</b></div></div></div><div class="space-y-1 mt-1"><div class="flex justify-between text-[10px] text-[#7d8aa8] mono"><span>Cashflow mese</span><span>+${ms.inn.toFixed(2)} € / -${ms.out.toFixed(2)} €</span></div><div class="w-full h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-[#8fe3ff] to-[#fde68a]" style="width:${inPct}%"></div></div></div>${sg.target>0?`<div class="space-y-1 pt-2"><div class="flex justify-between text-[11px] text-[#ffb454]"><span>🎯 ${esc(sg.title||'Obiettivo')}</span><span class="mono">${(+sg.saved||0).toFixed(2)}€ / ${sg.target}€ (${pct}%)</span></div><div class="w-full h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-[#8fe3ff]" style="width:${pct}%"></div></div></div>`:''}`}
   $('mStats').innerHTML=`<div class="rb"><div class="text-[10px] text-[#7d8aa8]">Entrate mese</div><div class="mono text-xs font-semibold text-[#8fe3ff] whitespace-nowrap">+${ms.inn.toFixed(2)} €</div></div><div class="rb"><div class="text-[10px] text-[#7d8aa8]">Uscite mese</div><div class="mono text-xs font-semibold text-[#ffb454] whitespace-nowrap">-${ms.out.toFixed(2)} €</div></div><div class="rb"><div class="text-[10px] text-[#7d8aa8]">Flusso mese</div><div class="mono text-xs font-semibold whitespace-nowrap ${ms.bal>=0?'text-[#8fe3ff]':'text-[#ffb454]'}">${fmt(ms.bal)} €</div></div>`;
-  /* Budget Predittivo */
   const nowD=new Date(),dayM=Math.max(1,nowD.getDate()),daysInM=new Date(nowD.getFullYear(),nowD.getMonth()+1,0).getDate();
   const estOut=(ms.out/dayM)*daysInM,estBal=ms.totalBal-(estOut-ms.out);
   if($('predBudgetBox'))$('predBudgetBox').innerHTML=`🔮 <b>Stima fine mese:</b> uscite previste <b class="mono text-[#ffb454]">-${estOut.toFixed(0)} €</b> (${(ms.out/dayM).toFixed(1)}€/gg) · Saldo stimato al ${daysInM}/${nowD.getMonth()+1}: <b class="mono ${estBal>=0?'text-[#8fe3ff]':'text-[#ffb454]'}">${estBal.toFixed(0)} €</b>`;
@@ -3267,7 +3401,6 @@ function sendLocalSwNotif(title,body,tagTab="agenda"){
 function checkDueNotifications(){
   const t=todayISO(),n=new Date(),nowM=n.getHours()*60+n.getMinutes();
   tasksForDate(t).filter(x=>!isTaskDone(x,t)).forEach(x=>{const[h,m]=(x.time||'09:00').split(':').map(Number),diff=h*60+m-nowM,k=t+'_'+x.id;if((diff===15||diff===0)&&!notifiedKeys[k+'_'+diff]){notifiedKeys[k+'_'+diff]=true;const msg=diff===0?`È ora: ${x.title}`:`Tra 15m (${x.time}): ${x.title}`;sendLocalSwNotif('J.A.R.V.I.S.',msg,'agenda');speak(msg,true)}});
-  /* Pre-news High 30m check in foreground */
   const nowMs=Date.now();
   (econCache||[]).forEach(ev=>{if(ev.impact==='High'&&ev.epochMs){const diffM=Math.round((ev.epochMs-nowMs)/60000);if(diffM>0&&diffM<=30&&!notifiedKeys['news_'+ev.title]){notifiedKeys['news_'+ev.title]=true;sendLocalSwNotif('⚠️ Pre-News High tra '+diffM+'m',`[${ev.country}] ${ev.title} — Controlla SL/Spread!`,'trading');renderPreNewsBanner()}}});
 }
@@ -3292,7 +3425,6 @@ function toggleTask(id){const t=S.tasks.find(x=>String(x.id)===String(id));if(!t
 function delTask(id){markDeleted('task',id);S.tasks=S.tasks.filter(x=>String(x.id)!==String(id));syncSave();renderAgenda()}
 function moveTaskToDate(id,newIso){const t=S.tasks.find(x=>String(x.id)===String(id));if(!t||!newIso)return;t.repeat="";t.date=newIso;markEntityDirty('tasks',t);sortTasks();renderAgenda();renderWeeklyAgenda();syncSave()}
 
-/* VISTA SETTIMANALE DRAG & DROP */
 function renderWeeklyAgenda(){
   const g=$('weekGrid');if(!g)return;
   const now=new Date(),dayIdx=(now.getDay()+6)%7;
@@ -3311,7 +3443,6 @@ function toggleGoalStep(gid,si){const g=S.goals.find(x=>String(x.id)===String(gi
 function delGoal(gid){markDeleted('goal',gid);S.goals=S.goals.filter(x=>String(x.id)!==String(gid));renderGoals();syncSave()}
 function renderGoals(){$('goalsList').innerHTML=S.goals.map(g=>{const pct=Math.round(g.steps.filter(s=>s.done).length*100/(g.steps.length||1));return`<div class="rb space-y-2"><div class="flex items-center justify-between text-xs"><div class="min-w-0"><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/8 text-[#8fe3ff]">${esc(g.period)}</span> <b class="ml-1 text-white">${esc(g.title)}</b></div><span class="mono text-[11px] text-[#8fe3ff]">${pct}% <button type="button" data-del-goal="${g.id}" class="text-[#7d8aa8] ml-1">✕</button></span></div><div class="space-y-1">${g.steps.map((s,i)=>`<button type="button" data-tog-goal="${g.id}:${i}" class="block w-full text-left text-xs ${s.done?'line-through text-[#7d8aa8]':'text-[#e8eefc]'}">${s.done?'☑':'☐'} ${esc(s.text)}</button>`).join('')}</div></div>`}).join('')||'<p class="text-xs text-[#7d8aa8]">Nessun obiettivo.</p>'}
 
-/* HEATMAP ABITUDINI & STUDIO (12 SETTIMANE) */
 function renderHabitsHeatmap(){
   const el=$('habitsHeatmap');if(!el)return;
   const cells=[];let maxStreak=0;
@@ -3383,7 +3514,6 @@ function calcNeededGrade(){
   if(!isNaN(hyp)&&$('predOut')){const newAvg=(sum+hyp)/(n+1),diff=newAvg-curAvg;$('predOut').innerHTML=`Media: ${curAvg.toFixed(2)} → <b class="${diff>=0?'text-[#8fe3ff]':'text-[#ffb454]'}">${newAvg.toFixed(2)}</b> (${diff>=0?'+':''}${diff.toFixed(2)})`}
 }
 
-/* PLANNER STUDIO AUTOMATICO CHE EVITA CALCIO (MAR/GIO/SAB) E PRIORITIZZA VERIFICHE */
 function generateSmartCalcioPlan(){
   const ver=S.tasks.filter(t=>t.date&&t.date>=todayISO()&&!t.done&&isSchoolTestTask(t)).sort((a,b)=>a.date.localeCompare(b.date));
   const lows=getLowGradeSubjects();
@@ -3392,10 +3522,10 @@ function generateSmartCalcioPlan(){
   for(let d=0;d<6&&sessions.length<5;d++){
     const iso=isoOffset(d),dw=dowFromISO(iso);
     let slot="15:30";
-    if(dw==="TUE"||dw==="THU")slot="15:00"; /* Calcio 17:30-19:30 */
-    else if(dw==="SAT")slot="18:00"; /* Partita 14:00-17:00 */
-    else if(dw==="WED")slot="17:00"; /* Trading 15:00-16:30 */
-    else if(dw==="FRI")slot="16:15"; /* Trading 15:00-16:00 */
+    if(dw==="TUE"||dw==="THU")slot="15:00";
+    else if(dw==="SAT")slot="18:00";
+    else if(dw==="WED")slot="17:00";
+    else if(dw==="FRI")slot="16:15";
     const subj=focusSubj[sessions.length%focusSubj.length];
     sessions.push({date:iso,time:slot,title:`Studio (45m): ${subj}`});
   }
@@ -3409,7 +3539,6 @@ async function importDidup(e){const files=Array.from(e.target.files||[]);if(!fil
 async function generateStudyPlan(e){e.preventDefault();if(!canUseAi())return;const subj=$('stSubj').value.trim(),dt=$('stDate').value;$('stOut').classList.remove('hidden');$('stOut').textContent="Generazione...";$('stAddBtn').classList.add('hidden');try{const schema={type:"OBJECT",properties:{planText:{type:"STRING"},sessions:{type:"ARRAY",items:{type:"OBJECT",properties:{date:{type:"STRING"},time:{type:"STRING"},title:{type:"STRING"}},required:["date","time","title"]}}},required:["planText","sessions"]},p=safeParseJson(await callGemini("Piano ripasso a ritroso considerando Calcio (Mar/Gio 17:30-19:30, Sab 14-17).",[{role:"user",parts:[{text:`Oggi=${todayISO()}, verifica "${subj}" il ${dt}.`}]}],true,800,schema,true));studyPlanTasks=p.sessions||[];$('stOut').innerHTML=formatRich(p.planText||"Pronto.");if(studyPlanTasks.length)$('stAddBtn').classList.remove('hidden')}catch(err){$('stOut').textContent=err.message}}
 function addStudyPlanToAgenda(){studyPlanTasks.forEach((s,i)=>{const tk={id:Date.now()+i*10,date:s.date,repeat:"",time:s.time||'15:30',category:"SCUOLA",title:s.title,done:false,doneDates:[]};S.tasks.push(tk);markEntityDirty('tasks',tk)});sortTasks();studyPlanTasks=[];$('stAddBtn').classList.add('hidden');renderAgenda();syncSave();speak("Sessioni aggiunte in agenda.",true)}
 
-/* QUIZ & MODALITÀ INTERROGAZIONE VOCALE */
 function toggleVoiceQuiz(){
   quiz.voiceMode=!quiz.voiceMode;
   const b=$('voiceQuizBtn');
@@ -3437,7 +3566,6 @@ function addQuizBubble(w,t){const d=document.createElement('div');d.className=w=
 async function explainHomeworkPhoto(e){const f=e.target.files[0];if(!f)return;e.target.value='';if(!canUseVision())return alert("Accedi prima.");$('hwOut').classList.remove('hidden');$('hwOut').textContent="Analisi...";$('hwBtns').classList.add('hidden');try{const img=await fileToJpegBase64(f,1000),out=await callGemini("Tutor per Andrea: spiega e svolgi passo dopo passo in modo chiaro e pulito.",[{role:"user",parts:[{text:`Materia: ${$('hwSubj').value||'Compito'}`},{inlineData:{mimeType:img.mime,data:img.data}}]}],false,1050,null,true);lastHomeworkSummary=out.slice(0,450);$('hwOut').innerHTML=formatRich(out);$('hwBtns').classList.remove('hidden');speak("Spiegazione pronta.",true)}catch(err){$('hwOut').textContent=err.message}}
 function quizFromHomework(){if(!lastHomeworkSummary)return;$('qSubj').value=$('hwSubj').value.trim()||"Ripasso";scSub('quiz');startQuiz(lastHomeworkSummary)}
 
-/* FLASHCARD CON RIPETIZIONE SPAZIATA (ALGORITMO SM-2) */
 async function createFlashcardsFromPhoto(e){
   const f=e.target.files[0];if(!f)return;e.target.value='';if(!canUseVision())return alert("Accedi prima.");
   const box=$('flashcardsBox'),list=$('flashcardsList');box.classList.remove('hidden');list.innerHTML="Generazione 5 Flashcard SM-2...";
@@ -3586,7 +3714,7 @@ function addManualLesson(){const t=prompt("Regola o errore da non ripetere mai p
 function delLesson(id){markDeleted('lesson',id);S.lessons=S.lessons.filter(x=>String(x.id)!==String(id));renderLessonsList();syncSave()}
 function renderLessonsList(){const el=$('lessonsList');if(!el)return;el.innerHTML=S.lessons.map(l=>`<div class="rb flex justify-between items-center gap-2"><span><span class="text-[#e8eefc]">${esc(l.text)}</span> <span class="text-[10px] text-[#7d8aa8]">(${formatDateBadge(l.date)})</span></span><button type="button" data-del-lesson="${l.id}" class="text-[#7d8aa8] px-1">✕</button></div>`).join('')||'<p class="text-xs text-[#7d8aa8]">Nessuna lezione registrata.</p>'}
 async function runAgentReach(){const q=$('arQ').value.trim(),tp=$('arType').value;if(!q||!S.driveUrl)return alert("Inserisci un URL o argomento.");const o=$('arOut');o.classList.remove('hidden');o.textContent=`Agent-Reach (${tp}) in corso...`;try{const res=await driveRequest("agent_reach",{query:q,type:tp});if(!res.ok)throw new Error(res.error||"Errore");o.innerHTML=formatRich(res.results||"Nessun dato.")}catch(e){o.textContent="Errore: "+e.message}}
-function auditJarvisSecurity(){const res=["✓ Chiavi AI & Telegram isolate in ScriptProperties (0 segreti in browser/JSON).","✓ Auth Session Token HMAC revocabile (jti blacklist su logout) + hash rafforzato.","✓ Rate-limit su login, ai_chat, create_doc e agent_reach.","✓ Isolamento Prompt-Injection a 2 passaggi (readOnly=true su mail/web) + conferma esplicita.","✓ Stato locale in IndexedDB cifrato AES-GCM (WebCrypto PBKDF2)."];const o=$('strixOut');o.classList.remove('hidden');o.innerHTML=formatRich("**Audit sicurezza Jarvis (Strix)**:\n\n"+res.join("\n"))}
+function auditJarvisSecurity(){const res=["✓ Chiavi AI & Telegram isolate in ScriptProperties (0 segreti in browser/JSON).","✓ Auth Session Token HMAC revocabile (jti blacklist su logout) + hash 4000 round.","✓ Rate-limit su login, ai_chat, create_doc e agent_reach.","✓ Isolamento Prompt-Injection a 2 passaggi (readOnly=true) + conferma esplicita.","✓ Stato locale in IndexedDB cifrato AES-GCM (WebCrypto PBKDF2)."];const o=$('strixOut');o.classList.remove('hidden');o.innerHTML=formatRich("**Audit sicurezza Jarvis (Strix)**:\n\n"+res.join("\n"))}
 async function auditCustomCode(){const txt=$('strixIn').value.trim();if(!txt||!canUseAi())return alert("Incolla codice o URL.");const o=$('strixOut');o.classList.remove('hidden');o.textContent="Scansione difensiva Strix...";try{const out=await callGemini("Sei Strix auditor difensivo (OWASP). Elenca vulnerabilità reali e correzioni.",[{role:"user",parts:[{text:txt.slice(0,6000)}]}],false,850,null,true);o.innerHTML=formatRich(out)}catch(e){o.textContent="Errore: "+e.message}}
 
 /* MEMORIA A GRAFO, RICERCA SEMANTICA, TELEMETRIA & MIGRAZIONE */
@@ -3635,8 +3763,6 @@ function hasAnyAiKey(){const ss=S.secretsStatus||{};return Boolean(ss.gem1||ss.g
 function canUseAi(){return Boolean(S.driveUrl&&(hasAnyAiKey()||S.driveLoaded))}
 function canUseVision(){return Boolean(S.driveUrl&&(S.secretsStatus?.gem1||S.secretsStatus?.gem2||S.secretsStatus?.groq||S.driveLoaded))}
 function tick(){const n=new Date();$('clock').textContent=n.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
-function updateStatus(){$('driveBadge').textContent=S.driveLoaded?"Cloud":"Locale"}
-function setDriveBadge(s){const el=$('driveBadge');if(el)el.textContent=s==='saving'?'Sync...':s==='ok'?'Cloud':'Locale'}
 function syncInputs(){
   const tgBtn=(el,on,t1='ON',t2='OFF')=>{if(!el)return;el.textContent=on?t1:t2;el.className="px-3 py-1 rounded-full text-[10px] font-semibold "+(on?"bg-[#8fe3ff] text-[#050810]":"bg-white/8 text-[#7d8aa8]")};
   const ss=S.secretsStatus||{},setV=(id,v)=>{const el=$(id);if(el&&document.activeElement!==el)el.value=v};
@@ -3665,29 +3791,30 @@ function savePlaybook(){S.memory=$('memory').value.trim();S.memSections={trading
 function resetPlaybook(){$('playbook').value=DEFAULT_PLAYBOOK;savePlaybook()}
 async function manualDriveSave(){readSettingsInputs();saveLocalOnly();setDriveBadge('saving');try{const res=await driveRequest("save",exportState());if(!res.ok){setDriveBadge('err');return alert("Errore: "+res.error)}S.driveLoaded=true;if(res.savedAt)S.lastUpdatedAt=res.savedAt;S.lastPullTs=Date.now();setDriveBadge('ok');alert("Salvato su Drive!")}catch(e){setDriveBadge('err');alert("Errore: "+e.message)}}
 async function testPushNotif(){await saveSettings();try{const r=await driveRequest("test_push");alert(r.ok?"Notifica push inviata!":"Errore: "+r.error)}catch(e){alert("Errore: "+e.message)}}
-async function clearChat(){$('chat').innerHTML='';S.history=[];await syncSave(true);addMsg('jarvis',"Conversazione ripulita, Signore. I Fatti Permanenti restano salvi.")}
+async function clearChat(){$('chat').innerHTML='';msgStore.length=0;S.history=[];await syncSave(true);addMsg('jarvis',"Conversazione ripulita, Signore. I Fatti Permanenti restano salvi.")}
 function sendText(e){e.preventDefault();primeAudio();const t=$('txt').value.trim();if(!t)return;$('txt').value='';addMsg('user',t);handleVoiceOrText(t)}
-function quick(t){primeAudio();addMsg('user',t);process(t)}
+function quick(t){primeAudio();openChatSheet(false);addMsg('user',t);process(t)}
 function detectConsultedModules(t){const l=t.toLowerCase(),mods=['memoria'];if(/\b(trad|xau|oro|merc|grafico|backtest|strateg|dxy|smt|adx|btc|eth|forex|azioni|sl|tp|long|short)\b/.test(l))mods.push('trading','bot');if(/\b(sold|spes|budget|net worth|progett|ricc|guadagn|entrata|uscita|€|euro|portafoglio)\b/.test(l))mods.push('soldi');if(/\b(agend|oggi|domani|impegno|orari|riunione|calcio|partita|piani|obiettiv|abitudin)\b/.test(l))mods.push('agenda');if(/\b(scuol|vot|zaino|materi|verific|interrog|compit|studi|latino|filosof|storia|fisic|matem|scienz)\b/.test(l))mods.push('scuola');if(/\b(mail|gmail|email|messagg)\b/.test(l))mods.push('mail');if(/\b(skill|libro|lezion|court|shark|agency|panel|impara)\b/.test(l))mods.push('skill');return[...new Set(mods)]}
 function localAnswer(t){const l=t.toLowerCase(),n=new Date();if(/\b(che ore|che ora è|dimmi l'ora)\b/.test(l)){Brain.fire(['agenda']);return`Sono le ${n.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}, Signore.`}if(/che giorno|data di oggi/.test(l)){Brain.fire(['agenda']);return`Oggi è ${n.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}.`}if(/quanto ho fatto|totale.*(trading|journal)|bilancio.*journal/i.test(l)){Brain.fire(['trading','bot']);const st=journalStats(),f=v=>(v>=0?'+':'')+v.toFixed(2);return`Journal:\n- Oggi: ${f(st.todT)} €\n- Mese: ${f(st.moT)} €\n- Totale (${st.count} trade, WR ${st.wr}%): ${f(st.tot)} €`}if(/\b(ultim[ei]|elenca|dimmi|quali)\b.*\bvoti\b|\bche voti ho\b/i.test(l)){Brain.fire(['scuola']);if(!S.grades.length)return"Non ci sono ancora voti salvati.";const avg=(S.grades.reduce((s,g)=>s+(+g.val||0),0)/S.grades.length).toFixed(2),lows=getLowGradeSubjects();return`Ultimi voti (media ${avg}):\n`+S.grades.slice(0,10).map(g=>`• ${g.subj}: ${g.val} (${formatDateBadge(g.date)})`).join('\n')+(lows.length?`\n\nPriorità studio (<${S.targetGrade}): `+lows.map(x=>`${x.subj} (${x.avg.toFixed(2)})`).join(', '):'')}if(/quanto ho speso|totale.*spese|saldo.*mese|portafoglio|quanti soldi ho|net worth/i.test(l)){Brain.fire(['soldi']);const ms=moneyStats(),nw=calcNetWorth();return`Net Worth Reale: ${nw.total>=0?'+':''}${nw.total.toFixed(2)}€ (Liquidità: ${ms.totalBal.toFixed(2)}€ + Progetti: ${nw.projNet.toFixed(2)}€ + Salvadanaio: ${nw.sav.toFixed(2)}€).\nQuesto mese: +${ms.inn.toFixed(2)}€ / -${ms.out.toFixed(2)}€.`}return null}
-function morningBriefing(){primeAudio();Brain.fire(['agenda','scuola']);const td=dowFromISO(todayISO()),todTasks=tasksForDate(todayISO()).filter(t=>!isTaskDone(t,todayISO())).sort((a,b)=>a.time.localeCompare(b.time)),ver=S.tasks.filter(x=>x.date&&x.date>=todayISO()&&!x.done&&isSchoolTestTask(x)).sort((a,b)=>a.date.localeCompare(b.date))[0],lows=getLowGradeSubjects(),msg=`Mattino (${DOW_NAMES[td]} ${formatDateBadge(todayISO())}):\n• Scuola: ${SCHOOL_TIMETABLE[td]||'Riposo'}\n• Agenda: ${todTasks.length?todTasks.map(t=>t.time+' '+t.title).join(' · '):'nessun impegno'}\n${ver?'• Prossima verifica: '+formatDateBadge(ver.date)+' '+ver.title+'\n':''}${lows.length?'• Priorità studio (<'+S.targetGrade+'): '+lows.map(x=>x.subj+' '+x.avg.toFixed(2)).join(', ')+'\n':''}Cosa vuole spostare oggi, Signore?`;addMsg('jarvis',msg,"Briefing");speak(msg,true)}
-function eveningReview(){primeAudio();Brain.fire(['agenda','scuola']);const tod=todayISO(),all=tasksForDate(tod),dn=all.filter(t=>isTaskDone(t,tod)),td=all.filter(t=>!isTaskDone(t,tod)),tom=dowFromISO(tomorrowISO()),lows=getLowGradeSubjects(),msg=`Revisione serale:\n• Fatti (${dn.length}): ${dn.map(t=>t.title).join(', ')||'nessuno'}\n• Rimasti (${td.length}): ${td.map(t=>t.title).join(', ')||'tutto fatto!'}\n• Domani (${DOW_NAMES[tom]}): ${SCHOOL_TIMETABLE[tom]||'Riposo'}\n${lows.length?'• Voti da recuperare con Pomodoro: '+lows.map(x=>x.subj+' ('+x.avg.toFixed(2)+')').join(', ')+'\n':''}Vuole spostare qualcosa a domani?`;addMsg('jarvis',msg,"Sera");speak(msg,true)}
+function morningBriefing(){primeAudio();openChatSheet(false);Brain.fire(['agenda','scuola']);const td=dowFromISO(todayISO()),todTasks=tasksForDate(todayISO()).filter(t=>!isTaskDone(t,todayISO())).sort((a,b)=>a.time.localeCompare(b.time)),ver=S.tasks.filter(x=>x.date&&x.date>=todayISO()&&!x.done&&isSchoolTestTask(x)).sort((a,b)=>a.date.localeCompare(b.date))[0],lows=getLowGradeSubjects(),msg=`Mattino (${DOW_NAMES[td]} ${formatDateBadge(todayISO())}):\n• Scuola: ${SCHOOL_TIMETABLE[td]||'Riposo'}\n• Agenda: ${todTasks.length?todTasks.map(t=>t.time+' '+t.title).join(' · '):'nessun impegno'}\n${ver?'• Prossima verifica: '+formatDateBadge(ver.date)+' '+ver.title+'\n':''}${lows.length?'• Priorità studio (<'+S.targetGrade+'): '+lows.map(x=>x.subj+' '+x.avg.toFixed(2)).join(', ')+'\n':''}Cosa vuole spostare oggi, Signore?`;addMsg('jarvis',msg,"Briefing");speak(msg,true)}
+function eveningReview(){primeAudio();openChatSheet(false);Brain.fire(['agenda','scuola']);const tod=todayISO(),all=tasksForDate(tod),dn=all.filter(t=>isTaskDone(t,tod)),td=all.filter(t=>!isTaskDone(t,tod)),tom=dowFromISO(tomorrowISO()),lows=getLowGradeSubjects(),msg=`Revisione serale:\n• Fatti (${dn.length}): ${dn.map(t=>t.title).join(', ')||'nessuno'}\n• Rimasti (${td.length}): ${td.map(t=>t.title).join(', ')||'tutto fatto!'}\n• Domani (${DOW_NAMES[tom]}): ${SCHOOL_TIMETABLE[tom]||'Riposo'}\n${lows.length?'• Voti da recuperare con Pomodoro: '+lows.map(x=>x.subj+' ('+x.avg.toFixed(2)+')').join(', ')+'\n':''}Vuole spostare qualcosa a domani?`;addMsg('jarvis',msg,"Sera");speak(msg,true)}
 function suggestOutings(){const ms=moneyStats();quick(`Consigliami 3 idee per uscite o cene in base ai miei gusti (${S.memSections.tastes||'nessuno'}) e al portafoglio reale (${ms.totalBal.toFixed(2)}€).`)}
 
-function renderChatHistory(){$('chat').innerHTML='';if(S.history.length)S.history.forEach((i,idx)=>{const t=i.parts?.[0]?.text||"";if(t){const prevU=idx>0?(S.history[idx-1]?.parts?.[0]?.text||""):"";addMsg(i.role==='user'?'user':'jarvis',t,"","","","","","",prevU,i.usedSources||[])}});else addMsg('jarvis',canUseAi()?"Sistemi online, Signore. HOLO-GLASS & Delta Sync attivi.":"Drive collegato! Configura una chiave AI in ⚙.")}
+function renderChatHistory(){$('chat').innerHTML='';msgStore.length=0;if(S.history.length)S.history.forEach((i,idx)=>{const t=i.parts?.[0]?.text||"";if(t){const prevU=idx>0?(S.history[idx-1]?.parts?.[0]?.text||""):"";addMsg(i.role==='user'?'user':'jarvis',t,"","","","","","",prevU,i.usedSources||[])}});else addMsg('jarvis',canUseAi()?"Sistemi online, Signore. Cervello 3D & Sync Totale attivi.":"Drive collegato! Configura una chiave AI in ⚙.");if($('chatCountBadge'))$('chatCountBadge').textContent=S.history.length?`${S.history.length} msg`:"Chat"}
 function renderAll(){renderDash();renderAgenda();renderPlans();renderJournal();renderChartsHistory();renderChecklist();calcLots();renderMoney();renderProjects();renderPriceAlerts();renderTradingVideos();renderStrategies();renderBotWinRate();renderRiskStatus();renderCourtArchive();renderSkillsList();renderLessonsList();renderLearningPanel();renderFactsList();renderOcrArchive();renderSm2Queue();renderTelemetryList();renderGoals();renderHabitsLists();renderGrades();renderTemplates();renderPendingEmails();renderWatchBars();Brain.refresh()}
 
 function bindAllEvents(){
   regAct({
-    backToEmailStep,openCmdPalette,closeCmdPalette,lockJarvis:()=>lockJarvis(true),
-    pullFromDrive:()=>pullFromDrive(true),openSettings:()=>openSettings(false),openSettingsFocus:()=>openSettings(true),closeSettings,
+    backToEmailStep,openCmdPalette,closeCmdPalette,openChatSheet:()=>openChatSheet(true),closeChatSheet,
+    lockJarvis:()=>lockJarvis(true),pullFromDrive:()=>pullFromDrive(true),
+    openSettings:()=>openSettings(false),openSettingsFocus:()=>openSettings(true),closeSettings,
     closeNodeModal,toggleMic,openVoiceDock,closeVoiceDock,copyLastClean,clearChat,
     loadWatchlist:()=>loadWatchlist(true),forceReloadTV:()=>initTV(true),openMt5:()=>openExternal('metatrader5://'),
     analyzeLiveChart,copyChart:()=>copyCleanText(currentChartText),waChart:()=>openWhatsApp(currentChartText),shareChart:()=>shareText(currentChartText),clearCharts,
     resetKillSwitch,runAccountMonteCarlo,loadQuantConfluence:()=>loadQuantConfluence(true),runBacktestUI,runFactoryUI,runScoutUI,runEvolveUI,
     copyMt5EaCode,copyPythonBacktestCode,checkBotWinRate:()=>checkBotWinRate(true,false),checkBotWrChat:()=>{closeVoiceDock();checkBotWinRate(true,true)},
     weeklyTradingReport,analyzeJournal,prevJMonth:()=>shiftJMonth(-1),nextJMonth:()=>shiftJMonth(1),jAllDays:()=>selectJDay('ALL'),saveStrategyToMemory,loadEconCal:()=>loadEconCal(true),
-    genMonthlyPdf,calibrateWalletPrompt,confirmCsvImport,detectSubscriptions,
+    genMonthlyPdf,calibrateWalletPrompt,resetWalletZero,confirmCsvImport,detectSubscriptions,
     syncGoogleCal,enableNotifications,waAgenda:()=>openWhatsApp(agendaSummary()),speakAgenda:()=>speak(agendaSummary(),true),
     prevMonth:()=>shiftMonth(-1),nextMonth:()=>shiftMonth(1),allDays:()=>selectDay('ALL'),
     prevWeek:()=>{weekOffset--;renderWeeklyAgenda()},nextWeek:()=>{weekOffset++;renderWeeklyAgenda()},aiSplitGoal,
@@ -3714,7 +3841,6 @@ function bindAllEvents(){
     testVoice,toggleTTS,testPushNotif,manualDriveSave,saveSettings,registerBiometric,unlockBiometric
   });
 
-  /* Event Delegation per liste dinamiche */
   document.addEventListener('click',e=>{
     const t=e.target.closest('button,div');if(!t)return;
     if(t.dataset.watchSym)selectWatchSym(t.dataset.watchSym);
@@ -3775,7 +3901,6 @@ function bindAllEvents(){
     else if(t.dataset.cmdIdx!=null){const f=window._cmdFns?.[Number(t.dataset.cmdIdx)];closeCmdPalette();if(f)f.fn()}
   });
 
-  /* Form Submits & Inputs */
   const onSub=(id,fn)=>{const el=$(id);if(el)el.addEventListener('submit',fn)};
   onSub('lockForm',e=>{e.preventDefault();handleLockSubmit()});onSub('chatForm',sendText);onSub('alertForm',addPriceAlertForm);onSub('customTickerForm',loadCustomTicker);
   onSub('tradeForm',addTrade);onSub('expenseForm',addExpenseForm);onSub('projectForm',addProject);onSub('budgetForm',saveBudget);onSub('savingsForm',saveSavingsGoal);
@@ -3788,14 +3913,14 @@ function bindAllEvents(){
   ['lotBal','lotRisk'].forEach(id=>onChg(id,'input',()=>calcLots(true)));['lotEntry','lotSl','lotTp'].forEach(id=>onChg(id,'input',()=>calcLots(false)));
   ['rkMaxLoss','rkMaxTrades','rkKillStreak'].forEach(id=>onChg(id,'change',saveRiskCfg));
   onChg('whatIfSlider','input',renderWhatIf);onChg('tgSubj','change',calcNeededGrade);onChg('tgVal','input',calcNeededGrade);onChg('predNewGrade','input',calcNeededGrade);
-  onChg('cmdInp','input',e=>renderCmdPalette(e.target.value));onChg('memSearch','input',searchMemoryInstant);onChg('ocrSearch','input',()=>renderOcrArchive());
+  onChg('cmdInp','input',e=>renderCmdPalette(e.target.value));onChg('chatSearchInp','input',e=>filterChatMessages(e.target.value));
+  onChg('memSearch','input',searchMemoryInstant);onChg('ocrSearch','input',()=>renderOcrArchive());
   onChg('voiceRate','input',e=>{$('voiceRateVal').textContent=e.target.value});onChg('voicePitch','input',e=>{$('voicePitchVal').textContent=e.target.value});
-  onChg('voiceDockBackdrop','click',closeVoiceDock);
+  onChg('voiceDockBackdrop','click',closeVoiceDock);onChg('chatSheetBackdrop','click',closeChatSheet);
   onChg('chartFile','change',analyzePhotoChart);onChg('histCsvFile','change',importHistoricalCsv);onChg('receiptFile','change',importReceipt);onChg('csvFile','change',importCsv);
   onChg('gradesImgFile','change',importGradesImg);onChg('didupFile','change',importDidup);onChg('hwFile','change',explainHomeworkPhoto);onChg('fcFile','change',createFlashcardsFromPhoto);
   onChg('ocrFile','change',scanOcrDocument);onChg('bookFile','change',importBookToSkill);onChg('backupFile','change',importBackupJson);
 
-  /* Drag & Drop Agenda Settimanale */
   document.addEventListener('dragstart',e=>{const card=e.target.closest('[data-drag-task]');if(card)e.dataTransfer.setData('text/plain',card.dataset.dragTask)});
   document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop-date]'))e.preventDefault()});
   document.addEventListener('drop',e=>{const zone=e.target.closest('[data-drop-date]');if(!zone)return;e.preventDefault();const tid=e.dataTransfer.getData('text/plain');if(tid)moveTaskToDate(tid,zone.dataset.dropDate)});
@@ -3821,7 +3946,8 @@ function init(){
   else{$('badge').textContent="SIRI";$('micHint').textContent="Trascina il cervello · Tocca un nodo · Swipe su"}
   document.addEventListener('visibilitychange',()=>{if(document.hidden){flushSaveKeepalive()}else if(S.driveLoaded){flushPendingQueue();checkRemoteVersion(true)}});
   window.addEventListener('pagehide',()=>flushSaveKeepalive());
-  window.addEventListener('online',()=>{if(S.driveLoaded){flushPendingQueue();checkRemoteVersion(true)}});
+  window.addEventListener('online',()=>{setDriveBadge('saving');if(S.driveLoaded){flushPendingQueue();runDeltaSync(false);checkRemoteVersion(true)}});
+  window.addEventListener('offline',()=>setDriveBadge('err'));
   window.addEventListener('focus',()=>{if(S.driveLoaded){flushPendingQueue();checkRemoteVersion(true)}});
   setInterval(()=>{if(!document.hidden&&S.driveLoaded)checkRemoteVersion(false)},25000);
 
