@@ -4,158 +4,184 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
-  <title>J.A.R.V.I.S. // Quantum Core v14</title>
+  <title>J.A.R.V.I.S. // Holo-Core v14</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="JARVIS">
-  <meta name="theme-color" content="#030812">
+  <meta name="theme-color" content="#02040a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   <style>
     :root{
-      --bg-void:#030812;--bg-deep:#060e1f;--bg-glass:rgba(13,22,40,.72);--bg-frosted:rgba(16,26,46,.76);
-      --border-subtle:rgba(255,255,255,.09);--border-cyan:rgba(56,189,248,.38);--border-amber:rgba(251,191,36,.55);
-      --cyan:#38bdf8;--cyan-bright:#00f0ff;--cyan-glow:rgba(56,189,248,.38);
-      --amber:#f59e0b;--amber-glow:rgba(245,158,11,.38);
-      --green:#10b981;--red:#f43f5e;--text:#f1f5f9;--muted:#94a3b8;--dim:#64748b;
-      --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;--mono:'JetBrains Mono',monospace;
+      --bg-void:#02040a;--bg-night:#050b18;--bg-glass:rgba(9,17,34,.62);--bg-crystal:rgba(14,26,52,.58);
+      --border-ice:rgba(125,211,252,.22);--border-cyan:rgba(0,240,255,.45);--border-violet:rgba(139,92,246,.38);--border-amber:rgba(251,191,36,.55);
+      --cyan:#00f0ff;--ice:#7dd3fc;--electric:#38bdf8;--violet:#a78bfa;--amber:#fbbf24;--green:#10b981;--red:#f43f5e;
+      --glow-cyan:rgba(0,240,255,.38);--glow-ice:rgba(125,211,252,.25);--glow-violet:rgba(167,139,250,.28);
+      --text:#f8fafc;--muted:#94a3b8;--dim:#64748b;
+      --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;--display:'Orbitron',monospace;--mono:'JetBrains Mono',monospace;
       --r-sm:10px;--r-md:16px;--r-lg:22px;--r-full:9999px;
-      --ease:cubic-bezier(.4,0,.2,1);--elastic:cubic-bezier(.18,.89,.32,1.28);
+      --ease:cubic-bezier(.4,0,.2,1);--elastic:cubic-bezier(.18,.89,.32,1.25);
+      --spec:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,240,255,.08);
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
     input,textarea,select{user-select:text}
     html,body{width:100%;height:100%;overflow:hidden;background:var(--bg-void);color:var(--text);font-family:var(--font);font-size:13.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
-    ::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-thumb{background:rgba(56,189,248,.25);border-radius:4px}
+    ::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-thumb{background:rgba(0,240,255,.28);border-radius:4px}
 
-    .space-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,rgba(14,45,78,.38) 0%,rgba(5,12,26,.92) 55%,#030812 100%)}
+    /* SFONDO VOLUMETRICO HOLO-SPACE */
+    .space-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+      radial-gradient(circle at 50% 44%,rgba(0,180,255,.11) 0%,rgba(28,18,66,.16) 36%,rgba(3,7,18,.95) 68%,#02040a 100%),
+      radial-gradient(circle at 18% 20%,rgba(56,189,248,.08),transparent 42%),
+      radial-gradient(circle at 84% 78%,rgba(139,92,246,.08),transparent 45%)}
+    .space-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 35%,rgba(2,4,10,.72) 100%);pointer-events:none}
     #app-viewport{position:relative;width:100vw;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);z-index:1;overflow:hidden}
 
-    /* HUD SUPERIORE (SCREENSHOT STYLE) */
-    .hud-top{position:relative;z-index:35;padding:10px 18px 8px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
-    .hud-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .intel-wrap{display:flex;align-items:baseline;gap:8px}
-    .intel-num{font-size:28px;font-weight:800;line-height:1;color:var(--cyan);text-shadow:0 0 18px var(--cyan-glow)}
-    .intel-lbl{font-size:13px;font-weight:500;color:var(--muted)}
-    .hud-right{display:flex;align-items:center;gap:8px}
-    .neurons-pill{padding:5px 12px;border-radius:var(--r-full);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;backdrop-filter:blur(12px)}
-    .neurons-pill strong{color:var(--text);font-weight:700}
-    .econ-mini-pill{padding:5px 10px;border-radius:var(--r-full);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);font-family:var(--mono);font-size:10.5px;color:var(--green);cursor:pointer;white-space:nowrap}
-    .econ-mini-pill.blackout{background:rgba(244,63,94,.16);border-color:var(--red);color:#fb7185;animation:pulseDot 1.3s infinite}
-    .intel-track{width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
-    .intel-fill{height:100%;width:48%;background:linear-gradient(90deg,var(--cyan-bright) 0%,#67e8f9 45%,var(--amber) 100%);border-radius:3px;box-shadow:0 0 10px rgba(56,189,248,.45);transition:width .7s var(--ease)}
+    /* HUD SUPERIORE STARK / VISIONOS */
+    .hud-top{position:relative;z-index:35;padding:10px 16px 7px;display:flex;flex-direction:column;gap:6px;flex-shrink:0;background:linear-gradient(to bottom,rgba(2,4,10,.9),rgba(2,4,10,.35) 75%,transparent)}
+    .hud-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .intel-wrap{display:flex;align-items:baseline;gap:9px}
+    .intel-num{font-family:var(--display);font-size:24px;font-weight:900;line-height:1;background:linear-gradient(180deg,#fff 20%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px var(--glow-cyan))}
+    .intel-meta{display:flex;flex-direction:column}
+    .intel-lbl{font-family:var(--display);font-size:9.5px;letter-spacing:1.4px;color:var(--ice);text-transform:uppercase}
+    .hud-clock{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.4px}
+    .hud-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .hud-chip{padding:4px 10px;border-radius:var(--r-full);background:rgba(12,24,48,.58);border:1px solid var(--border-ice);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--spec);font-family:var(--mono);font-size:10.5px;color:var(--ice);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+    .hud-state-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);transition:background .25s,box-shadow .25s}
+    .hud-state-dot.listening{background:var(--red);box-shadow:0 0 10px var(--red);animation:pulseDot .8s infinite}
+    .hud-state-dot.thinking{background:var(--amber);box-shadow:0 0 10px var(--amber);animation:pulseDot .6s infinite}
+    .hud-state-dot.processing{background:var(--violet);box-shadow:0 0 10px var(--violet);animation:pulseDot .5s infinite}
+    .hud-state-dot.speaking{background:var(--green);box-shadow:0 0 10px var(--green);animation:pulseDot .7s infinite}
+    .econ-mini-pill{padding:4px 10px;border-radius:var(--r-full);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);font-family:var(--mono);font-size:10.5px;color:#6ee7b7;cursor:pointer;white-space:nowrap;backdrop-filter:blur(12px)}
+    .econ-mini-pill.blackout{background:rgba(244,63,94,.18);border-color:var(--red);color:#fda4af;animation:pulseDot 1.1s infinite}
+    .neurons-pill strong{color:#fff;font-weight:700}
+    .intel-track{width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+    .intel-fill{height:100%;width:52%;background:linear-gradient(90deg,var(--cyan) 0%,var(--electric) 45%,var(--violet) 78%,var(--amber) 100%);box-shadow:0 0 12px var(--glow-cyan);transition:width .7s var(--ease)}
 
-    /* STAGE CENTRALE ORBITALE */
+    /* MICRO-TELEMETRIA HUD LATERALE DISCRETA */
+    .hud-corner{position:absolute;z-index:4;pointer-events:none;font-family:var(--mono);font-size:9px;letter-spacing:1px;color:rgba(125,211,252,.38);text-transform:uppercase;display:flex;flex-direction:column;gap:2px}
+    .hud-corner.tl{top:10px;left:16px}.hud-corner.tr{top:10px;right:16px;text-align:right}
+    @media(max-width:520px){.hud-corner{display:none}}
+
+    /* STAGE CENTRALE & MODULI OLOGRAFICI VETTORIALI */
     .stage-wrap{position:relative;flex:1;min-height:0;width:100%;overflow:hidden}
-    .core-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .25s var(--ease)}
+    .core-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .28s var(--ease)}
     .core-stage.hidden{opacity:0;pointer-events:none}
-    #brain-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
-    .orbital-layer{position:absolute;inset:0;z-index:5;pointer-events:none}
-    .orb-node{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;will-change:transform}
-    .orb-ring{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(56,189,248,.2),rgba(8,18,36,.85));border:1.5px solid rgba(56,189,248,.45);box-shadow:0 0 24px rgba(56,189,248,.22),inset 0 1px 1px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:19px;backdrop-filter:blur(10px);transition:transform .2s var(--elastic),border-color .2s,box-shadow .2s}
-    .orb-node:hover .orb-ring,.orb-node.active .orb-ring{transform:scale(1.12);border-color:var(--amber);box-shadow:0 0 28px var(--amber-glow),0 0 14px rgba(251,191,36,.35)}
-    .orb-lbl{font-size:11px;font-weight:500;color:var(--muted);text-shadow:0 2px 6px #000;letter-spacing:.2px}
-    .orb-node.active .orb-lbl{color:#fde68a;font-weight:600}
+    #brain-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;touch-action:none}
+    .orbital-layer{position:absolute;inset:0;z-index:6;pointer-events:none}
 
-    /* CARD ISPETTORE FROSTED BOKEH (SCREENSHOT STYLE) */
-    .inspector-box{position:absolute;left:14px;right:14px;bottom:10px;max-width:680px;margin:0 auto;z-index:15;opacity:0;pointer-events:none;transform:translateY(16px);transition:all .3s var(--elastic)}
-    .inspector-box.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
-    .inspector-card{position:relative;overflow:hidden;padding:16px 18px;border-radius:20px;background:rgba(16,25,44,.78);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.12)}
-    .inspector-card::before{content:'';position:absolute;right:-30px;bottom:-35px;width:180px;height:140px;background:radial-gradient(circle,rgba(16,185,129,.22) 0%,rgba(245,158,11,.15) 45%,transparent 75%);filter:blur(16px);pointer-events:none}
-    .insp-head{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#fff}
-    .insp-val{font-size:26px;font-weight:400;color:var(--cyan);margin:4px 0 2px;letter-spacing:-.3px}
+    .orb-node{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;will-change:transform}
+    .holo-tile{position:relative;width:52px;height:52px;border-radius:15px;background:linear-gradient(145deg,rgba(18,36,68,.68),rgba(6,14,30,.72));border:1px solid rgba(125,211,252,.38);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:0 8px 24px rgba(0,0,0,.65),0 0 18px rgba(0,240,255,.16),var(--spec);display:flex;align-items:center;justify-content:center;transition:transform .22s var(--elastic),border-color .22s,box-shadow .22s}
+    .holo-tile::before{content:'';position:absolute;inset:3px;border-radius:11px;border:1px solid rgba(255,255,255,.07);pointer-events:none}
+    .holo-tile::after{content:'';position:absolute;top:-1px;left:18%;right:18%;height:1.5px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.85}
+    .holo-svg{width:22px;height:22px;stroke:var(--ice);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(0,240,255,.5));transition:stroke .2s,transform .2s}
+    .orb-node:hover .holo-tile,.orb-node.active .holo-tile{transform:scale(1.12);border-color:var(--amber);background:linear-gradient(145deg,rgba(46,32,12,.72),rgba(12,18,34,.82));box-shadow:0 0 28px rgba(251,191,36,.36),0 10px 30px rgba(0,0,0,.75),var(--spec)}
+    .orb-node:hover .holo-svg,.orb-node.active .holo-svg{stroke:#fde68a;filter:drop-shadow(0 0 8px rgba(251,191,36,.75));transform:scale(1.06)}
+    .orb-node:active .holo-tile{transform:scale(.94)}
+    .orb-lbl{font-family:var(--display);font-size:9.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--ice);text-shadow:0 2px 8px #000}
+    .orb-node.active .orb-lbl{color:#fde68a}
+    @media(max-width:520px){.holo-tile{width:44px;height:44px;border-radius:13px}.holo-svg{width:19px;height:19px}.orb-lbl{font-size:8.5px}}
+
+    /* INSPECTOR CARD VISIONOS / CRISTALLO OLOGRAFICO */
+    .inspector-box{position:absolute;left:14px;right:14px;bottom:10px;max-width:620px;margin:0 auto;z-index:15;opacity:0;pointer-events:none;transform:translateY(18px) scale(.97);transition:all .3s var(--elastic)}
+    .inspector-box.visible{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+    .inspector-card{position:relative;overflow:hidden;padding:16px 20px;border-radius:22px;background:linear-gradient(145deg,rgba(14,26,52,.78),rgba(6,12,26,.86));backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%);border:1px solid rgba(125,211,252,.28);box-shadow:0 24px 60px rgba(0,0,0,.85),0 0 32px rgba(0,240,255,.12),var(--spec)}
+    .inspector-card::before{content:'';position:absolute;right:-30px;bottom:-35px;width:200px;height:150px;background:radial-gradient(circle,rgba(0,240,255,.22) 0%,rgba(167,139,250,.16) 45%,transparent 75%);filter:blur(18px);pointer-events:none}
+    .insp-head{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.9px;color:#fff;text-transform:uppercase}
+    .insp-val{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--cyan);margin:5px 0 3px;text-shadow:0 0 14px var(--glow-cyan)}
     .insp-desc{font-size:12.5px;color:var(--muted);margin-bottom:12px}
     .insp-btns{display:flex;gap:8px;position:relative;z-index:1}
 
-    /* PULSANTI, PILL & FORM */
-    .btn-pill{padding:8px 16px;border-radius:var(--r-full);border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:var(--text);font-family:var(--font);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .18s var(--ease);display:inline-flex;align-items:center;justify-content:center;gap:6px}
-    .btn-pill:hover{background:rgba(56,189,248,.18);border-color:var(--cyan)}
-    .btn-pill-sm{padding:5px 11px;font-size:11px}
-    .btn-grad{border:none;background:linear-gradient(135deg,#67e8f9 0%,#a7f3d0 50%,#fde68a 100%);color:#061224;font-weight:700;box-shadow:0 4px 18px rgba(103,232,249,.28)}
-    .btn-grad:hover{filter:brightness(1.07);transform:translateY(-1px)}
-    .btn-cyan{background:rgba(56,189,248,.18);border-color:var(--cyan);color:#e0f2fe}
+    /* PULSANTI, PILL & PANNELLI CRISTALLINI */
+    .btn-pill{padding:8px 15px;border-radius:var(--r-full);border:1px solid var(--border-ice);background:rgba(16,30,58,.62);backdrop-filter:blur(12px);box-shadow:var(--spec);color:var(--text);font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;transition:all .18s var(--ease);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .btn-pill:hover{background:rgba(0,240,255,.18);border-color:var(--cyan);box-shadow:0 0 16px var(--glow-cyan),var(--spec);transform:translateY(-1px)}
+    .btn-pill-sm{padding:5px 10px;font-size:11px}
+    .btn-grad{border:none;background:linear-gradient(135deg,#00f0ff 0%,#38bdf8 55%,#a78bfa 100%);color:#030812;font-weight:700;box-shadow:0 4px 20px rgba(0,240,255,.32)}
+    .btn-cyan{background:rgba(0,240,255,.16);border-color:var(--cyan);color:#e0f2fe}
     .btn-danger{background:rgba(244,63,94,.2);border-color:var(--red);color:#fecdd3}
-    .pill-tab{padding:6px 12px;border-radius:var(--r-full);font-size:11.5px;font-weight:600;border:1px solid var(--border-subtle);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;transition:all .18s}
-    .pill-tab.active{background:rgba(56,189,248,.18);border-color:var(--cyan);color:#fff}
+    .pill-tab{padding:6px 12px;border-radius:var(--r-full);font-size:11px;font-weight:600;border:1px solid var(--border-ice);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;transition:all .18s}
+    .pill-tab.active{background:rgba(0,240,255,.18);border-color:var(--cyan);color:#fff;box-shadow:0 0 12px rgba(0,240,255,.2)}
 
-    /* DOCK INFERIORE: BARRA CHAT + NAVBAR SEZIONI */
-    .bottom-dock{position:relative;z-index:35;padding:6px 14px 10px;background:linear-gradient(to top,rgba(3,8,18,.98) 70%,transparent);display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+    /* DOCK INFERIORE: CHAT BAR + 6 MODULI VETTORIALI */
+    .bottom-dock{position:relative;z-index:35;padding:6px 12px 10px;background:linear-gradient(to top,rgba(2,4,10,.98) 72%,transparent);display:flex;flex-direction:column;gap:8px;flex-shrink:0}
     .chat-bar-row{display:flex;align-items:center;gap:8px;max-width:780px;width:100%;margin:0 auto}
-    .chat-pill-box{flex:1;height:44px;padding:0 8px 0 16px;border-radius:var(--r-full);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:6px;backdrop-filter:blur(16px)}
-    .chat-pill-box:focus-within{border-color:var(--cyan);box-shadow:0 0 14px rgba(56,189,248,.2)}
+    .chat-pill-box{flex:1;height:44px;padding:0 8px 0 16px;border-radius:var(--r-full);background:rgba(12,22,44,.66);border:1px solid var(--border-ice);box-shadow:var(--spec);display:flex;align-items:center;gap:6px;backdrop-filter:blur(20px)}
+    .chat-pill-box:focus-within{border-color:var(--cyan);box-shadow:0 0 18px var(--glow-cyan),var(--spec)}
     .chat-quick-inp{flex:1;min-width:0;background:transparent;border:none;outline:none;color:#fff;font-family:var(--font);font-size:13.5px}
     .chat-quick-inp::placeholder{color:var(--dim)}
-    .icon-mini-btn{width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,.06);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;flex-shrink:0}
-    .icon-mini-btn:hover{color:#fff;background:rgba(56,189,248,.2)}
-    .icon-mini-btn.rec{background:var(--red);color:#fff;animation:pulseDot 1s infinite}
-    .btn-send-grad{height:44px;padding:0 18px;border-radius:var(--r-full);border:none;background:linear-gradient(135deg,#6ee7b7 0%,#67e8f9 45%,#fde047 100%);color:#061224;font-weight:700;font-size:13.5px;cursor:pointer;flex-shrink:0;box-shadow:0 4px 18px rgba(103,232,249,.28)}
+    .icon-mini-btn{width:32px;height:32px;border-radius:50%;border:1px solid transparent;background:rgba(255,255,255,.06);color:var(--ice);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .18s}
+    .icon-mini-btn:hover{background:rgba(0,240,255,.18);border-color:var(--cyan);color:#fff}
+    .icon-mini-btn.rec{background:var(--red);color:#fff;animation:pulseDot .9s infinite}
+    .btn-send-grad{height:44px;padding:0 18px;border-radius:var(--r-full);border:none;background:linear-gradient(135deg,#00f0ff 0%,#38bdf8 55%,#a78bfa 100%);color:#02040a;font-family:var(--display);font-weight:700;font-size:11.5px;letter-spacing:.6px;cursor:pointer;flex-shrink:0;box-shadow:0 4px 20px rgba(0,240,255,.32);transition:transform .16s}
+    .btn-send-grad:active{transform:scale(.95)}
 
-    .nav-tabs-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:780px;width:100%;margin:0 auto;padding:4px;border-radius:var(--r-lg);background:rgba(12,20,38,.78);border:1px solid var(--border-subtle);backdrop-filter:blur(16px)}
-    .nav-tab-btn{padding:6px 4px;border-radius:var(--r-md);border:none;background:transparent;color:var(--muted);font-family:var(--font);font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;transition:all .18s}
-    .nav-tab-btn span:first-child{font-size:15px;line-height:1.1}
-    .nav-tab-btn.active{background:rgba(56,189,248,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(56,189,248,.35)}
+    .nav-tabs-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:780px;width:100%;margin:0 auto;padding:4px;border-radius:18px;background:rgba(9,17,34,.72);border:1px solid var(--border-ice);box-shadow:var(--spec);backdrop-filter:blur(22px)}
+    .nav-tab-btn{padding:6px 2px;border-radius:13px;border:none;background:transparent;color:var(--muted);font-family:var(--display);font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:all .2s}
+    .nav-svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .nav-tab-btn.active{background:linear-gradient(160deg,rgba(0,240,255,.22),rgba(56,189,248,.1));color:#fff;box-shadow:inset 0 0 0 1px rgba(0,240,255,.4),0 0 14px rgba(0,240,255,.16)}
+    .nav-tab-btn.active .nav-svg{stroke:var(--cyan);filter:drop-shadow(0 0 6px var(--glow-cyan))}
 
-    /* VISTE MODULI E DRAWER CHAT */
-    .view-panel{position:absolute;inset:0;z-index:20;background:rgba(4,9,20,.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .24s var(--ease);overflow:hidden}
+    /* VISTE MODULI INTERNE */
+    .view-panel{position:absolute;inset:0;z-index:20;background:rgba(3,7,18,.92);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(12px);transition:all .26s var(--ease);overflow:hidden}
     .view-panel.active{opacity:1;pointer-events:auto;transform:translateY(0)}
-    .panel-head{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border-subtle);background:rgba(6,12,26,.85);flex-shrink:0}
-    .panel-title{font-size:14.5px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+    .panel-head{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border-ice);background:rgba(5,11,24,.82);flex-shrink:0}
+    .panel-title{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.8px;color:#fff;display:flex;align-items:center;gap:8px;text-transform:uppercase}
     .panel-scroll{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px;max-width:940px;width:100%;margin:0 auto}
 
-    .glass-card{padding:14px 16px;border-radius:var(--r-lg);background:var(--bg-glass);border:1px solid var(--border-subtle);backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:10px}
-    .card-hdr{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-    .kpi-box{padding:10px 12px;border-radius:var(--r-md);background:rgba(255,255,255,.035);border:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:2px}
-    .kpi-lbl{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase}
-    .kpi-val{font-family:var(--mono);font-size:16.5px;font-weight:700;color:#fff}
+    .glass-card{padding:14px 16px;border-radius:var(--r-lg);background:var(--bg-glass);border:1px solid var(--border-ice);backdrop-filter:blur(22px);box-shadow:0 12px 32px rgba(0,0,0,.45),var(--spec);display:flex;flex-direction:column;gap:10px}
+    .card-hdr{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+    .kpi-box{padding:10px 12px;border-radius:var(--r-md);background:rgba(255,255,255,.035);border:1px solid rgba(125,211,252,.16);box-shadow:var(--spec);display:flex;flex-direction:column;gap:2px}
+    .kpi-lbl{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-transform:uppercase}
+    .kpi-val{font-family:var(--mono);font-size:16px;font-weight:700;color:#fff}
     .kpi-val.pos{color:var(--green)}.kpi-val.neg{color:var(--red)}
     .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-    .inp-cyber{height:38px;padding:0 11px;border-radius:var(--r-sm);background:rgba(255,255,255,.05);border:1px solid var(--border-subtle);color:#fff;font-family:var(--mono);font-size:12.5px;outline:none;width:100%}
-    .inp-cyber:focus{border-color:var(--cyan)}.inp-cyber option{background:#0b1428;color:#fff}
-    .table-wrap{width:100%;overflow-x:auto;border-radius:var(--r-sm);border:1px solid var(--border-subtle)}
+    .inp-cyber{height:38px;padding:0 11px;border-radius:var(--r-sm);background:rgba(4,10,22,.72);border:1px solid rgba(125,211,252,.22);color:#fff;font-family:var(--mono);font-size:12.5px;outline:none;width:100%;transition:border-color .18s}
+    .inp-cyber:focus{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,240,255,.18)}.inp-cyber option{background:#091428;color:#fff}
+    .table-wrap{width:100%;overflow-x:auto;border-radius:var(--r-sm);border:1px solid rgba(125,211,252,.16)}
     .cyber-tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px;text-align:left}
-    .cyber-tbl th{padding:8px 10px;background:rgba(15,23,42,.9);color:var(--muted);border-bottom:1px solid var(--border-subtle);white-space:nowrap}
+    .cyber-tbl th{padding:8px 10px;background:rgba(10,20,40,.92);color:var(--ice);border-bottom:1px solid rgba(125,211,252,.18);white-space:nowrap}
     .cyber-tbl td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.04);white-space:nowrap}
 
-    .tv-wrap{width:100%;height:320px;border-radius:var(--r-md);border:1px solid var(--border-cyan);background:#050b18;position:relative;overflow:hidden}
+    .tv-wrap{width:100%;height:320px;border-radius:var(--r-md);border:1px solid var(--border-cyan);background:#040915;position:relative;overflow:hidden;box-shadow:0 0 24px rgba(0,240,255,.1)}
     #tv-chart-box{width:100%;height:100%}
-    .replay-bar{padding:10px 14px;border-radius:var(--r-md);background:rgba(16,24,44,.9);border:1px solid var(--border-amber);display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+    .replay-bar{padding:10px 14px;border-radius:var(--r-md);background:rgba(12,22,42,.88);border:1px solid var(--border-amber);display:flex;align-items:center;flex-wrap:wrap;gap:10px}
     .replay-track{flex:1;min-width:110px;height:6px;background:rgba(255,255,255,.12);border-radius:3px;cursor:pointer;overflow:hidden}
     .replay-fill{height:100%;width:0%;background:var(--amber)}
 
-    .goal-bar-track,.bgt-track{width:100%;height:7px;border-radius:4px;background:rgba(255,255,255,.09);overflow:hidden}
-    .goal-bar-fill,.bgt-fill{height:100%;background:linear-gradient(90deg,var(--cyan-bright),var(--amber));transition:width .4s}
+    .goal-bar-track,.bgt-track{width:100%;height:7px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+    .goal-bar-fill,.bgt-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--amber));transition:width .4s}
     .habit-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-    .habit-cell{height:36px;border-radius:var(--r-sm);background:rgba(255,255,255,.04);border:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--muted);cursor:pointer}
-    .habit-cell.ok{background:rgba(16,185,129,.2);border-color:var(--green);color:#6ee7b7}
-    .row-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:var(--r-sm);background:rgba(255,255,255,.035);border:1px solid var(--border-subtle)}
+    .habit-cell{height:36px;border-radius:var(--r-sm);background:rgba(255,255,255,.04);border:1px solid rgba(125,211,252,.15);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--muted);cursor:pointer}
+    .habit-cell.ok{background:rgba(16,185,129,.22);border-color:var(--green);color:#6ee7b7}
+    .row-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:var(--r-sm);background:rgba(255,255,255,.035);border:1px solid rgba(125,211,252,.14)}
     .row-item.done{opacity:.5;text-decoration:line-through}
-    .sec-pill{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:var(--r-full);background:rgba(255,255,255,.04);border:1px solid var(--border-subtle);color:var(--muted)}
-    .sec-pill.ok{background:rgba(16,185,129,.14);border-color:var(--green);color:#6ee7b7}
+    .sec-pill{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:var(--r-full);background:rgba(255,255,255,.05);border:1px solid rgba(125,211,252,.22);color:var(--ice)}
+    .sec-pill.ok{background:rgba(16,185,129,.16);border-color:var(--green);color:#6ee7b7}
 
-    .chat-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+    .chat-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
     .chat-overlay.open{opacity:1;pointer-events:auto}
-    .chat-drawer{position:fixed;bottom:0;left:0;right:0;max-width:820px;margin:0 auto;height:82vh;height:82dvh;background:rgba(8,14,28,.96);border-top-left-radius:24px;border-top-right-radius:24px;border:1px solid var(--border-cyan);border-bottom:none;z-index:51;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .32s var(--elastic);overflow:hidden}
+    .chat-drawer{position:fixed;bottom:0;left:0;right:0;max-width:820px;margin:0 auto;height:82vh;height:82dvh;background:rgba(6,12,26,.94);backdrop-filter:blur(30px);border-top-left-radius:24px;border-top-right-radius:24px;border:1px solid var(--border-cyan);border-bottom:none;z-index:51;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .32s var(--elastic);overflow:hidden}
     .chat-drawer.open{transform:translateY(0)}
     .chat-msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
     .bubble{max-width:84%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.5;word-break:break-word}
-    .bubble.user{align-self:flex-end;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.35);color:#fff;border-bottom-right-radius:4px}
-    .bubble.ai{align-self:flex-start;background:rgba(255,255,255,.05);border:1px solid var(--border-subtle);color:var(--text);border-bottom-left-radius:4px}
+    .bubble.user{align-self:flex-end;background:rgba(0,240,255,.16);border:1px solid rgba(0,240,255,.35);color:#fff;border-bottom-right-radius:4px}
+    .bubble.ai{align-self:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(125,211,252,.18);color:var(--text);border-bottom-left-radius:4px}
 
-    .auth-overlay{position:fixed;inset:0;z-index:100;background:rgba(3,8,18,.95);backdrop-filter:blur(26px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}
+    .auth-overlay{position:fixed;inset:0;z-index:100;background:rgba(2,4,10,.95);backdrop-filter:blur(28px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}
     .auth-overlay.visible{opacity:1;pointer-events:auto}
-    .auth-card{width:100%;max-width:360px;padding:24px 20px;border-radius:24px;background:rgba(13,22,40,.9);border:1px solid var(--border-cyan);box-shadow:0 20px 60px rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-    .bio-ring{width:70px;height:70px;border-radius:50%;border:2px dashed var(--cyan);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:26px}
-    .pin-dots{display:flex;gap:10px}.pin-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--border-cyan)}.pin-dot.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+    .auth-card{width:100%;max-width:360px;padding:24px 20px;border-radius:24px;background:rgba(10,18,36,.88);border:1px solid var(--border-cyan);box-shadow:0 24px 64px rgba(0,0,0,.9),0 0 36px rgba(0,240,255,.15);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+    .bio-ring{width:72px;height:72px;border-radius:50%;border:2px dashed var(--cyan);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 20px rgba(0,240,255,.2)}
+    .pin-dots{display:flex;gap:10px}.pin-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--border-cyan)}.pin-dot.on{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
     .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:230px}
-    .key-btn{height:48px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--border-subtle);color:#fff;font-family:var(--mono);font-size:18px;cursor:pointer}
-    .key-btn:active{background:rgba(56,189,248,.25);border-color:var(--cyan)}
-    @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}
+    .key-btn{height:48px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--border-ice);color:#fff;font-family:var(--mono);font-size:18px;cursor:pointer}
+    .key-btn:active{background:rgba(0,240,255,.25);border-color:var(--cyan)}
+    @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
   </style>
 </head>
 <!-- ===== JARVIS INDEX.HTML - PARTE 1 DI 6 END ===== -->
-
+ 
 <!-- ===== JARVIS INDEX.HTML - PARTE 2 DI 6 START ===== -->
 <body>
   <div class="space-bg"></div>
@@ -164,11 +190,15 @@
       <div class="hud-row">
         <div class="intel-wrap">
           <span class="intel-num" id="intel-lvl">7</span>
-          <span class="intel-lbl">livello di intelligenza</span>
+          <div class="intel-meta">
+            <span class="intel-lbl">livello di intelligenza</span>
+            <span class="hud-clock" id="hud-clock">--/-- · --:--:--</span>
+          </div>
         </div>
         <div class="hud-right">
+          <div class="hud-chip" title="Stato Operativo Core"><span class="hud-state-dot" id="hud-ai-dot"></span><span id="hud-ai-state">STANDBY</span></div>
           <div class="econ-mini-pill" id="econ-mini-pill" title="Calendario Economico" onclick="switchSection('trading')">SAFE</div>
-          <div class="neurons-pill"><strong id="neurons-cnt">37</strong>&nbsp;neuroni</div>
+          <div class="hud-chip neurons-pill"><strong id="neurons-cnt">37</strong><span>neuroni</span></div>
         </div>
       </div>
       <div class="intel-track"><div class="intel-fill" id="intel-fill"></div></div>
@@ -176,24 +206,50 @@
 
     <main class="stage-wrap">
       <section class="core-stage" id="core-stage">
+        <div class="hud-corner tl"><span>JARVIS.OS // CORE v14</span><span id="hud-telemetry-sub">NEURAL MATRIX ONLINE</span></div>
+        <div class="hud-corner tr"><span>LINK: GEMINI-3 · SHEETS</span><span id="hud-sync-sub">SYNC 100%</span></div>
         <canvas id="brain-canvas"></canvas>
         <div class="orbital-layer" id="orbital-layer">
-          <div class="orb-node" id="node-agenda" onclick="selectOrbitalNode('agenda')"><div class="orb-ring">📅</div><span class="orb-lbl">Agenda</span></div>
-          <div class="orb-node" id="node-mail" onclick="selectOrbitalNode('mail')"><div class="orb-ring">📬</div><span class="orb-lbl">Mail</span></div>
-          <div class="orb-node" id="node-trading" onclick="selectOrbitalNode('trading')"><div class="orb-ring">📈</div><span class="orb-lbl">Trading</span></div>
-          <div class="orb-node" id="node-scuola" onclick="selectOrbitalNode('scuola')"><div class="orb-ring">🎓</div><span class="orb-lbl">Scuola</span></div>
-          <div class="orb-node" id="node-skills" onclick="selectOrbitalNode('skills')"><div class="orb-ring">✨</div><span class="orb-lbl">Skill</span></div>
-          <div class="orb-node" id="node-memoria" onclick="selectOrbitalNode('memoria')"><div class="orb-ring">🧠</div><span class="orb-lbl">Memoria</span></div>
-          <div class="orb-node" id="node-bot" onclick="selectOrbitalNode('bot')"><div class="orb-ring">🎯</div><span class="orb-lbl">Bot</span></div>
-          <div class="orb-node" id="node-soldi" onclick="selectOrbitalNode('soldi')"><div class="orb-ring">💎</div><span class="orb-lbl">Soldi</span></div>
+          <div class="orb-node" id="node-agenda" onclick="selectOrbitalNode('agenda')">
+            <div class="holo-tile"><svg class="holo-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2m4 0h2m-8 4h2"/></svg></div>
+            <span class="orb-lbl">Agenda</span>
+          </div>
+          <div class="orb-node" id="node-mail" onclick="selectOrbitalNode('mail')">
+            <div class="holo-tile"><svg class="holo-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></div>
+            <span class="orb-lbl">Mail</span>
+          </div>
+          <div class="orb-node" id="node-trading" onclick="selectOrbitalNode('trading')">
+            <div class="holo-tile"><svg class="holo-svg" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
+            <span class="orb-lbl">Trading</span>
+          </div>
+          <div class="orb-node" id="node-scuola" onclick="selectOrbitalNode('scuola')">
+            <div class="holo-tile"><svg class="holo-svg" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg></div>
+            <span class="orb-lbl">Scuola</span>
+          </div>
+          <div class="orb-node" id="node-skills" onclick="selectOrbitalNode('skills')">
+            <div class="holo-tile"><svg class="holo-svg" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></div>
+            <span class="orb-lbl">Skill</span>
+          </div>
+          <div class="orb-node" id="node-memoria" onclick="selectOrbitalNode('memoria')">
+            <div class="holo-tile"><svg class="holo-svg" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div>
+            <span class="orb-lbl">Memoria</span>
+          </div>
+          <div class="orb-node" id="node-bot" onclick="selectOrbitalNode('bot')">
+            <div class="holo-tile"><svg class="holo-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+            <span class="orb-lbl">Bot</span>
+          </div>
+          <div class="orb-node" id="node-soldi" onclick="selectOrbitalNode('soldi')">
+            <div class="holo-tile"><svg class="holo-svg" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12"/></svg></div>
+            <span class="orb-lbl">Soldi</span>
+          </div>
         </div>
         <div class="inspector-box" id="inspector-box">
           <div class="inspector-card">
-            <div class="insp-head"><span id="insp-icon">🧠</span><span id="insp-title">Memoria</span></div>
+            <div class="insp-head"><span id="insp-icon">◆</span><span id="insp-title">Memoria</span></div>
             <div class="insp-val" id="insp-val">0 ricordi</div>
             <div class="insp-desc" id="insp-desc">Fatti permanenti e lezioni apprese dagli errori.</div>
             <div class="insp-btns">
-              <button class="btn-pill" onclick="openInspectedModule()">Apri sezione</button>
+              <button class="btn-pill btn-cyan" onclick="openInspectedModule()">Apri sezione</button>
               <button class="btn-pill" onclick="closeInspectorCard()">Chiudi</button>
             </div>
           </div>
@@ -202,12 +258,12 @@
 
       <section class="view-panel" id="view-agenda">
         <div class="panel-head">
-          <div class="panel-title">📅 Agenda, Obiettivi &amp; Abitudini</div>
+          <div class="panel-title">Agenda, Obiettivi &amp; Abitudini</div>
           <button class="btn-pill btn-pill-sm" onclick="triggerImmediateGcalSync()">↻ Sync Calendar</button>
         </div>
         <div class="panel-scroll">
           <div class="glass-card">
-            <div class="card-hdr"><span>Obiettivi Strategici (% Abitudini)</span><span style="font-size:10.5px;color:var(--muted)">Check-in 07:15 &amp; 16:30</span></div>
+            <div class="card-hdr"><span>Obiettivi Strategici (% Abitudini)</span><span style="font-size:10px;color:var(--muted)">Check-in 07:15 &amp; 16:30</span></div>
             <div id="goals-list-container" style="display:flex;flex-direction:column;gap:8px"></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <input type="text" class="inp-cyber" id="new-goal-title" placeholder="Nuovo obiettivo..." style="flex:2;min-width:140px">
@@ -235,7 +291,7 @@
 
       <section class="view-panel" id="view-trading">
         <div class="panel-head">
-          <div class="panel-title">📈 Quant Trading &amp; Paper Engine</div>
+          <div class="panel-title">Quant Trading &amp; Paper Engine</div>
           <div style="display:flex;gap:6px;align-items:center">
             <select class="inp-cyber" id="demo-account-select" style="height:32px;width:auto;font-size:11px" onchange="switchDemoAccount(this.value)">
               <option value="demo_default">Demo 10k $</option>
@@ -296,8 +352,8 @@
               <input type="number" class="inp-cyber" id="trade-tp-input" placeholder="TP (auto)" step="0.01">
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-              <button class="btn-pill" style="background:rgba(16,185,129,.22);border-color:var(--green);color:#fff" onclick="executeManualTrade('BUY')">🟢 BUY <span id="buy-price-badge">--</span></button>
-              <button class="btn-pill" style="background:rgba(244,63,94,.22);border-color:var(--red);color:#fff" onclick="executeManualTrade('SELL')">🔴 SELL <span id="sell-price-badge">--</span></button>
+              <button class="btn-pill" style="background:rgba(16,185,129,.22);border-color:var(--green);color:#fff" onclick="executeManualTrade('BUY')">BUY <span id="buy-price-badge">--</span></button>
+              <button class="btn-pill" style="background:rgba(244,63,94,.22);border-color:var(--red);color:#fff" onclick="executeManualTrade('SELL')">SELL <span id="sell-price-badge">--</span></button>
             </div>
           </div>
           <div class="glass-card">
@@ -313,27 +369,27 @@
             <div class="table-wrap" id="panel-trading-open"><table class="cyber-tbl"><thead><tr><th>Asset</th><th>Dir</th><th>Lotti</th><th>Entry</th><th>SL</th><th>TP</th><th>Pips</th><th>R</th><th>PnL</th><th>Del</th></tr></thead><tbody id="demo-positions-tbody"></tbody></table></div>
             <div class="table-wrap" id="panel-trading-closed" style="display:none"><table class="cyber-tbl"><thead><tr><th>Data</th><th>Asset</th><th>Dir</th><th>Lotti</th><th>Entry→Exit</th><th>Pips</th><th>R</th><th>PnL</th><th>Replay</th></tr></thead><tbody id="demo-closed-tbody"></tbody></table></div>
             <div id="panel-trading-signals" style="display:none;flex-direction:column;gap:8px">
-              <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn-pill btn-pill-sm btn-cyan" onclick="loadBotWinRate()">↻ Calcola WinRate &amp; Expectancy</button><button class="btn-pill btn-pill-sm" onclick="loadQuantConfluence()">🧭 DXY/SMT/Regime</button></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn-pill btn-pill-sm btn-cyan" onclick="loadBotWinRate()">↻ WinRate &amp; Expectancy</button><button class="btn-pill btn-pill-sm" onclick="loadQuantConfluence()">DXY/SMT/Regime</button></div>
               <pre id="bot-metrics-pre" style="font-family:var(--mono);font-size:11px;white-space:pre-wrap;color:var(--muted)"></pre>
               <div class="table-wrap"><table class="cyber-tbl"><thead><tr><th>Data</th><th>Asset</th><th>Dir</th><th>Entry/SL/TP</th><th>Stato</th><th>R</th><th>▶</th></tr></thead><tbody id="bot-signals-tbody"></tbody></table></div>
             </div>
             <div id="panel-trading-quant" style="display:none;flex-direction:column;gap:10px">
               <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button class="btn-pill btn-pill-sm btn-cyan" onclick="runTradingAction('watchlist')">📊 Watchlist</button>
-                <button class="btn-pill btn-pill-sm" onclick="runTradingAction('det_setup')">🎯 Setup Det.</button>
-                <button class="btn-pill btn-pill-sm" onclick="runTradingAction('run_backtest')">🧪 Backtest 3-Way</button>
-                <button class="btn-pill btn-pill-sm" onclick="runTradingAction('strategy_factory')">🏭 Factory</button>
-                <button class="btn-pill btn-pill-sm" onclick="runTradingAction('scout_strategies')">🌐 Scout</button>
-                <button class="btn-pill btn-pill-sm" onclick="runTradingAction('evolve_strategies')">🧬 Evolve</button>
+                <button class="btn-pill btn-pill-sm btn-cyan" onclick="runTradingAction('watchlist')">Watchlist</button>
+                <button class="btn-pill btn-pill-sm" onclick="runTradingAction('det_setup')">Setup Det.</button>
+                <button class="btn-pill btn-pill-sm" onclick="runTradingAction('run_backtest')">Backtest 3-Way</button>
+                <button class="btn-pill btn-pill-sm" onclick="runTradingAction('strategy_factory')">Factory</button>
+                <button class="btn-pill btn-pill-sm" onclick="runTradingAction('scout_strategies')">Scout</button>
+                <button class="btn-pill btn-pill-sm" onclick="runTradingAction('evolve_strategies')">Evolve</button>
               </div>
               <div class="form-grid">
                 <input type="text" class="inp-cyber" id="alert-sym-inp" value="XAUUSD" placeholder="Asset">
                 <input type="number" class="inp-cyber" id="alert-price-inp" placeholder="Prezzo Target" step="0.01">
-                <button class="btn-pill btn-cyan" onclick="addMultiAlert()">🔔 Crea Allarme</button>
+                <button class="btn-pill btn-cyan" onclick="addMultiAlert()">Crea Allarme</button>
                 <input type="file" id="csv-hist-file" accept=".csv" style="display:none" onchange="importHistCsv(event)">
-                <button class="btn-pill" onclick="document.getElementById('csv-hist-file').click()">📥 CSV Storico</button>
+                <button class="btn-pill" onclick="document.getElementById('csv-hist-file').click()">CSV Storico</button>
               </div>
-              <pre id="quant-output-pre" style="font-family:var(--mono);font-size:11px;white-space:pre-wrap;color:var(--text);background:rgba(0,0,0,.25);padding:10px;border-radius:10px;max-height:220px;overflow:auto"></pre>
+              <pre id="quant-output-pre" style="font-family:var(--mono);font-size:11px;white-space:pre-wrap;color:var(--text);background:rgba(0,0,0,.28);padding:10px;border-radius:10px;max-height:220px;overflow:auto"></pre>
             </div>
           </div>
         </div>
@@ -342,7 +398,7 @@
 
 <!-- ===== JARVIS INDEX.HTML - PARTE 3 DI 6 START ===== -->
       <section class="view-panel" id="view-soldi">
-        <div class="panel-head"><div class="panel-title">💰 Finanze, Budget &amp; What-If</div></div>
+        <div class="panel-head"><div class="panel-title">Finanze, Budget &amp; What-If</div></div>
         <div class="panel-scroll">
           <div class="kpi-grid">
             <div class="kpi-box"><span class="kpi-lbl">Net Worth</span><span class="kpi-val pos" id="fin-total-liquidity">0.00 €</span></div>
@@ -387,10 +443,10 @@
       </section>
 
       <section class="view-panel" id="view-scuola">
-        <div class="panel-head"><div class="panel-title">🎓 Scuola, Orario &amp; Quiz Vocale</div></div>
+        <div class="panel-head"><div class="panel-title">Scuola, Orario &amp; Quiz Vocale</div></div>
         <div class="panel-scroll">
           <div class="glass-card" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap">
-            <span style="font-size:12px;color:var(--muted)">⚡ Invia foto di libri o appunti su <strong>Telegram</strong> per spiegazione + flashcard SM-2 automatiche.</span>
+            <span style="font-size:12px;color:var(--muted)">Invia foto di libri o appunti su <strong>Telegram</strong> per spiegazione + flashcard SM-2 automatiche.</span>
             <span class="sec-pill ok" id="sm2-due-badge">0 Flashcard oggi</span>
           </div>
           <div class="glass-card">
@@ -418,12 +474,12 @@
 
       <section class="view-panel" id="view-hub">
         <div class="panel-head">
-          <div class="panel-title">⚙️ Hub Controllo, AI, Notion &amp; Sicurezza</div>
+          <div class="panel-title">Hub Controllo, AI, Notion &amp; Sicurezza</div>
           <div style="display:flex;gap:4px;flex-wrap:wrap">
-            <button class="pill-tab active" id="htab-mem" onclick="switchHubTab('mem',this)">🧠 Memoria</button>
-            <button class="pill-tab" id="htab-agents" onclick="switchHubTab('agents',this)">⚡ Agenti</button>
-            <button class="pill-tab" id="htab-mail" onclick="switchHubTab('mail',this)">📬 Mail &amp; Docs</button>
-            <button class="pill-tab" id="htab-api" onclick="switchHubTab('api',this)">🔐 API &amp; Audit</button>
+            <button class="pill-tab active" id="htab-mem" onclick="switchHubTab('mem',this)">Memoria</button>
+            <button class="pill-tab" id="htab-agents" onclick="switchHubTab('agents',this)">Agenti</button>
+            <button class="pill-tab" id="htab-mail" onclick="switchHubTab('mail',this)">Mail &amp; Docs</button>
+            <button class="pill-tab" id="htab-api" onclick="switchHubTab('api',this)">API &amp; Audit</button>
           </div>
         </div>
         <div class="panel-scroll">
@@ -445,18 +501,18 @@
               <div class="card-hdr"><span>Corte Multi-AI (/court) &amp; Skill MIT</span></div>
               <textarea class="inp-cyber" id="court-prompt-input" rows="2" style="height:auto;padding:8px" placeholder="Idea, dilemma o proposta da analizzare..."></textarea>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button class="btn-pill btn-cyan" onclick="launchSkillCmd('/court ')">⚖️ /court</button>
-                <button class="btn-pill" onclick="launchSkillCmd('/shark ')">🦈 /shark</button>
-                <button class="btn-pill" onclick="launchSkillCmd('/agency ')">🏢 /agency</button>
-                <button class="btn-pill" onclick="launchSkillCmd('/panel ')">🧐 /panel</button>
+                <button class="btn-pill btn-cyan" onclick="launchSkillCmd('/court ')">/court</button>
+                <button class="btn-pill" onclick="launchSkillCmd('/shark ')">/shark</button>
+                <button class="btn-pill" onclick="launchSkillCmd('/agency ')">/agency</button>
+                <button class="btn-pill" onclick="launchSkillCmd('/panel ')">/panel</button>
               </div>
             </div>
             <div class="glass-card">
               <div class="card-hdr"><span>Price &amp; Deal Hunter + Wealth Radar</span></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <input type="text" class="inp-cyber" id="deal-query-input" placeholder="Prodotto (Amazon, BackMarket, Vinted, Subito)..." style="flex:1;min-width:180px">
-                <button class="btn-pill btn-grad" onclick="searchBestProductDeals(document.getElementById('deal-query-input').value)">🏷️ Cerca Prezzi</button>
-                <button class="btn-pill" onclick="runWealthRadar()">💎 Radar Reddit</button>
+                <button class="btn-pill btn-grad" onclick="searchBestProductDeals(document.getElementById('deal-query-input').value)">Cerca Prezzi</button>
+                <button class="btn-pill" onclick="runWealthRadar()">Radar Reddit</button>
               </div>
               <pre id="radar-output-pre" style="font-family:var(--mono);font-size:11px;white-space:pre-wrap;color:var(--muted)"></pre>
             </div>
@@ -475,8 +531,8 @@
                 <input type="text" class="inp-cyber" id="doc-prompt-inp" placeholder="Contenuto / istruzioni...">
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="btn-pill btn-cyan" onclick="createCloudDoc()">📄 Crea Documento</button>
-                <button class="btn-pill" onclick="generateMonthlyReport()">📊 Report PDF Mensile</button>
+                <button class="btn-pill btn-cyan" onclick="createCloudDoc()">Crea Documento</button>
+                <button class="btn-pill" onclick="generateMonthlyReport()">Report PDF Mensile</button>
               </div>
               <div id="doc-result-box" style="font-family:var(--mono);font-size:11.5px;color:var(--cyan)"></div>
             </div>
@@ -509,15 +565,15 @@
               <button class="btn-pill btn-cyan" onclick="saveAllAiSecrets()">Salva Tutte le Chiavi</button>
             </div>
             <div class="glass-card">
-              <div class="card-hdr"><span>Audit Sicurezza &amp; Telemetria AI</span><div style="display:flex;gap:5px"><button class="btn-pill btn-pill-sm" onclick="loadSecurityAudit()">↻</button><button class="btn-pill btn-pill-sm btn-danger" onclick="revokeAllSessionsConfirm()">🚨 Revoca Tutte</button></div></div>
+              <div class="card-hdr"><span>Audit Sicurezza &amp; Telemetria AI</span><div style="display:flex;gap:5px"><button class="btn-pill btn-pill-sm" onclick="loadSecurityAudit()">↻</button><button class="btn-pill btn-pill-sm btn-danger" onclick="revokeAllSessionsConfirm()">Revoca Tutte</button></div></div>
               <div class="table-wrap"><table class="cyber-tbl"><thead><tr><th>Device</th><th>Email</th><th>Data</th><th>Esito</th><th>Stato</th></tr></thead><tbody id="security-audit-tbody"></tbody></table></div>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button class="btn-pill btn-pill-sm" onclick="loadTelemetry()">📡 Telemetria AI</button>
+                <button class="btn-pill btn-pill-sm" onclick="loadTelemetry()">Telemetria AI</button>
                 <button class="btn-pill btn-pill-sm" onclick="resetTradingKillswitch()">Sblocca Kill-Switch</button>
-                <button class="btn-pill btn-pill-sm" onclick="callServer('test_push',{}).then(r=>showCyberToast(r.ok?'Push inviato!':r.error))">🔔 Test Push</button>
-                <button class="btn-pill btn-pill-sm" onclick="callServer('call_test',{}).then(r=>showCyberToast(r.ok?'Chiamata avviata!':r.info))">📞 Test Call</button>
-                <button class="btn-pill btn-pill-sm" onclick="callServer('immutable_backup',{}).then(r=>showCyberToast(r.ok?'Backup: '+r.name:r.error))">💾 Backup Drive</button>
-                <button class="btn-pill btn-pill-sm" onclick="enrollBiometricPasskey()">👤 Associa Face ID</button>
+                <button class="btn-pill btn-pill-sm" onclick="callServer('test_push',{}).then(r=>showCyberToast(r.ok?'Push inviato!':r.error))">Test Push</button>
+                <button class="btn-pill btn-pill-sm" onclick="callServer('call_test',{}).then(r=>showCyberToast(r.ok?'Chiamata avviata!':r.info))">Test Call</button>
+                <button class="btn-pill btn-pill-sm" onclick="callServer('immutable_backup',{}).then(r=>showCyberToast(r.ok?'Backup: '+r.name:r.error))">Backup Drive</button>
+                <button class="btn-pill btn-pill-sm" onclick="enrollBiometricPasskey()">Associa Face ID</button>
               </div>
               <pre id="telemetry-pre" style="font-family:var(--mono);font-size:10.5px;white-space:pre-wrap;color:var(--muted)"></pre>
             </div>
@@ -531,42 +587,46 @@
         <div class="chat-pill-box">
           <input type="text" class="chat-quick-inp" id="quick-chat-inp" placeholder="Chiedi qualcosa a Jarvis..." onkeydown="if(event.key==='Enter')sendQuickBarMessage()">
           <input type="file" id="chat-file-input" style="display:none" accept="image/*,.pdf,.txt,.csv" onchange="handleChatFileUpload(event)">
-          <button class="icon-mini-btn" title="Allega foto o file" onclick="document.getElementById('chat-file-input').click()">📎</button>
-          <button class="icon-mini-btn" id="btn-mic-main" title="Ascolto vocale" onclick="toggleVoiceListening()">🎙</button>
+          <button class="icon-mini-btn" title="Allega foto o file" onclick="document.getElementById('chat-file-input').click()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <button class="icon-mini-btn" id="btn-mic-main" title="Ascolto vocale" onclick="toggleVoiceListening()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </button>
         </div>
         <button class="btn-send-grad" onclick="sendQuickBarMessage()">Invia</button>
       </div>
       <nav class="nav-tabs-bar">
-        <button class="nav-tab-btn active" id="nav-core" onclick="switchSection('core')"><span>🧠</span><span>Core</span></button>
-        <button class="nav-tab-btn" id="nav-agenda" onclick="switchSection('agenda')"><span>📅</span><span>Agenda</span></button>
-        <button class="nav-tab-btn" id="nav-trading" onclick="switchSection('trading')"><span>📈</span><span>Trading</span></button>
-        <button class="nav-tab-btn" id="nav-soldi" onclick="switchSection('soldi')"><span>💎</span><span>Soldi</span></button>
-        <button class="nav-tab-btn" id="nav-scuola" onclick="switchSection('scuola')"><span>🎓</span><span>Scuola</span></button>
-        <button class="nav-tab-btn" id="nav-hub" onclick="switchSection('hub')"><span>⚙️</span><span>Hub</span></button>
+        <button class="nav-tab-btn active" id="nav-core" onclick="switchSection('core')"><svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Core</span></button>
+        <button class="nav-tab-btn" id="nav-agenda" onclick="switchSection('agenda')"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Agenda</span></button>
+        <button class="nav-tab-btn" id="nav-trading" onclick="switchSection('trading')"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg><span>Trading</span></button>
+        <button class="nav-tab-btn" id="nav-soldi" onclick="switchSection('soldi')"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/></svg><span>Soldi</span></button>
+        <button class="nav-tab-btn" id="nav-scuola" onclick="switchSection('scuola')"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg><span>Scuola</span></button>
+        <button class="nav-tab-btn" id="nav-hub" onclick="switchSection('hub')"><svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Hub</span></button>
       </nav>
     </footer>
   </div>
 
   <div class="chat-overlay" id="chat-drawer-overlay" onclick="closeChatDrawer()"></div>
   <aside class="chat-drawer" id="chat-drawer">
-    <div style="padding:10px 16px;border-bottom:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center">
-      <span style="font-weight:700;font-size:14px">💬 Dialogo J.A.R.V.I.S.</span>
+    <div style="padding:10px 16px;border-bottom:1px solid var(--border-ice);display:flex;justify-content:space-between;align-items:center">
+      <span style="font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.7px">CANALE DIALOGO // J.A.R.V.I.S.</span>
       <div style="display:flex;gap:6px">
-        <button class="btn-pill btn-pill-sm" onclick="prefillChatCmd('/court ')">⚖️ Court</button>
-        <button class="btn-pill btn-pill-sm" onclick="promptDealHunter()">🏷️ Prezzi</button>
+        <button class="btn-pill btn-pill-sm" onclick="prefillChatCmd('/court ')">Court</button>
+        <button class="btn-pill btn-pill-sm" onclick="promptDealHunter()">Prezzi</button>
         <button class="btn-pill btn-pill-sm" id="btn-tts-toggle" onclick="toggleTts()">🔊</button>
         <button class="btn-pill btn-pill-sm" onclick="confirmClearChat()">🗑</button>
         <button class="btn-pill btn-pill-sm" onclick="closeChatDrawer()">✕</button>
       </div>
     </div>
     <div class="chat-msgs" id="chat-messages-container">
-      <div class="bubble ai">Sistemi attivi, Signore. Tutte le funzioni sono operative.</div>
+      <div class="bubble ai">Sistemi olografici operativi, Signore. Tutti i moduli sono sincronizzati.</div>
     </div>
-    <div id="chat-attach-preview" style="display:none;padding:6px 14px;background:rgba(56,189,248,.1);font-family:var(--mono);font-size:11px;justify-content:space-between;align-items:center">
+    <div id="chat-attach-preview" style="display:none;padding:6px 14px;background:rgba(0,240,255,.1);font-family:var(--mono);font-size:11px;justify-content:space-between;align-items:center">
       <span id="chat-attach-name"></span>
       <button class="btn-pill btn-pill-sm" onclick="clearChatAttachment()">Rimuovi</button>
     </div>
-    <div style="padding:10px 14px 14px;border-top:1px solid var(--border-subtle);display:flex;gap:8px">
+    <div style="padding:10px 14px 14px;border-top:1px solid var(--border-ice);display:flex;gap:8px">
       <input type="text" class="inp-cyber" id="drawer-chat-input" placeholder="Scrivi a Jarvis..." style="border-radius:var(--r-full)" onkeydown="if(event.key==='Enter')sendDrawerChatMessage()">
       <button class="btn-send-grad" onclick="sendDrawerChatMessage()">Invia</button>
     </div>
@@ -574,8 +634,10 @@
 
   <div class="auth-overlay" id="auth-modal">
     <div class="auth-card">
-      <div class="bio-ring" id="faceid-trigger" onclick="triggerBiometricAuth()">👤</div>
-      <div style="font-weight:800;font-size:16px">J.A.R.V.I.S. QUANTUM CORE</div>
+      <div class="bio-ring" id="faceid-trigger" onclick="triggerBiometricAuth()">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8" stroke-linecap="round"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M9 15c1 1 5 1 6 0"/></svg>
+      </div>
+      <div style="font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:1px">J.A.R.V.I.S. HOLO-CORE</div>
       <div id="auth-prompt-msg" style="font-size:12px;color:var(--muted)">Face ID o Email + PIN a 6 cifre</div>
       <input type="email" class="inp-cyber" id="auth-email-input" placeholder="Email autorizzata" style="text-align:center">
       <div class="pin-dots">
@@ -586,7 +648,7 @@
         <button class="key-btn" onclick="pressPinKey('1')">1</button><button class="key-btn" onclick="pressPinKey('2')">2</button><button class="key-btn" onclick="pressPinKey('3')">3</button>
         <button class="key-btn" onclick="pressPinKey('4')">4</button><button class="key-btn" onclick="pressPinKey('5')">5</button><button class="key-btn" onclick="pressPinKey('6')">6</button>
         <button class="key-btn" onclick="pressPinKey('7')">7</button><button class="key-btn" onclick="pressPinKey('8')">8</button><button class="key-btn" onclick="pressPinKey('9')">9</button>
-        <button class="key-btn" onclick="triggerBiometricAuth()">👤</button><button class="key-btn" onclick="pressPinKey('0')">0</button><button class="key-btn" onclick="pressPinKey('del')">⌫</button>
+        <button class="key-btn" onclick="triggerBiometricAuth()">ID</button><button class="key-btn" onclick="pressPinKey('0')">0</button><button class="key-btn" onclick="pressPinKey('del')">⌫</button>
       </div>
       <button class="btn-pill btn-pill-sm" id="btn-enable-bio" style="display:none" onclick="enrollBiometricPasskey()">Attiva Face ID / Touch ID</button>
     </div>
@@ -789,14 +851,14 @@
       const openT=STATE.entities.tasks.filter(t=>!t.done).length,liq=document.getElementById("fin-total-liquidity")?.innerText||"0.00 €";
       const activeStrats=(STATE.strategies||[]).filter(s=>s.active).length;
       const map={
-        memoria:{i:"🧠",t:"Memoria",v:`${(STATE.factsCount||0)+STATE.lessonsCount} ricordi`,d:`${STATE.factsCount} fatti permanenti e ${STATE.lessonsCount} lezioni apprese.`},
-        skills:{i:"✨",t:"Skill",v:`${STATE.skillsCount||4} skill`,d:"Competenze da libri, video e Corte Multi-AI (/court)."},
-        trading:{i:"📈",t:"Trading",v:`${activeStrats} strategie attive`,d:"Grafici live TradingView, FVG ICT e Replay storico."},
-        bot:{i:"🎯",t:"Bot MT5",v:`${STATE.botSignals.length} segnali`,d:"Auto-trading su conti demo interni con Break-Even +1.5R."},
-        mail:{i:"📬",t:"Mail",v:`${STATE.draftsCount} in attesa`,d:"Bozze di risposta che aspettano la tua approvazione."},
-        soldi:{i:"💎",t:"Soldi",v:liq,d:"Net worth reale: liquidità, budget per categoria e What-If."},
-        agenda:{i:"📅",t:"Agenda",v:`${openT} task aperti`,d:"Obiettivi strategici, Habit Map e Google Calendar."},
-        scuola:{i:"🎓",t:"Scuola",v:document.getElementById("sm2-due-badge")?.innerText||"Studio",d:"Orario lezioni, medie scolastiche e quiz vocale."}
+        memoria:{i:"🧠",t:"Memoria",v:`${(STATE.factsCount||0)+STATE.lessonsCount} ricordi`,d:`${STATE.factsCount} fatti permanenti e ${STATE.lessonsCount} lezioni apprese dagli errori.`},
+        skills:{i:"✨",t:"Skill",v:`${STATE.skillsCount||4} skill`,d:"Competenze operative da libri, video e Corte Multi-AI (/court)."},
+        trading:{i:"📈",t:"Trading",v:`${activeStrats} strategie attive`,d:"Grafici TradingView live, FVG ICT e Replay a candele reali."},
+        bot:{i:"🎯",t:"Bot MT5",v:`${STATE.botSignals.length} segnali`,d:"Auto-trading sui conti demo con Break-Even +1.5R e TP parziale 50%."},
+        mail:{i:"📬",t:"Mail",v:`${STATE.draftsCount} in attesa`,d:"Bozze di risposta create dall'AI con conferma Telegram."},
+        soldi:{i:"💎",t:"Soldi",v:liq,d:"Net worth reale: liquidità, budget per categoria e simulatore What-If."},
+        agenda:{i:"📅",t:"Agenda",v:`${openT} task aperti`,d:"Obiettivi con avanzamento %, Habit Map e sincronizzazione Google Calendar."},
+        scuola:{i:"🎓",t:"Scuola",v:document.getElementById("sm2-due-badge")?.innerText||"Studio",d:"Orario scolastico, medie critiche e simulatore interrogazioni vocali."}
       };
       const o=map[id]||map.memoria;
       document.getElementById("insp-icon").innerText=o.i;document.getElementById("insp-title").innerText=o.t;
@@ -832,159 +894,261 @@
       if(strip)strip.innerText=(STATE.econEvents||[]).slice(0,3).map(e=>`[${e.country} ${e.impact}] ${e.title} (${e.label||""})`).join("  ·  ");
     }
 
-    /* MOTORE CERVELLO HOLO-GLASS 3D (580 NEURONI ANATOMICI + SINAPSI + APPRENDIMENTO REALE) */
+    /* ==========================================================================
+       NUCLEO QUANTISTICO OLOGRAFICO HOLOGLASS TONY STARK
+       1600+ PARTICELLE VOLUMETRICHE · ANELLI GIROSCOPICI 3D · 5 STATI REATTIVI
+       ========================================================================== */
     const BRAIN={
       canvas:null,ctx:null,w:0,h:0,dpr:window.devicePixelRatio||1,
-      neurons:[],synapses:[],pulses:[],halo:[],
-      rotY:0,rotX:.18,targetRotY:0,targetRotX:.18,dragging:false,lx:0,ly:0,
-      state:"idle",t:0
+      coreParticles:[],ambientP:[],fluxRays:[],energyRings:[],
+      rotY:0,rotX:.18,targetRotY:0,targetRotX:.18,
+      pointerX:0,pointerY:0,dragging:false,lx:0,ly:0,
+      state:"standby",t:0,pulsePhase:0,voiceAudioLevel:0
     };
     const ORB_NODES=[
-      {id:"memoria",ring:1,angle:1.4,speed:.0015},
-      {id:"skills",ring:1,angle:4.5,speed:.0015},
-      {id:"trading",ring:2,angle:5.5,speed:.0010},
-      {id:"mail",ring:2,angle:2.9,speed:.0010},
-      {id:"bot",ring:2,angle:1.1,speed:.0010},
-      {id:"agenda",ring:3,angle:4.2,speed:.0007},
-      {id:"soldi",ring:3,angle:2.2,speed:.0007},
-      {id:"scuola",ring:3,angle:0.1,speed:.0007}
+      {id:"memoria",ring:1,angle:1.42,speed:.0014},
+      {id:"skills",ring:1,angle:4.56,speed:.0014},
+      {id:"trading",ring:2,angle:5.48,speed:.0010},
+      {id:"mail",ring:2,angle:2.88,speed:.0010},
+      {id:"bot",ring:2,angle:1.12,speed:.0010},
+      {id:"agenda",ring:3,angle:4.18,speed:.0007},
+      {id:"soldi",ring:3,angle:2.18,speed:.0007},
+      {id:"scuola",ring:3,angle:0.12,speed:.0007}
     ];
 
     function initBrainEngine(){
       BRAIN.canvas=document.getElementById("brain-canvas");if(!BRAIN.canvas)return;
       BRAIN.ctx=BRAIN.canvas.getContext("2d");resizeBrainCanvas();window.addEventListener("resize",resizeBrainCanvas);
-      setupBrainDrag();buildAnatomicalBrain();
+      setupBrainInteractions();buildQuantumHoloCore();
       requestAnimationFrame(renderBrainFrame);
     }
+
     function resizeBrainCanvas(){
       const c=document.getElementById("core-stage");if(!c||!BRAIN.canvas||!BRAIN.ctx)return;
-      BRAIN.w=c.clientWidth||window.innerWidth;BRAIN.h=c.clientHeight||420;
+      BRAIN.w=c.clientWidth||window.innerWidth;BRAIN.h=c.clientHeight||440;
       BRAIN.canvas.width=BRAIN.w*BRAIN.dpr;BRAIN.canvas.height=BRAIN.h*BRAIN.dpr;
       BRAIN.ctx.setTransform(BRAIN.dpr,0,0,BRAIN.dpr,0,0);
     }
-    function buildAnatomicalBrain(){
-      BRAIN.neurons=[];BRAIN.synapses=[];BRAIN.halo=[];
-      const N=580;
-      for(let i=0;i<N;i++){
+
+    function buildQuantumHoloCore(){
+      BRAIN.coreParticles=[];BRAIN.ambientP=[];BRAIN.fluxRays=[];BRAIN.energyRings=[];
+      const TOTAL_CORE=1250;
+      for(let i=0;i<TOTAL_CORE;i++){
         const u=Math.random(),v=Math.random(),th=u*Math.PI*2,ph=Math.acos(2*v-1);
-        let hem=(i%2===0)?1:-1,x,y,z,sz=1.0+Math.random()*1.55;
-        if(i<55){
-          const r=.22+Math.random()*.22;
-          x=r*Math.sin(ph)*Math.cos(th);y=r*Math.cos(ph)*.85;z=r*Math.sin(ph)*Math.sin(th);
-        }else if(i<120){
-          const r=.28+Math.random()*.12;
-          x=r*Math.sin(ph)*Math.cos(th)*.82+(hem*.14);y=.38+r*Math.cos(ph)*.45;z=-.38+r*Math.sin(ph)*Math.sin(th)*.6;
-        }else{
-          const rX=.68+Math.sin(ph*3)*.09,rY=.62+Math.cos(th*2)*.07,rZ=.92+Math.sin(th)*.11,sh=.78+Math.random()*.24;
-          x=Math.sin(ph)*Math.cos(th)*rX*sh*.76+(hem*.13);y=Math.cos(ph)*rY*sh-.06;z=Math.sin(ph)*Math.sin(th)*rZ*sh;
-          const sulci=Math.sin(x*7)*Math.cos(z*7)*.055;x+=sulci;y+=sulci;
-        }
-        BRAIN.neurons.push({x,y,z,hem,sz,a:.38+Math.random()*.6,po:Math.random()*Math.PI*2,energy:0,rank:i/N});
+        let hem=(i%2===0)?1:-1,layer=(i%5);
+        let rBase=layer===0?(.24+Math.random()*.12):layer===1?(.45+Math.random()*.18):layer===2?(.72+Math.random()*.24):layer===3?(.95+Math.random()*.22):(1.1+Math.random()*.28);
+        let x=Math.sin(ph)*Math.cos(th)*rBase*.82+(hem*.08);
+        let y=Math.cos(ph)*rBase*.88-.04;
+        let z=Math.sin(ph)*Math.sin(th)*rBase;
+        const fold=Math.sin(x*6)*Math.cos(z*6)*.065;x+=fold;y+=fold;
+        const goldP=i%4===0,violetP=i%7===0;
+        BRAIN.coreParticles.push({
+          bx:x,by:y,bz:z,sz:.85+Math.random()*1.8,alpha:.35+Math.random()*.65,
+          freq:.8+Math.random()*1.8,phase:Math.random()*Math.PI*2,
+          isGold:goldP,isViolet:violetP,energy:0
+        });
       }
-      const deg=new Uint8Array(N);
-      for(let i=0;i<N;i++){
-        if(deg[i]>=4)continue;
-        for(let j=i+1;j<N;j++){
-          if(deg[j]>=4)continue;
-          const a=BRAIN.neurons[i],b=BRAIN.neurons[j],lim=a.hem===b.hem?.105:.052;
-          const d2=(a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y)+(a.z-b.z)*(a.z-b.z);
-          if(d2<lim){BRAIN.synapses.push({s:i,t:j,ba:Math.max(.08,.34-d2*2.2)});deg[i]++;deg[j]++;if(deg[i]>=4)break;}
-        }
+      for(let j=0;j<380;j++){
+        BRAIN.ambientP.push({
+          x:(Math.random()-.5)*2.6,y:(Math.random()-.5)*2.2,z:(Math.random()-.5)*2.2,
+          sz:.7+Math.random()*1.4,sp:.0008+Math.random()*.002,
+          phase:Math.random()*Math.PI*2,gold:j%5===0
+        });
       }
-      for(let k=0;k<42;k++)BRAIN.halo.push({ang:Math.random()*Math.PI*2,rad:.19+Math.random()*.07,spd:(Math.random()>.5?1:-1)*(.002+Math.random()*.004),gold:k%3===0,sz:1.1+Math.random()*1.4});
+      for(let f=0;f<36;f++){
+        BRAIN.fluxRays.push({
+          th:Math.random()*Math.PI*2,ph:Math.random()*Math.PI,
+          len:.6+Math.random()*.8,spd:.012+Math.random()*.03,prog:Math.random(),
+          col:f%3===0?"amber":f%4===0?"violet":"cyan"
+        });
+      }
+      for(let g=0;g<5;g++){
+        BRAIN.energyRings.push({
+          tiltX:Math.random()*.6-.3,tiltZ:Math.random()*.6-.3,
+          rad:.75+g*.18,spd:(g%2===0?1:-1)*(.004+g*.002),
+          dash:[18+g*4,10+g*2,4,12]
+        });
+      }
     }
-    function setupBrainDrag(){
+
+    function setupBrainInteractions(){
       const el=BRAIN.canvas;if(!el)return;
-      const st=(x,y)=>{BRAIN.dragging=true;BRAIN.lx=x;BRAIN.ly=y;};
-      const mv=(x,y)=>{if(!BRAIN.dragging)return;BRAIN.targetRotY+=(x-BRAIN.lx)*.008;BRAIN.targetRotX+=(y-BRAIN.ly)*.008;BRAIN.lx=x;BRAIN.ly=y;};
-      const en=()=>{BRAIN.dragging=false;};
-      el.addEventListener("mousedown",e=>st(e.clientX,e.clientY));window.addEventListener("mousemove",e=>mv(e.clientX,e.clientY));window.addEventListener("mouseup",en);
-      el.addEventListener("touchstart",e=>{if(e.touches.length===1)st(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
-      window.addEventListener("touchmove",e=>{if(e.touches.length===1)mv(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
-      window.addEventListener("touchend",en);
+      const getPos=e=>e.touches&&e.touches[0]?{x:e.touches[0].clientX,y:e.touches[0].clientY}:{x:e.clientX,y:e.clientY};
+      const onStart=e=>{const p=getPos(e);BRAIN.dragging=true;BRAIN.lx=p.x;BRAIN.ly=p.y;};
+      const onMove=e=>{
+        const p=getPos(e);
+        const rect=el.getBoundingClientRect();
+        BRAIN.pointerX=((p.x-rect.left)/rect.width-.5)*2;
+        BRAIN.pointerY=((p.y-rect.top)/rect.height-.5)*2;
+        if(BRAIN.dragging){
+          BRAIN.targetRotY+=(p.x-BRAIN.lx)*.007;
+          BRAIN.targetRotX+=(p.y-BRAIN.ly)*.007;
+          BRAIN.lx=p.x;BRAIN.ly=p.y;
+        }
+      };
+      const onEnd=()=>{BRAIN.dragging=false;};
+      el.addEventListener("mousedown",onStart);window.addEventListener("mousemove",onMove);window.addEventListener("mouseup",onEnd);
+      el.addEventListener("touchstart",onStart,{passive:true});window.addEventListener("touchmove",onMove,{passive:true});window.addEventListener("touchend",onEnd);
     }
-    function setBrainState(s){BRAIN.state=s;}
+
+    function setBrainState(state){
+      BRAIN.state=String(state||"standby").toLowerCase();
+      const dot=document.getElementById("hud-ai-dot"),lbl=document.getElementById("hud-ai-state");
+      if(dot)dot.className="hud-state-dot "+BRAIN.state;
+      if(lbl)lbl.innerText=BRAIN.state.toUpperCase();
+    }
 
     function renderBrainFrame(){
       const ctx=BRAIN.ctx;if(!ctx){requestAnimationFrame(renderBrainFrame);return;}
       ctx.clearRect(0,0,BRAIN.w,BRAIN.h);
       const cx=BRAIN.w/2,cy=BRAIN.h/2,minDim=Math.min(BRAIN.w,BRAIN.h);
-      const radii=[0,minDim*.26,minDim*.355,minDim*.445],brainR=minDim*.155;
-      BRAIN.t+=BRAIN.state==="thinking"?.07:.028;
-      if(!BRAIN.dragging)BRAIN.targetRotY+=BRAIN.state==="thinking"?.012:.0038;
-      BRAIN.rotX+=(BRAIN.targetRotX-BRAIN.rotX)*.09;BRAIN.rotY+=(BRAIN.targetRotY-BRAIN.rotY)*.09;
+      const radii=[0,minDim*.27,minDim*.37,minDim*.46],coreR=minDim*.145;
 
-      for(let r=1;r<=3;r++){ctx.beginPath();ctx.strokeStyle="rgba(148,163,184,.1)";ctx.lineWidth=1;ctx.arc(cx,cy,radii[r],0,Math.PI*2);ctx.stroke();}
-      const col=BRAIN.state==="listening"?"244,63,94":BRAIN.state==="thinking"?"245,158,11":BRAIN.state==="speaking"?"16,185,129":"56,189,248";
-      const glow=ctx.createRadialGradient(cx,cy,4,cx,cy,brainR*1.55);
-      glow.addColorStop(0,`rgba(${col},.2)`);glow.addColorStop(.6,`rgba(${col},.06)`);glow.addColorStop(1,"rgba(0,0,0,0)");
-      ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,brainR*1.55,0,Math.PI*2);ctx.fill();
+      const spdMult=BRAIN.state==="thinking"?2.8:BRAIN.state==="processing"?2.2:BRAIN.state==="listening"?1.8:BRAIN.state==="speaking"?2.0:1.0;
+      BRAIN.t+=.018*spdMult;BRAIN.pulsePhase+=.032*spdMult;
 
+      if(!BRAIN.dragging){
+        const idleAuto=BRAIN.state==="thinking"?.012:.0034;
+        BRAIN.targetRotY+=idleAuto;
+        BRAIN.targetRotX=.16+BRAIN.pointerY*.12;
+      }
+      BRAIN.rotX+=(BRAIN.targetRotX-BRAIN.rotX)*.08;
+      BRAIN.rotY+=(BRAIN.targetRotY-BRAIN.rotY)*.08;
+
+      const pTiltX=BRAIN.pointerX*.14,pTiltY=BRAIN.pointerY*.14;
+
+      // 1. Onde Concentriche Olografiche di Sfondo & 3 Orbite
+      for(let r=1;r<=3;r++){
+        ctx.beginPath();ctx.strokeStyle="rgba(125,211,252,.12)";ctx.lineWidth=1;
+        ctx.arc(cx,cy,radii[r],0,Math.PI*2);ctx.stroke();
+      }
+
+      // 2. Luce Volumetrica e Rifrazione del Nucleo
+      const cPrime=BRAIN.state==="listening"?"244,63,94":BRAIN.state==="thinking"?"251,191,36":BRAIN.state==="processing"?"167,139,250":BRAIN.state==="speaking"?"16,185,129":"0,240,255";
+      const corePulse=1+Math.sin(BRAIN.pulsePhase)*.06+(BRAIN.state==="speaking"?Math.sin(BRAIN.t*8)*.12:0);
+      const glowGrad=ctx.createRadialGradient(cx,cy,4,cx,cy,coreR*2.1*corePulse);
+      glowGrad.addColorStop(0,`rgba(${cPrime},.28)`);
+      glowGrad.addColorStop(.35,`rgba(${cPrime},.11)`);
+      glowGrad.addColorStop(.75,"rgba(5,15,35,.04)");
+      glowGrad.addColorStop(1,"transparent");
+      ctx.fillStyle=glowGrad;ctx.beginPath();ctx.arc(cx,cy,coreR*2.1*corePulse,0,Math.PI*2);ctx.fill();
+
+      // 3. Anelli Giroscopici Olografici Multi-Piano Rotanti (Arc Reactor / Gyroscope)
       ctx.save();ctx.translate(cx,cy);
-      ctx.rotate(BRAIN.t*.18);ctx.strokeStyle=`rgba(${col},.28)`;ctx.lineWidth=1.1;ctx.setLineDash([16,10,4,10]);
-      ctx.beginPath();ctx.arc(0,0,brainR*1.16,0,Math.PI*2);ctx.stroke();
-      ctx.rotate(-BRAIN.t*.32);ctx.strokeStyle="rgba(251,191,36,.22)";ctx.setLineDash([6,14]);
-      ctx.beginPath();ctx.arc(0,0,brainR*1.27,0,Math.PI*2);ctx.stroke();
-      ctx.setLineDash([]);ctx.strokeStyle=`rgba(${col},.24)`;ctx.lineWidth=1;
-      for(let tk=0;tk<12;tk++){const a=(tk/12)*Math.PI*2;ctx.beginPath();ctx.moveTo(Math.cos(a)*brainR*1.29,Math.sin(a)*brainR*1.29);ctx.lineTo(Math.cos(a)*brainR*1.34,Math.sin(a)*brainR*1.34);ctx.stroke();}
+      for(let g=0;g<BRAIN.energyRings.length;g++){
+        const ring=BRAIN.energyRings[g];
+        ctx.save();
+        ctx.rotate(BRAIN.t*ring.spd+ring.tiltX*pTiltX);
+        ctx.scale(1,Math.cos(BRAIN.rotX+ring.tiltX)+.15);
+        ctx.strokeStyle=g===0?`rgba(${cPrime},.55)`:g%2===0?"rgba(251,191,36,.32)":"rgba(0,240,255,.28)";
+        ctx.lineWidth=g===0?1.5:1;
+        ctx.setLineDash(ring.dash);
+        ctx.beginPath();ctx.arc(0,0,coreR*ring.rad*corePulse,0,Math.PI*2);ctx.stroke();
+        ctx.restore();
+      }
       ctx.restore();
 
-      const cosY=Math.cos(BRAIN.rotY),sinY=Math.sin(BRAIN.rotY),cosX=Math.cos(BRAIN.rotX),sinX=Math.sin(BRAIN.rotX),fov=4.2,proj=[];
-      const learnedFrac=Math.min(.48,((STATE.factsCount||0)+(STATE.lessonsCount||0)*2+(STATE.skillsCount||0)*3+12)/180);
-      for(let i=0;i<BRAIN.neurons.length;i++){
-        const n=BRAIN.neurons[i],br=1+Math.sin(BRAIN.t+n.po)*.025;
-        const x1=(n.x*cosY+n.z*sinY)*br,z1=(-n.x*sinY+n.z*cosY)*br,y2=n.y*br*cosX-z1*sinX,z2=n.y*br*sinX+z1*cosX,sc=fov/(fov+z2+1.8);
-        proj.push({px:cx+x1*brainR*sc,py:cy+y2*brainR*sc,sc,z:z2,a:n.a,e:n.energy,gold:n.rank<learnedFrac});
-        if(n.energy>.02)n.energy*=.9;
+      // 4. Proiezione 3D Particelle del Nucleo Quantistico (1250 Punti con Profondità & Shading)
+      const cosY=Math.cos(BRAIN.rotY+pTiltX),sinY=Math.sin(BRAIN.rotY+pTiltX);
+      const cosX=Math.cos(BRAIN.rotX+pTiltY),sinX=Math.sin(BRAIN.rotX+pTiltY);
+      const fov=3.8,coreProj=[];
+
+      for(let i=0;i<BRAIN.coreParticles.length;i++){
+        const p=BRAIN.coreParticles[i];
+        const breath=1+Math.sin(BRAIN.pulsePhase*p.freq+p.phase)*.045+(p.energy*.2);
+        const x1=(p.bx*cosY+p.bz*sinY)*breath;
+        const z1=(-p.bx*sinY+p.bz*cosY)*breath;
+        const y1=p.by*breath;
+        const y2=y1*cosX-z1*sinX;
+        const z2=y1*sinX+z1*cosX;
+        const sc=fov/(fov+z2+1.7);
+        coreProj.push({
+          px:cx+x1*coreR*sc,py:cy+y2*coreR*sc,sc,z:z2,
+          sz:p.sz*sc*corePulse,alpha:p.alpha,gold:p.isGold,violet:p.isViolet,energy:p.energy
+        });
+        if(p.energy>.02)p.energy*=.9;
       }
 
-      for(let s=0;s<BRAIN.synapses.length;s++){
-        const syn=BRAIN.synapses[s],p1=proj[syn.s],p2=proj[syn.t];if(!p1||!p2)continue;
-        const zA=Math.max(.08,Math.min(.65,((p1.z+p2.z)/2+1.2)/2.2));
-        ctx.beginPath();ctx.strokeStyle=(p1.gold&&p2.gold)?`rgba(251,191,36,${syn.ba*zA*.95})`:`rgba(${col},${syn.ba*zA*.85})`;
-        ctx.lineWidth=.65*Math.min(p1.sc,p2.sc);ctx.moveTo(p1.px,p1.py);ctx.lineTo(p2.px,p2.py);ctx.stroke();
+      // Impulsi luminosi interni / Scariche di sinapsi olografiche
+      const dischargeTarget=(BRAIN.state==="thinking"||BRAIN.state==="processing")?28:10;
+      if(Math.random()<.35){
+        const idx=Math.floor(Math.random()*BRAIN.coreParticles.length);
+        BRAIN.coreParticles[idx].energy=1.0;
       }
 
-      const maxP=BRAIN.state==="thinking"?34:16;
-      if(BRAIN.pulses.length<maxP&&BRAIN.synapses.length&&Math.random()<.48){
-        const syn=BRAIN.synapses[Math.floor(Math.random()*BRAIN.synapses.length)];
-        BRAIN.pulses.push({s:syn.s,t:syn.t,pr:0,sp:.04+Math.random()*.045});
-      }
-      for(let a=BRAIN.pulses.length-1;a>=0;a--){
-        const act=BRAIN.pulses[a];act.pr+=act.sp;
-        const p1=proj[act.s],p2=proj[act.t];
-        if(p1&&p2){
-          const ix=p1.px+(p2.px-p1.px)*act.pr,iy=p1.py+(p2.py-p1.py)*act.pr;
-          ctx.beginPath();ctx.fillStyle="#fff";ctx.shadowColor=p1.gold?"#fbbf24":`rgb(${col})`;ctx.shadowBlur=9;
-          ctx.arc(ix,iy,1.7*p1.sc,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+      // Filamenti energetici tra particelle vicine nel nucleo
+      for(let s=0;s<coreProj.length;s+=14){
+        const p1=coreProj[s],p2=coreProj[(s+3)%coreProj.length];
+        const dist2=(p1.px-p2.px)*(p1.px-p2.px)+(p1.py-p2.py)*(p1.py-p2.py);
+        if(dist2<850){
+          ctx.beginPath();
+          ctx.strokeStyle=p1.gold?"rgba(251,191,36,.22)":`rgba(${cPrime},.18)`;
+          ctx.lineWidth=.65*p1.sc;
+          ctx.moveTo(p1.px,p1.py);ctx.lineTo(p2.px,p2.py);ctx.stroke();
         }
-        if(act.pr>=1){BRAIN.neurons[act.t].energy=1;BRAIN.pulses.splice(a,1);}
       }
 
-      for(let i=0;i<proj.length;i++){
-        const p=proj[i],rad=Math.max(.7,(BRAIN.neurons[i].sz+p.e*1.8)*p.sc*.78),alpha=Math.min(1,p.a*Math.max(.18,Math.min(1,(p.z+1.1)/1.9))+p.e);
+      // Disegno delle Particelle del Nucleo
+      for(let i=0;i<coreProj.length;i++){
+        const p=coreProj[i];
+        const depthA=Math.min(1,p.alpha*Math.max(.18,(p.z+1.2)/2.1)+p.energy);
         ctx.beginPath();
-        if(p.e>.35){ctx.fillStyle="#fff";ctx.shadowColor=p.gold?"#fbbf24":`rgb(${col})`;ctx.shadowBlur=10;}
-        else{ctx.fillStyle=p.gold?`rgba(251,191,36,${alpha})`:`rgba(${col},${alpha})`;ctx.shadowBlur=0;}
-        ctx.arc(p.px,p.py,rad,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+        if(p.energy>.35){
+          ctx.fillStyle="#ffffff";ctx.shadowColor=p.gold?"#fbbf24":`rgb(${cPrime})`;ctx.shadowBlur=12;
+        }else if(p.gold){
+          ctx.fillStyle=`rgba(251,191,36,${depthA})`;ctx.shadowBlur=0;
+        }else if(p.violet){
+          ctx.fillStyle=`rgba(167,139,250,${depthA})`;ctx.shadowBlur=0;
+        }else{
+          ctx.fillStyle=`rgba(${cPrime},${depthA})`;ctx.shadowBlur=0;
+        }
+        ctx.arc(p.px,p.py,Math.max(.6,p.sz),0,Math.PI*2);ctx.fill();
+        ctx.shadowBlur=0;
       }
 
-      for(let j=0;j<BRAIN.halo.length;j++){
-        const h=BRAIN.halo[j];h.ang+=h.spd;
-        const hx=cx+Math.cos(h.ang)*(minDim*h.rad),hy=cy+Math.sin(h.ang)*(minDim*h.rad)*.92;
-        ctx.beginPath();ctx.fillStyle=h.gold?"rgba(251,191,36,.85)":"rgba(103,232,249,.75)";ctx.arc(hx,hy,h.sz,0,Math.PI*2);ctx.fill();
+      // 5. Particelle Cosmiche e Flussi Energetici (380 particelle libere)
+      for(let j=0;j<BRAIN.ambientP.length;j++){
+        const ap=BRAIN.ambientP[j];
+        ap.phase+=ap.sp*spdMult;
+        const ax=(ap.x*cosY+ap.z*sinY)*(minDim*.42),az=(-ap.x*sinY+ap.z*cosY)*(minDim*.42);
+        const ay=(ap.y*cosX-az*(sinX/minDim))*(minDim*.38);
+        const sc=fov/(fov+(az/(minDim*.42))+1.9);
+        const px=cx+ax*sc,py=cy+ay*sc;
+        const al=Math.max(.1,Math.sin(ap.phase)*.7);
+        ctx.beginPath();
+        ctx.fillStyle=ap.gold?`rgba(251,191,36,${al*.8})`:`rgba(125,211,252,${al*.7})`;
+        ctx.arc(px,py,ap.sz*sc,0,Math.PI*2);ctx.fill();
       }
 
+      // 6. Raggi di Flusso Olografico Esterno
+      for(let f=0;f<BRAIN.fluxRays.length;f++){
+        const ray=BRAIN.fluxRays[f];
+        ray.prog+=ray.spd*spdMult*.2;if(ray.prog>=1)ray.prog=0;
+        const rayRad=coreR*(1+ray.prog*ray.len);
+        const rx=cx+Math.cos(ray.th+BRAIN.t*.1)*rayRad;
+        const ry=cy+Math.sin(ray.th+BRAIN.t*.1)*rayRad*.88;
+        const rAlpha=(1-ray.prog)*.6;
+        ctx.beginPath();
+        ctx.fillStyle=ray.col==="amber"?`rgba(251,191,36,${rAlpha})`:ray.col==="violet"?`rgba(167,139,250,${rAlpha})`:`rgba(0,240,255,${rAlpha})`;
+        ctx.arc(rx,ry,1.2,0,Math.PI*2);ctx.fill();
+      }
+
+      // 7. Sincronizzazione 8 Moduli Olografici Orbitali & Raggio Guida al Tocco
       for(let k=0;k<ORB_NODES.length;k++){
-        const nd=ORB_NODES[k];if(!STATE.selectedNode)nd.angle+=nd.speed;
-        const rad=radii[nd.ring],nx=Math.cos(nd.angle)*rad,ny=Math.sin(nd.angle)*rad*.88,el=document.getElementById("node-"+nd.id);
+        const nd=ORB_NODES[k];if(!STATE.selectedNode)nd.angle+=nd.speed*spdMult;
+        const rad=radii[nd.ring],nx=Math.cos(nd.angle)*rad,ny=Math.sin(nd.angle)*rad*.88;
+        const el=document.getElementById("node-"+nd.id);
         if(el)el.style.transform=`translate(calc(-50% + ${nx.toFixed(1)}px),calc(-50% + ${ny.toFixed(1)}px))`;
         if(STATE.selectedNode===nd.id){
-          ctx.beginPath();ctx.strokeStyle="rgba(251,191,36,.55)";ctx.lineWidth=1.6;ctx.shadowColor="rgba(251,191,36,.8)";ctx.shadowBlur=10;
-          ctx.moveTo(cx,cy);ctx.quadraticCurveTo(cx+nx*.4,cy+ny*.75,cx+nx,cy+ny);ctx.stroke();ctx.shadowBlur=0;
-          ctx.beginPath();ctx.fillStyle="#fde68a";ctx.arc(cx+nx*.5,cy+ny*.62,2.8,0,Math.PI*2);ctx.fill();
+          ctx.beginPath();
+          ctx.strokeStyle="rgba(0,240,255,.55)";ctx.lineWidth=1.6;
+          ctx.shadowColor="rgba(0,240,255,.8)";ctx.shadowBlur=12;
+          ctx.moveTo(cx,cy);ctx.quadraticCurveTo(cx+nx*.35,cy+ny*.7,cx+nx,cy+ny);
+          ctx.stroke();ctx.shadowBlur=0;
+          ctx.beginPath();ctx.fillStyle="#00f0ff";ctx.arc(cx+nx*.5,cy+ny*.6,2.8,0,Math.PI*2);ctx.fill();
         }
       }
+
       requestAnimationFrame(renderBrainFrame);
     }
 <!-- ===== JARVIS INDEX.HTML - PARTE 4 DI 6 END ===== -->
@@ -999,10 +1163,13 @@
           layout:{background:{color:"transparent"},textColor:"#94a3b8",fontSize:11,fontFamily:"'JetBrains Mono',monospace"},
           grid:{vertLines:{color:"rgba(255,255,255,.04)"},horzLines:{color:"rgba(255,255,255,.04)"}},
           crosshair:{mode:LightweightCharts.CrosshairMode.Normal},
-          rightPriceScale:{borderColor:"rgba(56,189,248,.18)",scaleMargins:{top:.15,bottom:.15}},
-          timeScale:{borderColor:"rgba(56,189,248,.18)",timeVisible:true,secondsVisible:false}
+          rightPriceScale:{borderColor:"rgba(0,240,255,.24)",scaleMargins:{top:.15,bottom:.15}},
+          timeScale:{borderColor:"rgba(0,240,255,.24)",timeVisible:true,secondsVisible:false}
         });
-        _candleSeries=_tvChart.addCandlestickSeries({upColor:"#10b981",downColor:"#f43f5e",borderVisible:false,wickUpColor:"#10b981",wickDownColor:"#f43f5e"});
+        _candleSeries=_tvChart.addCandlestickSeries({
+          upColor:"#10b981",downColor:"#f43f5e",borderVisible:false,
+          wickUpColor:"#10b981",wickDownColor:"#f43f5e"
+        });
         window.addEventListener("resize",()=>{if(_tvChart&&el)_tvChart.applyOptions({width:el.clientWidth,height:el.clientHeight});});
       }
       loadLiveChartCandles(STATE.chartSymbol,STATE.chartTf);
@@ -1195,7 +1362,7 @@
       rep.currentIndex=Math.min(20,Math.max(1,Math.floor(rep.candles.length/4)));
       if(_candleSeries){
         ["entry","sl","tp"].forEach(k=>{if(_repLines[k]){_candleSeries.removePriceLine(_repLines[k]);_repLines[k]=null;}});
-        _repLines.entry=_candleSeries.createPriceLine({price:Number(t.entry),color:"#38bdf8",lineWidth:2,axisLabelVisible:true,title:"ENTRY"});
+        _repLines.entry=_candleSeries.createPriceLine({price:Number(t.entry),color:"#00f0ff",lineWidth:2,axisLabelVisible:true,title:"ENTRY"});
         _repLines.sl=_candleSeries.createPriceLine({price:Number(t.sl),color:"#f43f5e",lineWidth:2,lineStyle:2,axisLabelVisible:true,title:"SL"});
         _repLines.tp=_candleSeries.createPriceLine({price:Number(t.tp),color:"#10b981",lineWidth:2,lineStyle:2,axisLabelVisible:true,title:"TP"});
         updateReplayFrameView();
@@ -1242,9 +1409,9 @@
       if(pts.length===1)pts.unshift({d:"Start",v:0});
       const vals=pts.map(p=>p.v),min=Math.min(...vals,0),max=Math.max(...vals,10),span=Math.max(1,max-min);
       const coords=pts.map((p,i)=>({x:10+(i/(pts.length-1))*(w-20),y:h-16-((p.v-min)/span)*(h-32)}));
-      const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,"rgba(56,189,248,.35)");g.addColorStop(1,"rgba(56,189,248,0)");
+      const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,"rgba(0,240,255,.32)");g.addColorStop(1,"rgba(0,240,255,0)");
       ctx.beginPath();ctx.moveTo(coords[0].x,h-12);coords.forEach(c=>ctx.lineTo(c.x,c.y));ctx.lineTo(coords[coords.length-1].x,h-12);ctx.closePath();ctx.fillStyle=g;ctx.fill();
-      ctx.beginPath();coords.forEach((c,i)=>i?ctx.lineTo(c.x,c.y):ctx.moveTo(c.x,c.y));ctx.strokeStyle="#38bdf8";ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();coords.forEach((c,i)=>i?ctx.lineTo(c.x,c.y):ctx.moveTo(c.x,c.y));ctx.strokeStyle="#00f0ff";ctx.lineWidth=2;ctx.stroke();
       document.getElementById("networth-delta-label").innerText=`Min ${min.toFixed(0)}€ · Max ${max.toFixed(0)}€`;
     }
     function renderCategoryBudgets(){
@@ -1254,7 +1421,7 @@
       let totS=0,totL=0;
       box.innerHTML=EXP_CATS_LOCAL.map(cat=>{
         const s=sp[cat]||0,lim=Number(STATE.catBudgets[cat]||50),pct=Math.min(100,(s/Math.max(1,lim))*100);totS+=s;totL+=lim;
-        return `<div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--border-subtle)"><div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;margin-bottom:4px"><span>${cat}</span><span style="cursor:pointer;color:var(--cyan)" onclick="editCatBudget('${cat}')">${s.toFixed(0)}€/${lim.toFixed(0)}€ ✎</span></div><div class="bgt-track"><div class="bgt-fill" style="width:${pct}%;background:${pct>90?"var(--red)":""}"></div></div></div>`;
+        return `<div style="padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(125,211,252,.15);box-shadow:var(--spec)"><div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;margin-bottom:4px"><span>${cat}</span><span style="cursor:pointer;color:var(--cyan)" onclick="editCatBudget('${cat}')">${s.toFixed(0)}€/${lim.toFixed(0)}€ ✎</span></div><div class="bgt-track"><div class="bgt-fill" style="width:${pct}%;background:${pct>90?"var(--red)":""}"></div></div></div>`;
       }).join("");
       document.getElementById("budget-fraction-display").innerText=`${totS.toFixed(2)} € / ${totL.toFixed(2)} €`;
     }
@@ -1340,7 +1507,7 @@
       const grid=document.getElementById("grades-summary-grid"),by={};
       (STATE.entities.grades||[]).forEach(g=>{if(!by[g.subj])by[g.subj]=[];by[g.subj].push(Number(g.val||0));});
       const keys=Object.keys(by);if(!keys.length){grid.innerHTML=`<div style="font-size:12px;color:var(--dim);grid-column:1/-1;text-align:center">Nessun voto salvato.</div>`;return;}
-      grid.innerHTML=keys.map(k=>{const avg=by[k].reduce((a,b)=>a+b,0)/by[k].length;return `<div class="kpi-box" style="border-color:${avg<7?"var(--red)":"var(--border-subtle)"}"><span class="kpi-lbl">${escapeHtml(k)}</span><span class="kpi-val ${avg<7?"neg":"pos"}">${avg.toFixed(2)}</span></div>`;}).join("");
+      grid.innerHTML=keys.map(k=>{const avg=by[k].reduce((a,b)=>a+b,0)/by[k].length;return `<div class="kpi-box" style="border-color:${avg<7?"var(--red)":"var(--border-ice)"}"><span class="kpi-lbl">${escapeHtml(k)}</span><span class="kpi-val ${avg<7?"neg":"pos"}">${avg.toFixed(2)}</span></div>`;}).join("");
     }
     async function addNewGrade(){
       const subj=document.getElementById("new-grade-subj").value.trim(),val=parseFloat(document.getElementById("new-grade-val").value);
@@ -1364,41 +1531,53 @@
     }
     async function runSemanticSearch(){
       const q=document.getElementById("semantic-query-input").value.trim();if(!q)return;
-      const box=document.getElementById("semantic-results-list");box.innerHTML="<span style='font-size:12px;color:var(--muted)'>Ricerca...</span>";
+      const box=document.getElementById("semantic-results-list");box.innerHTML="<span style='font-size:12px;color:var(--muted)'>Ricerca vettoriale in corso...</span>";
+      setBrainState("processing");
       const hits=(await callServer("semantic_search",{query:q}))?.hits||[];
-      box.innerHTML=hits.length?hits.map(h=>`<div class="row-item"><div><strong>[${escapeHtml(h.tag)}]</strong> ${escapeHtml(h.text)} <span style="font-size:10px;color:var(--dim)">(${h.date||""})</span></div></div>`).join(""):"<span style='font-size:12px;color:var(--dim)'>Nessun risultato.</span>";
+      setBrainState("standby");
+      box.innerHTML=hits.length?hits.map(h=>`<div class="row-item"><div><strong>[${escapeHtml(h.tag)}]</strong> ${escapeHtml(h.text)} <span style="font-size:10px;color:var(--dim)">(${h.date||""})</span></div></div>`).join(""):"<span style='font-size:12px;color:var(--dim)'>Nessun ricordo pertinente.</span>";
     }
     async function searchOcrDocs(){
-      const q=document.getElementById("ocr-query-input").value.trim(),items=(await callServer("ocr_search",{query:q}))?.items||[];
+      const q=document.getElementById("ocr-query-input").value.trim();
+      setBrainState("processing");
+      const items=(await callServer("ocr_search",{query:q}))?.items||[];
+      setBrainState("standby");
       const box=document.getElementById("ocr-results-list");
-      box.innerHTML=items.length?items.map(o=>`<div class="row-item"><div><strong>${escapeHtml(o.title)}</strong> <span style="font-size:10px;color:var(--cyan)">${o.date}</span><div style="font-size:11.5px;color:var(--muted)">${escapeHtml(String(o.text||"").slice(0,220))}</div></div></div>`).join(""):"<span style='font-size:12px;color:var(--dim)'>Nessun documento OCR.</span>";
+      box.innerHTML=items.length?items.map(o=>`<div class="row-item"><div><strong>${escapeHtml(o.title)}</strong> <span style="font-size:10px;color:var(--cyan)">${o.date}</span><div style="font-size:11.5px;color:var(--muted)">${escapeHtml(String(o.text||"").slice(0,220))}</div></div></div>`).join(""):"<span style='font-size:12px;color:var(--dim)'>Nessun documento OCR trovato.</span>";
     }
     function launchSkillCmd(prefix){
       const txt=document.getElementById("court-prompt-input").value.trim();if(!txt)return;
       openChatDrawer();appendUserMsg(prefix+txt);processAiTurn(prefix+txt);
     }
     async function runWealthRadar(){
-      const pre=document.getElementById("radar-output-pre");if(pre)pre.innerText="Scansione Reddit in corso...";
-      const r=await callServer("wealth_radar",{});if(pre)pre.innerText=r.report||r.error||"-";
+      const pre=document.getElementById("radar-output-pre");if(pre)pre.innerText="Scansione radar Reddit in corso...";
+      setBrainState("processing");
+      const r=await callServer("wealth_radar",{});
+      setBrainState("standby");
+      if(pre)pre.innerText=r.report||r.error||"-";
     }
     async function refreshMailDrafts(){
-      const box=document.getElementById("mail-drafts-list");box.innerHTML="<span style='font-size:12px;color:var(--muted)'>Caricamento Gmail...</span>";
+      const box=document.getElementById("mail-drafts-list");box.innerHTML="<span style='font-size:12px;color:var(--muted)'>Sincronizzazione Gmail...</span>";
       const res=await callServer("mail_list",{});
       if(res?.ok&&Array.isArray(res.items)&&res.items.length){
         STATE.draftsCount=res.draftsCount||0;
         box.innerHTML=res.items.map(m=>`<div class="row-item"><div><strong>[${escapeHtml(m.kind)}] ${escapeHtml(m.subject)}</strong><div style="font-size:11px;color:var(--muted)">${escapeHtml(m.from)} · ${escapeHtml(m.snippet)}</div></div></div>`).join("");
-      }else box.innerHTML=`<span style="font-size:12px;color:var(--dim)">${res?.error||"Nessuna bozza o email."}</span>`;
+      }else box.innerHTML=`<span style="font-size:12px;color:var(--dim)">${res?.error||"Nessuna bozza o email da visualizzare."}</span>`;
     }
     async function createCloudDoc(){
       const kind=document.getElementById("doc-kind-sel").value,title=document.getElementById("doc-title-inp").value.trim(),promptTxt=document.getElementById("doc-prompt-inp").value.trim();
-      if(!title)return alert("Inserisci il titolo.");
-      const box=document.getElementById("doc-result-box");box.innerText="Creazione in corso...";
+      if(!title)return alert("Inserisci il titolo del documento.");
+      const box=document.getElementById("doc-result-box");box.innerText="Generazione olografica del file...";
+      setBrainState("processing");
       const r=await callServer("create_doc",{kind,title,prompt:promptTxt||title});
+      setBrainState("standby");
       box.innerHTML=r.ok?`✅ ${r.mode}: <a href="${r.url}" target="_blank" style="color:var(--cyan)">Apri File</a>${r.pdfUrl?` | <a href="${r.pdfUrl}" target="_blank" style="color:var(--amber)">PDF</a>`:""}`:`⚠️ ${r.error}`;
     }
     async function generateMonthlyReport(){
-      const box=document.getElementById("doc-result-box");box.innerText="Generazione Report PDF...";
+      const box=document.getElementById("doc-result-box");box.innerText="Compilazione Report Mensile...";
+      setBrainState("processing");
       const r=await callServer("monthly_pdf",{});
+      setBrainState("standby");
       box.innerHTML=r.ok?`📊 ${r.summary} · <a href="${r.pdfUrl}" target="_blank" style="color:var(--cyan)">Apri PDF</a>`:`⚠️ ${r.error}`;
     }
 
@@ -1409,36 +1588,36 @@
     }
     async function testAndSaveNotionKeys(){
       const notionKey=document.getElementById("cfg-notion-key").value.trim(),notionDbId=document.getElementById("cfg-notion-db").value.trim();
-      if(!notionKey)return alert("Inserisci Notion Token.");
+      if(!notionKey)return alert("Inserisci il Token segreto Notion.");
       const r=await callServer("save_secrets",{notionKey,notionDbId});
-      if(r?.ok){if(r.secretsStatus)STATE.secretsStatus=r.secretsStatus;renderSecretsStatusPills();showCyberToast("✅ Notion salvato!");}else alert(r?.error||"Errore");
+      if(r?.ok){if(r.secretsStatus)STATE.secretsStatus=r.secretsStatus;renderSecretsStatusPills();showCyberToast("✅ Notion collegato!");}else alert(r?.error||"Errore");
     }
     async function saveAllAiSecrets(){
       const p={geminiKey:v("cfg-gemini-key"),geminiKey2:v("cfg-gemini-key2"),groqKey:v("cfg-groq-key"),cerebrasKey:v("cfg-cerebras-key"),customKey:v("cfg-custom-key"),gammaKey:v("cfg-gamma-key"),tgToken:v("cfg-tg-token"),tgChatId:v("cfg-tg-chat"),ntfyTopic:v("cfg-ntfy-topic"),callUser:v("cfg-call-user")};
       const r=await callServer("save_secrets",p);
-      if(r?.ok){if(r.secretsStatus)STATE.secretsStatus=r.secretsStatus;renderSecretsStatusPills();showCyberToast("✅ Chiavi salvate!");}else alert(r?.error||"Errore");
+      if(r?.ok){if(r.secretsStatus)STATE.secretsStatus=r.secretsStatus;renderSecretsStatusPills();showCyberToast("✅ Chiavi API salvate!");}else alert(r?.error||"Errore");
     }
     function v(id){return(document.getElementById(id)?.value||"").trim();}
     async function loadSecurityAudit(){
       const tb=document.getElementById("security-audit-tbody");if(!tb)return;
       const rows=(await callServer("security_audit",{},true))?.logs||[];
-      tb.innerHTML=rows.length?rows.map(r=>`<tr><td>${escapeHtml(r.deviceId)}</td><td>${escapeHtml(r.email)}</td><td>${escapeHtml(r.ts)}</td><td style="color:${r.ok?"var(--green)":"var(--red)"}">${r.ok?"OK":"KO"}</td><td>${escapeHtml(r.status)}</td></tr>`).join(""):`<tr><td colspan="5" style="text-align:center;color:var(--dim)">Nessun accesso recente.</td></tr>`;
+      tb.innerHTML=rows.length?rows.map(r=>`<tr><td>${escapeHtml(r.deviceId)}</td><td>${escapeHtml(r.email)}</td><td>${escapeHtml(r.ts)}</td><td style="color:${r.ok?"var(--green)":"var(--red)"}">${r.ok?"OK":"KO"}</td><td>${escapeHtml(r.status)}</td></tr>`).join(""):`<tr><td colspan="5" style="text-align:center;color:var(--dim)">Nessun accesso registrato.</td></tr>`;
     }
     async function loadTelemetry(){
       const pre=document.getElementById("telemetry-pre");if(!pre)return;
       const logs=(await callServer("get_telemetry",{},true))?.logs||[];
-      pre.innerText=logs.map(l=>`${l.ts} | ${l.provider} | ${l.ms}ms | ${l.ok?"OK":"ERR "+l.err}`).join("\n")||"Nessun dato telemetria.";
+      pre.innerText=logs.map(l=>`${l.ts} | ${l.provider} | ${l.ms}ms | ${l.ok?"OK":"ERR "+l.err}`).join("\n")||"Nessun dato di telemetria.";
     }
-    async function revokeAllSessionsConfirm(){if(confirm("🚨 Disconnettere TUTTI i dispositivi?")){await callServer("revoke_all_sessions",{});await clearEncryptedToken();location.reload();}}
-    async function triggerWalletZeroConfirm(){if(confirm("Azzerare saldo a 0.00 €?")){const r=await callServer("reset_wallet",{});if(r?.ok){showCyberToast("✅ Portafoglio azzerato!");triggerBackgroundDeltaSync();}}}
+    async function revokeAllSessionsConfirm(){if(confirm("🚨 Disconnettere TUTTI i dispositivi autorizzati?")){await callServer("revoke_all_sessions",{});await clearEncryptedToken();location.reload();}}
+    async function triggerWalletZeroConfirm(){if(confirm("Azzerare saldo portafoglio a 0.00 €?")){const r=await callServer("reset_wallet",{});if(r?.ok){showCyberToast("✅ Portafoglio azzerato a 0.00 €!");triggerBackgroundDeltaSync();}}}
     async function resetTradingKillswitch(){await callServer("reset_killswitch",{});showCyberToast("✅ Kill-Switch sbloccato!");}
 
     function openChatDrawer(){document.getElementById("chat-drawer").classList.add("open");document.getElementById("chat-drawer-overlay").classList.add("open");setTimeout(()=>document.getElementById("drawer-chat-input")?.focus(),200);}
     function closeChatDrawer(){document.getElementById("chat-drawer").classList.remove("open");document.getElementById("chat-drawer-overlay").classList.remove("open");}
     function prefillChatCmd(c){const el=document.getElementById("drawer-chat-input");if(el){el.value=c;el.focus();}}
-    function promptDealHunter(){const q=prompt("Prodotto da confrontare (Amazon, BackMarket, Vinted, Subito)?");if(q)searchBestProductDeals(q);}
+    function promptDealHunter(){const q=prompt("Prodotto da cercare al miglior prezzo (Amazon, BackMarket, Vinted, Subito)?");if(q)searchBestProductDeals(q);}
     function toggleTts(){STATE.ttsEnabled=!STATE.ttsEnabled;if(!STATE.ttsEnabled)STATE.audioSynth?.cancel();document.getElementById("btn-tts-toggle").innerText=STATE.ttsEnabled?"🔊":"🔇";}
-    function confirmClearChat(){if(confirm("Azzerare la cronologia chat?")){callServer("save",{clearedChat:true});document.getElementById("chat-messages-container").innerHTML=`<div class="bubble ai">Chat azzerata, Signore.</div>`;}}
+    function confirmClearChat(){if(confirm("Azzerare la cronologia chat recente?")){callServer("save",{clearedChat:true});document.getElementById("chat-messages-container").innerHTML=`<div class="bubble ai">Dialogo azzerato, Signore. Come posso assisterla?</div>`;}}
 
     function handleChatFileUpload(e){
       const f=e.target.files[0];if(!f)return;const rd=new FileReader();
@@ -1465,55 +1644,69 @@
     async function dispatchUserChat(txt){
       if(/\b(spegni|disattiva|basta|chiudi|stop)\b.*\b(vocale|audio|voce|ascolto|microfono|parlare)\b/i.test(txt)||/^(silenzio|modalit[aà]\s+silenziosa)$/i.test(txt)){
         stopVoiceRecognition();STATE.audioSynth?.cancel();STATE.ttsEnabled=false;document.getElementById("btn-tts-toggle").innerText="🔇";
-        appendUserMsg(txt);appendAiMsg("Modalità silenziosa attiva.");return;
+        appendUserMsg(txt);appendAiMsg("Modalità silenziosa attiva. Voce disattivata.");return;
       }
       const att=STATE.pendingAttachment;clearChatAttachment();
       appendUserMsg((att?`📎 [${att.name}] `:"")+txt);
-      await processAiTurn(att?{text:txt||"Analizza questo file.",attachment:att}:txt);
+      await processAiTurn(att?{text:txt||"Analizza questo file allegato.",attachment:att}:txt);
     }
     async function processAiTurn(payload){
-      setBrainState("thinking");const res=await callServer("ask",payload);setBrainState("idle");
+      setBrainState("thinking");const res=await callServer("ask",payload);setBrainState("standby");
       if(res?.ok&&res.reply){
         appendAiMsg(res.reply);
         if(res.disable_tts){STATE.ttsEnabled=false;document.getElementById("btn-tts-toggle").innerText="🔇";}
         if(res.stop_voice)stopVoiceRecognition();
         speakAssistantReply(res.reply);
-      }else appendAiMsg("⚠️ "+(res?.error||"Nessuna risposta."));
+      }else appendAiMsg("⚠️ "+(res?.error||"Nessuna risposta da Jarvis Core."));
     }
     async function searchBestProductDeals(q){
       if(!q)return;openChatDrawer();appendUserMsg(`🏷️ Miglior prezzo per: ${q}`);setBrainState("thinking");
-      const r=await callServer("deal_hunter",{query:q});setBrainState("idle");
-      appendAiMsg(r?.ok?(r.reply||r.text):("⚠️ "+(r?.error||"Errore ricerca prezzi.")));
+      const r=await callServer("deal_hunter",{query:q});setBrainState("standby");
+      appendAiMsg(r?.ok?(r.reply||r.text):("⚠️ "+(r?.error||"Impossibile completare la scansione dei prezzi.")));
     }
     function appendUserMsg(t){const b=document.getElementById("chat-messages-container"),d=document.createElement("div");d.className="bubble user";d.innerHTML=escapeHtml(t);b.appendChild(d);b.scrollTop=b.scrollHeight;}
     function appendAiMsg(t){const b=document.getElementById("chat-messages-container"),d=document.createElement("div");d.className="bubble ai";d.innerHTML=formatRichText(t);b.appendChild(d);b.scrollTop=b.scrollHeight;}
 
     function toggleVoiceListening(){STATE.isListening?stopVoiceRecognition():startVoiceRecognition();}
     function startVoiceRecognition(){
-      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return showCyberToast("Vocale non supportato.");
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return showCyberToast("Riconoscimento vocale non supportato.");
       STATE.speechRecognition=new SR();STATE.speechRecognition.lang="it-IT";
       STATE.speechRecognition.onstart=()=>{STATE.isListening=true;setBrainState("listening");document.getElementById("btn-mic-main")?.classList.add("rec");};
       STATE.speechRecognition.onresult=e=>{const t=e.results[0][0].transcript.trim();openChatDrawer();dispatchUserChat(t);};
       STATE.speechRecognition.onerror=stopVoiceRecognition;STATE.speechRecognition.onend=stopVoiceRecognition;
       try{STATE.speechRecognition.start();}catch(e){stopVoiceRecognition();}
     }
-    function stopVoiceRecognition(){STATE.isListening=false;setBrainState("idle");document.getElementById("btn-mic-main")?.classList.remove("rec");try{STATE.speechRecognition?.stop();}catch(e){}}
+    function stopVoiceRecognition(){STATE.isListening=false;setBrainState("standby");document.getElementById("btn-mic-main")?.classList.remove("rec");try{STATE.speechRecognition?.stop();}catch(e){}}
     function speakAssistantReply(txt){
       if(!STATE.ttsEnabled||!STATE.audioSynth)return;STATE.audioSynth.cancel();
       const u=new SpeechSynthesisUtterance(txt.replace(/[*#`_~]/g,"").slice(0,320));
-      u.lang="it-IT";u.rate=1.05;u.onstart=()=>setBrainState("speaking");u.onend=()=>setBrainState("idle");u.onerror=()=>setBrainState("idle");
+      u.lang="it-IT";u.rate=1.05;
+      u.onstart=()=>setBrainState("speaking");
+      u.onend=()=>setBrainState("standby");
+      u.onerror=()=>setBrainState("standby");
       STATE.audioSynth.speak(u);
     }
 
     function showCyberToast(msg){
-      const t=document.createElement("div");t.style.cssText="position:fixed;bottom:118px;right:16px;z-index:99;padding:8px 14px;border-radius:12px;background:rgba(13,22,40,.92);border:1px solid var(--cyan);color:#fff;font-size:12px;font-weight:600;box-shadow:0 0 18px var(--cyan-glow)";
-      t.innerText=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3000);
+      const t=document.createElement("div");t.style.cssText="position:fixed;bottom:118px;right:16px;z-index:99;padding:8px 14px;border-radius:14px;background:rgba(9,17,34,.94);border:1px solid var(--cyan);box-shadow:0 0 20px var(--glow-cyan);color:#fff;font-family:var(--font);font-size:12px;font-weight:600;backdrop-filter:blur(18px)";
+      t.innerText=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3200);
     }
     function escapeHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
     function formatRichText(s){return escapeHtml(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\n/g,"<br>");}
 
+    function updateHudClock(){
+      const clk=document.getElementById("hud-clock");if(!clk)return;
+      const now=new Date();
+      const d=String(now.getDate()).padStart(2,"0"),m=String(now.getMonth()+1).padStart(2,"0");
+      const hh=String(now.getHours()).padStart(2,"0"),mm=String(now.getMinutes()).padStart(2,"0"),ss=String(now.getSeconds()).padStart(2,"0");
+      clk.innerText=`${d}/${m} · ${hh}:${mm}:${ss}`;
+    }
+
+    /* INIZIALIZZAZIONE DOM */
     window.addEventListener("DOMContentLoaded",async()=>{
-      initBrainEngine();setInterval(updateEconCountdownLive,1000);
+      initBrainEngine();setBrainState("standby");
+      updateHudClock();setInterval(updateHudClock,1000);
+      setInterval(updateEconCountdownLive,1000);
       const em=document.getElementById("auth-email-input");if(em)em.value=localStorage.getItem("jarvis_email")||"";
       const fd=document.getElementById("fin-new-date");if(fd)fd.value=new Date().toISOString().slice(0,10);
       window.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();document.getElementById("chat-drawer").classList.contains("open")?closeChatDrawer():openChatDrawer();}});
