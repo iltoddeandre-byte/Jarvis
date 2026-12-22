@@ -747,6 +747,8 @@
         if(res.habits)STATE.habits=res.habits;
         if(res.catBudgets)STATE.catBudgets=res.catBudgets;
         if(res.factsCount!=null)STATE.factsCount=res.factsCount;
+        if(res.lessonsCount!=null)STATE.lessonsCount=res.lessonsCount;
+        if(res.skillsCount!=null)STATE.skillsCount=res.skillsCount;
         if(res.draftsCount!=null)STATE.draftsCount=res.draftsCount;
         renderAllModulesFromState();saveStateToLocalCache();
       }
@@ -823,33 +825,35 @@
         if(fullSt)fullSt.innerText="SAFE TO TRADE";if(strip)strip.innerText="Nessun evento High Impact imminente.";return;
       }
       const diff=Math.round((up.epochMs-nowMs)/1000),blk=Math.abs(diff)<=1800&&up.impact==="High";
-      const tm=diff>0?`${Math.floor(diff/60)}m`:"LIVE";
+      let tm="LIVE";
+      if(diff>0){const d=Math.floor(diff/86400),h=Math.floor((diff%86400)/3600),m=Math.floor((diff%3600)/60);tm=d>0?`${d}g ${h}h`:(h>0?`${h}h ${m}m`:`${m}m`);}
       if(pill){pill.classList.toggle("blackout",blk);pill.innerText=blk?`🔴 ${up.country} ${tm}`:`${up.country} ${tm}`;}
       if(fullSt){fullSt.style.color=blk?"var(--red)":"var(--green)";fullSt.innerText=blk?"🔴 BLACKOUT NEWS HIGH":"SAFE TO TRADE";}
       if(strip)strip.innerText=(STATE.econEvents||[]).slice(0,3).map(e=>`[${e.country} ${e.impact}] ${e.title} (${e.label||""})`).join("  ·  ");
     }
 
-    /* MOTORE CERVELLO 3D ORBITALE (SCREENSHOT STYLE) */
-    const BRAIN={canvas:null,ctx:null,w:0,h:0,dpr:window.devicePixelRatio||1,pts:[],halo:[],rotY:0,rotX:.2,state:"idle",t:0};
+    /* MOTORE CERVELLO HOLO-GLASS 3D (580 NEURONI ANATOMICI + SINAPSI + APPRENDIMENTO REALE) */
+    const BRAIN={
+      canvas:null,ctx:null,w:0,h:0,dpr:window.devicePixelRatio||1,
+      neurons:[],synapses:[],pulses:[],halo:[],
+      rotY:0,rotX:.18,targetRotY:0,targetRotX:.18,dragging:false,lx:0,ly:0,
+      state:"idle",t:0
+    };
     const ORB_NODES=[
-      {id:"memoria",ring:1,angle:1.4,speed:.0018},
-      {id:"skills",ring:1,angle:4.5,speed:.0018},
-      {id:"trading",ring:2,angle:5.5,speed:.0012},
-      {id:"mail",ring:2,angle:2.9,speed:.0012},
-      {id:"bot",ring:2,angle:1.1,speed:.0012},
-      {id:"agenda",ring:3,angle:4.2,speed:.0008},
-      {id:"soldi",ring:3,angle:2.2,speed:.0008},
-      {id:"scuola",ring:3,angle:0.1,speed:.0008}
+      {id:"memoria",ring:1,angle:1.4,speed:.0015},
+      {id:"skills",ring:1,angle:4.5,speed:.0015},
+      {id:"trading",ring:2,angle:5.5,speed:.0010},
+      {id:"mail",ring:2,angle:2.9,speed:.0010},
+      {id:"bot",ring:2,angle:1.1,speed:.0010},
+      {id:"agenda",ring:3,angle:4.2,speed:.0007},
+      {id:"soldi",ring:3,angle:2.2,speed:.0007},
+      {id:"scuola",ring:3,angle:0.1,speed:.0007}
     ];
 
     function initBrainEngine(){
       BRAIN.canvas=document.getElementById("brain-canvas");if(!BRAIN.canvas)return;
       BRAIN.ctx=BRAIN.canvas.getContext("2d");resizeBrainCanvas();window.addEventListener("resize",resizeBrainCanvas);
-      for(let i=0;i<165;i++){
-        const u=Math.random(),v=Math.random(),th=u*Math.PI*2,ph=Math.acos(2*v-1),r=38+Math.random()*14;
-        BRAIN.pts.push({x:r*Math.sin(ph)*Math.cos(th),y:r*Math.cos(ph),z:r*Math.sin(ph)*Math.sin(th),sz:1.1+Math.random()*2.1,a:.35+Math.random()*.65});
-      }
-      for(let j=0;j<38;j++)BRAIN.halo.push({ang:Math.random()*Math.PI*2,rad:62+Math.random()*42,spd:(Math.random()>.5?1:-1)*(.002+Math.random()*.004),gold:j%3===0,sz:1.3+Math.random()*1.6});
+      setupBrainDrag();buildAnatomicalBrain();
       requestAnimationFrame(renderBrainFrame);
     }
     function resizeBrainCanvas(){
@@ -858,53 +862,127 @@
       BRAIN.canvas.width=BRAIN.w*BRAIN.dpr;BRAIN.canvas.height=BRAIN.h*BRAIN.dpr;
       BRAIN.ctx.setTransform(BRAIN.dpr,0,0,BRAIN.dpr,0,0);
     }
+    function buildAnatomicalBrain(){
+      BRAIN.neurons=[];BRAIN.synapses=[];BRAIN.halo=[];
+      const N=580;
+      for(let i=0;i<N;i++){
+        const u=Math.random(),v=Math.random(),th=u*Math.PI*2,ph=Math.acos(2*v-1);
+        let hem=(i%2===0)?1:-1,x,y,z,sz=1.0+Math.random()*1.55;
+        if(i<55){
+          const r=.22+Math.random()*.22;
+          x=r*Math.sin(ph)*Math.cos(th);y=r*Math.cos(ph)*.85;z=r*Math.sin(ph)*Math.sin(th);
+        }else if(i<120){
+          const r=.28+Math.random()*.12;
+          x=r*Math.sin(ph)*Math.cos(th)*.82+(hem*.14);y=.38+r*Math.cos(ph)*.45;z=-.38+r*Math.sin(ph)*Math.sin(th)*.6;
+        }else{
+          const rX=.68+Math.sin(ph*3)*.09,rY=.62+Math.cos(th*2)*.07,rZ=.92+Math.sin(th)*.11,sh=.78+Math.random()*.24;
+          x=Math.sin(ph)*Math.cos(th)*rX*sh*.76+(hem*.13);y=Math.cos(ph)*rY*sh-.06;z=Math.sin(ph)*Math.sin(th)*rZ*sh;
+          const sulci=Math.sin(x*7)*Math.cos(z*7)*.055;x+=sulci;y+=sulci;
+        }
+        BRAIN.neurons.push({x,y,z,hem,sz,a:.38+Math.random()*.6,po:Math.random()*Math.PI*2,energy:0,rank:i/N});
+      }
+      const deg=new Uint8Array(N);
+      for(let i=0;i<N;i++){
+        if(deg[i]>=4)continue;
+        for(let j=i+1;j<N;j++){
+          if(deg[j]>=4)continue;
+          const a=BRAIN.neurons[i],b=BRAIN.neurons[j],lim=a.hem===b.hem?.105:.052;
+          const d2=(a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y)+(a.z-b.z)*(a.z-b.z);
+          if(d2<lim){BRAIN.synapses.push({s:i,t:j,ba:Math.max(.08,.34-d2*2.2)});deg[i]++;deg[j]++;if(deg[i]>=4)break;}
+        }
+      }
+      for(let k=0;k<42;k++)BRAIN.halo.push({ang:Math.random()*Math.PI*2,rad:.19+Math.random()*.07,spd:(Math.random()>.5?1:-1)*(.002+Math.random()*.004),gold:k%3===0,sz:1.1+Math.random()*1.4});
+    }
+    function setupBrainDrag(){
+      const el=BRAIN.canvas;if(!el)return;
+      const st=(x,y)=>{BRAIN.dragging=true;BRAIN.lx=x;BRAIN.ly=y;};
+      const mv=(x,y)=>{if(!BRAIN.dragging)return;BRAIN.targetRotY+=(x-BRAIN.lx)*.008;BRAIN.targetRotX+=(y-BRAIN.ly)*.008;BRAIN.lx=x;BRAIN.ly=y;};
+      const en=()=>{BRAIN.dragging=false;};
+      el.addEventListener("mousedown",e=>st(e.clientX,e.clientY));window.addEventListener("mousemove",e=>mv(e.clientX,e.clientY));window.addEventListener("mouseup",en);
+      el.addEventListener("touchstart",e=>{if(e.touches.length===1)st(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+      window.addEventListener("touchmove",e=>{if(e.touches.length===1)mv(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+      window.addEventListener("touchend",en);
+    }
     function setBrainState(s){BRAIN.state=s;}
 
     function renderBrainFrame(){
       const ctx=BRAIN.ctx;if(!ctx){requestAnimationFrame(renderBrainFrame);return;}
       ctx.clearRect(0,0,BRAIN.w,BRAIN.h);
       const cx=BRAIN.w/2,cy=BRAIN.h/2,minDim=Math.min(BRAIN.w,BRAIN.h);
-      const radii=[0,minDim*.23,minDim*.33,minDim*.42];
-      BRAIN.t+=.02;BRAIN.rotY+=BRAIN.state==="thinking"?.016:.005;
+      const radii=[0,minDim*.26,minDim*.355,minDim*.445],brainR=minDim*.155;
+      BRAIN.t+=BRAIN.state==="thinking"?.07:.028;
+      if(!BRAIN.dragging)BRAIN.targetRotY+=BRAIN.state==="thinking"?.012:.0038;
+      BRAIN.rotX+=(BRAIN.targetRotX-BRAIN.rotX)*.09;BRAIN.rotY+=(BRAIN.targetRotY-BRAIN.rotY)*.09;
 
-      // 3 Anelli orbitali concentrici
-      for(let r=1;r<=3;r++){
-        ctx.beginPath();ctx.strokeStyle="rgba(148,163,184,.1)";ctx.lineWidth=1;
-        ctx.arc(cx,cy,radii[r],0,Math.PI*2);ctx.stroke();
-      }
-
-      // Alone centrale morbido
+      for(let r=1;r<=3;r++){ctx.beginPath();ctx.strokeStyle="rgba(148,163,184,.1)";ctx.lineWidth=1;ctx.arc(cx,cy,radii[r],0,Math.PI*2);ctx.stroke();}
       const col=BRAIN.state==="listening"?"244,63,94":BRAIN.state==="thinking"?"245,158,11":BRAIN.state==="speaking"?"16,185,129":"56,189,248";
-      const g=ctx.createRadialGradient(cx,cy,8,cx,cy,minDim*.22);
-      g.addColorStop(0,`rgba(${col},.18)`);g.addColorStop(1,"rgba(0,0,0,0)");
-      ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,minDim*.22,0,Math.PI*2);ctx.fill();
+      const glow=ctx.createRadialGradient(cx,cy,4,cx,cy,brainR*1.55);
+      glow.addColorStop(0,`rgba(${col},.2)`);glow.addColorStop(.6,`rgba(${col},.06)`);glow.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,brainR*1.55,0,Math.PI*2);ctx.fill();
 
-      // Sfera neurale 3D centrale
-      const cosY=Math.cos(BRAIN.rotY),sinY=Math.sin(BRAIN.rotY),cosX=Math.cos(BRAIN.rotX),sinX=Math.sin(BRAIN.rotX);
-      for(let i=0;i<BRAIN.pts.length;i++){
-        const p=BRAIN.pts[i],x1=p.x*cosY+p.z*sinY,z1=-p.x*sinY+p.z*cosY,y2=p.y*cosX-z1*sinX,z2=p.y*sinX+z1*cosX;
-        const sc=260/(260+z2+60),px=cx+x1*sc,py=cy+y2*sc,alpha=Math.min(1,p.a*Math.max(.2,(z2+70)/120));
-        ctx.beginPath();ctx.fillStyle=`rgba(${col},${alpha})`;ctx.arc(px,py,p.sz*sc,0,Math.PI*2);ctx.fill();
+      ctx.save();ctx.translate(cx,cy);
+      ctx.rotate(BRAIN.t*.18);ctx.strokeStyle=`rgba(${col},.28)`;ctx.lineWidth=1.1;ctx.setLineDash([16,10,4,10]);
+      ctx.beginPath();ctx.arc(0,0,brainR*1.16,0,Math.PI*2);ctx.stroke();
+      ctx.rotate(-BRAIN.t*.32);ctx.strokeStyle="rgba(251,191,36,.22)";ctx.setLineDash([6,14]);
+      ctx.beginPath();ctx.arc(0,0,brainR*1.27,0,Math.PI*2);ctx.stroke();
+      ctx.setLineDash([]);ctx.strokeStyle=`rgba(${col},.24)`;ctx.lineWidth=1;
+      for(let tk=0;tk<12;tk++){const a=(tk/12)*Math.PI*2;ctx.beginPath();ctx.moveTo(Math.cos(a)*brainR*1.29,Math.sin(a)*brainR*1.29);ctx.lineTo(Math.cos(a)*brainR*1.34,Math.sin(a)*brainR*1.34);ctx.stroke();}
+      ctx.restore();
+
+      const cosY=Math.cos(BRAIN.rotY),sinY=Math.sin(BRAIN.rotY),cosX=Math.cos(BRAIN.rotX),sinX=Math.sin(BRAIN.rotX),fov=4.2,proj=[];
+      const learnedFrac=Math.min(.48,((STATE.factsCount||0)+(STATE.lessonsCount||0)*2+(STATE.skillsCount||0)*3+12)/180);
+      for(let i=0;i<BRAIN.neurons.length;i++){
+        const n=BRAIN.neurons[i],br=1+Math.sin(BRAIN.t+n.po)*.025;
+        const x1=(n.x*cosY+n.z*sinY)*br,z1=(-n.x*sinY+n.z*cosY)*br,y2=n.y*br*cosX-z1*sinX,z2=n.y*br*sinX+z1*cosX,sc=fov/(fov+z2+1.8);
+        proj.push({px:cx+x1*brainR*sc,py:cy+y2*brainR*sc,sc,z:z2,a:n.a,e:n.energy,gold:n.rank<learnedFrac});
+        if(n.energy>.02)n.energy*=.9;
       }
 
-      // Particelle orbitanti ciano e oro
+      for(let s=0;s<BRAIN.synapses.length;s++){
+        const syn=BRAIN.synapses[s],p1=proj[syn.s],p2=proj[syn.t];if(!p1||!p2)continue;
+        const zA=Math.max(.08,Math.min(.65,((p1.z+p2.z)/2+1.2)/2.2));
+        ctx.beginPath();ctx.strokeStyle=(p1.gold&&p2.gold)?`rgba(251,191,36,${syn.ba*zA*.95})`:`rgba(${col},${syn.ba*zA*.85})`;
+        ctx.lineWidth=.65*Math.min(p1.sc,p2.sc);ctx.moveTo(p1.px,p1.py);ctx.lineTo(p2.px,p2.py);ctx.stroke();
+      }
+
+      const maxP=BRAIN.state==="thinking"?34:16;
+      if(BRAIN.pulses.length<maxP&&BRAIN.synapses.length&&Math.random()<.48){
+        const syn=BRAIN.synapses[Math.floor(Math.random()*BRAIN.synapses.length)];
+        BRAIN.pulses.push({s:syn.s,t:syn.t,pr:0,sp:.04+Math.random()*.045});
+      }
+      for(let a=BRAIN.pulses.length-1;a>=0;a--){
+        const act=BRAIN.pulses[a];act.pr+=act.sp;
+        const p1=proj[act.s],p2=proj[act.t];
+        if(p1&&p2){
+          const ix=p1.px+(p2.px-p1.px)*act.pr,iy=p1.py+(p2.py-p1.py)*act.pr;
+          ctx.beginPath();ctx.fillStyle="#fff";ctx.shadowColor=p1.gold?"#fbbf24":`rgb(${col})`;ctx.shadowBlur=9;
+          ctx.arc(ix,iy,1.7*p1.sc,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+        }
+        if(act.pr>=1){BRAIN.neurons[act.t].energy=1;BRAIN.pulses.splice(a,1);}
+      }
+
+      for(let i=0;i<proj.length;i++){
+        const p=proj[i],rad=Math.max(.7,(BRAIN.neurons[i].sz+p.e*1.8)*p.sc*.78),alpha=Math.min(1,p.a*Math.max(.18,Math.min(1,(p.z+1.1)/1.9))+p.e);
+        ctx.beginPath();
+        if(p.e>.35){ctx.fillStyle="#fff";ctx.shadowColor=p.gold?"#fbbf24":`rgb(${col})`;ctx.shadowBlur=10;}
+        else{ctx.fillStyle=p.gold?`rgba(251,191,36,${alpha})`:`rgba(${col},${alpha})`;ctx.shadowBlur=0;}
+        ctx.arc(p.px,p.py,rad,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+      }
+
       for(let j=0;j<BRAIN.halo.length;j++){
         const h=BRAIN.halo[j];h.ang+=h.spd;
-        const rScaled=h.rad*(minDim/520),hx=cx+Math.cos(h.ang)*rScaled,hy=cy+Math.sin(h.ang)*rScaled*.92;
-        ctx.beginPath();ctx.fillStyle=h.gold?"rgba(251,191,36,.85)":"rgba(103,232,249,.75)";
-        ctx.arc(hx,hy,h.sz,0,Math.PI*2);ctx.fill();
+        const hx=cx+Math.cos(h.ang)*(minDim*h.rad),hy=cy+Math.sin(h.ang)*(minDim*h.rad)*.92;
+        ctx.beginPath();ctx.fillStyle=h.gold?"rgba(251,191,36,.85)":"rgba(103,232,249,.75)";ctx.arc(hx,hy,h.sz,0,Math.PI*2);ctx.fill();
       }
 
-      // Posizionamento dinamico 8 nodi orbitali + raggio curvo verso nodo selezionato
       for(let k=0;k<ORB_NODES.length;k++){
         const nd=ORB_NODES[k];if(!STATE.selectedNode)nd.angle+=nd.speed;
-        const rad=radii[nd.ring],nx=Math.cos(nd.angle)*rad,ny=Math.sin(nd.angle)*rad*.88;
-        const el=document.getElementById("node-"+nd.id);
+        const rad=radii[nd.ring],nx=Math.cos(nd.angle)*rad,ny=Math.sin(nd.angle)*rad*.88,el=document.getElementById("node-"+nd.id);
         if(el)el.style.transform=`translate(calc(-50% + ${nx.toFixed(1)}px),calc(-50% + ${ny.toFixed(1)}px))`;
         if(STATE.selectedNode===nd.id){
-          ctx.beginPath();ctx.strokeStyle="rgba(251,191,36,.45)";ctx.lineWidth=1.5;
-          ctx.moveTo(cx,cy);ctx.quadraticCurveTo(cx+nx*.4,cy+ny*.75,cx+nx,cy+ny);ctx.stroke();
-          ctx.beginPath();ctx.fillStyle="rgba(251,191,36,.9)";ctx.arc(cx+nx*.5,cy+ny*.62,2.5,0,Math.PI*2);ctx.fill();
+          ctx.beginPath();ctx.strokeStyle="rgba(251,191,36,.55)";ctx.lineWidth=1.6;ctx.shadowColor="rgba(251,191,36,.8)";ctx.shadowBlur=10;
+          ctx.moveTo(cx,cy);ctx.quadraticCurveTo(cx+nx*.4,cy+ny*.75,cx+nx,cy+ny);ctx.stroke();ctx.shadowBlur=0;
+          ctx.beginPath();ctx.fillStyle="#fde68a";ctx.arc(cx+nx*.5,cy+ny*.62,2.8,0,Math.PI*2);ctx.fill();
         }
       }
       requestAnimationFrame(renderBrainFrame);
