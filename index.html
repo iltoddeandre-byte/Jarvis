@@ -1,4 +1,3 @@
-<!-- ===== HTML PART 1/10 START ===== -->
 <!DOCTYPE html>
 <html lang="it" class="dark">
 <head>
@@ -70,16 +69,16 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 <audio id="jAudio" playsinline class="hidden"></audio>
 
 <div id="lock" class="fixed inset-0 bg-[#050810]/96 z-50 flex items-center justify-center p-5 overflow-y-auto backdrop-blur-2xl">
-  <form id="lockForm" class="card p-6 max-w-sm w-full space-y-3.5 text-center tab-anim">
+  <form id="lockForm" novalidate class="card p-6 max-w-sm w-full space-y-3.5 text-center tab-anim">
     <div class="mx-auto w-20 h-20 rounded-full bg-[#8fe3ff]/10 border border-[#8fe3ff]/30 flex items-center justify-center shadow-[0_0_36px_rgba(143,227,255,.22)]"><span class="text-2xl font-light tracking-widest text-[#8fe3ff]">J</span></div>
     <div><h2 class="text-lg font-light tracking-[0.22em] text-white">J.A.R.V.I.S.</h2><p class="text-[11px] text-[#7d8aa8] mt-0.5">JUST A RATHER VERY INTELLIGENT SYSTEM</p></div>
     <div id="lockStepEmail" class="text-left space-y-3">
-      <div><label class="lbl">Email autorizzata</label><input id="loginEmail" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Inserisci la tua email..." class="inp-d text-sm"></div>
+      <div><label class="lbl">Email autorizzata</label><input id="loginEmail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Inserisci la tua email..." class="inp-d text-sm"></div>
       <button id="nextEmailBtn" type="submit" class="w-full py-3 rounded-2xl bg-[#8fe3ff] text-[#04101a] font-semibold text-xs">Continua →</button>
     </div>
     <div id="lockStepPin" class="hidden text-left space-y-3">
       <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs"><span id="lockEmailPreview" class="text-[#8fe3ff] truncate"></span><button type="button" data-act="backToEmailStep" class="text-[11px] text-[#ffb454] shrink-0 ml-2 underline">Cambia</button></div>
-      <div><label class="lbl">Codice di sicurezza</label><input id="pin" type="password" inputmode="text" autocomplete="off" maxlength="32" placeholder="••••••" class="inp-d text-center text-lg tracking-[0.25em]"></div>
+      <div><label class="lbl">Codice di sicurezza</label><input id="pin" type="password" inputmode="text" autocomplete="current-password" maxlength="32" placeholder="••••••" class="inp-d text-center text-lg tracking-[0.25em]"></div>
       <button id="unlockBtn" type="submit" class="w-full py-3 rounded-2xl bg-[#8fe3ff] text-[#04101a] font-semibold text-xs">Sblocca</button>
       <button id="bioBtn" type="button" data-act="unlockBiometric" class="hidden w-full py-2.5 rounded-2xl bg-white/8 border border-white/15 text-[#8fe3ff] font-medium text-xs">Sblocca rapido FaceID / TouchID (~0.3s)</button>
     </div>
@@ -109,9 +108,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 </header>
 
 <main class="relative z-10 flex-1 min-h-0 overflow-y-auto px-3 py-1.5 max-w-2xl w-full mx-auto space-y-3">
-<!-- ===== HTML PART 1/10 END ===== -->
-
-<!-- ===== HTML PART 2/10 START ===== -->
   <!-- HUB 01: CORE (BRAIN-FIRST 3D + CASSETTO CHAT FLUIDO) -->
   <section id="tab-core" class="space-y-2.5 tab-anim">
     <div id="keyBanner" class="hidden card amber p-3 flex items-center justify-between gap-2">
@@ -206,10 +202,8 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
       </form>
     </div>
   </section>
-<!-- ===== HTML PART 2/10 END ===== -->
 
-<!-- ===== HTML PART 3/10 START ===== -->
-  <!-- HUB 02: TRADING (TV LIVE IN ALTO, MULTI-CONTO PAPER TRADING, QUANT & JOURNAL/REPLAY) -->
+  <!-- HUB 02: TRADING -->
   <section id="tab-trading" class="hidden space-y-3 tab-anim">
     <div class="flex gap-1.5 overflow-x-auto pb-1">
       <button id="trp-live" type="button" data-tr="live" class="sp on">Mercati & Grafici</button>
@@ -343,10 +337,8 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 
     <div id="tr-econ" class="hidden card p-4 space-y-3"><div class="flex justify-between items-center"><h2 class="text-sm font-semibold text-[#8fe3ff]">Calendario economico (UTC)</h2><button type="button" data-act="loadEconCal" class="px-3 py-1.5 rounded-full bg-[#8fe3ff]/18 text-[11px] text-[#8fe3ff]">Aggiorna</button></div><div id="econList" class="space-y-2 text-xs text-[#7d8aa8]">Premi "Aggiorna".</div></div>
   </section>
-<!-- ===== HTML PART 3/10 END ===== -->
 
-<!-- ===== HTML PART 4/10 START ===== -->
-  <!-- HUB 03: SOLDI (SNELLITA: NET WORTH, SPESE/ENTRATE, BUDGET & WHAT-IF) -->
+<!-- HUB 03: SOLDI -->
   <section id="tab-money" class="hidden space-y-3 tab-anim">
     <div class="flex gap-1.5 overflow-x-auto pb-1">
       <button id="mnp-expenses" type="button" data-mn="expenses" class="sp on">Net Worth & Spese</button>
@@ -558,7 +550,7 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         <div id="qChat" class="rb space-y-2 max-h-48 overflow-y-auto text-xs"></div>
         <form id="quizForm" class="flex gap-2"><input id="qAns" type="text" placeholder="Risposta..." class="inp flex-1"><button type="submit" class="px-4 rounded-2xl bg-[#8fe3ff] text-[#050810] font-semibold text-xs">Invia</button></form>
       </div>
-      <div class="card p-3.5 space-y-2 text-xs"><div class="flex justify-between items-center"><span class="font-semibold text-[#8fe3ff]">Ripasso Flashcard SM-2 (da Telegram)</span><span id="sm2DueCount" class="mono text-[11px] text-[#ffb454]">0 oggi</span></div><p class="text-[11px] text-[#7d8aa8]">Invia foto di appunti/libri su Telegram: Jarvis genera spiegazione, flashcard SM-2 e sync su Notion.</p><div id="sm2CardArea" class="space-y-2"></div></div>
+      <div class="card p-3.5 space-y-2 text-xs"><div class="flex justify-between items-center"><span class="font-semibold text-[#8fe3ff]">Ripasso Flashcard SM-2 (da Telegram)</span><span id="sm2DueCount" class="mono text-[11px] text-[#ffb454]">0 oggi</span></div><p class="text-[11px] text-[#7d8aa8]">Invia foto di appunti/libri su Telegram con /flashcard: Jarvis genera spiegazione, flashcard SM-2 e sync su Notion.</p><div id="sm2CardArea" class="space-y-2"></div></div>
     </div>
 
     <div id="hb-comm" class="hidden space-y-3">
@@ -576,9 +568,7 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
     </div>
   </section>
 </main>
-<!-- ===== HTML PART 4/10 END ===== -->
 
-<!-- ===== HTML PART 5/10 START ===== -->
 <nav class="nav-wrap px-1.5 py-1 shrink-0" style="margin-bottom:max(8px,env(safe-area-inset-bottom))">
   <div class="max-w-2xl mx-auto relative grid grid-cols-5 gap-0.5">
     <div id="navDrop"></div>
@@ -609,7 +599,6 @@ main,#chat{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
   </div>
 </div>
 
-<!-- TRUE TRADE REPLAY SU TRADINGVIEW LIGHTWEIGHT CHARTS (M1 / M5 / M15 + ENTRY/SL/TP/EXIT) -->
 <div id="replayModal" class="hidden fixed inset-0 bg-[#050810]/90 z-50 flex items-center justify-center p-3 overflow-y-auto backdrop-blur-2xl">
   <div class="card p-4 max-w-lg w-full space-y-2.5 tab-anim">
     <div class="flex justify-between items-center gap-2">
@@ -740,7 +729,7 @@ async function driveRequest(action,data=null,timeoutMs=45000,keepalive=false,ext
     const opts={method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:bodyStr,signal:ctrl.signal};
     if(keepalive&&bodyStr.length<60000)opts.keepalive=true;
     const t=await(await fetch(S.driveUrl,opts)).text();let j;try{j=JSON.parse(t)}catch(e){throw new Error("Risposta server non valida")}
-    if(j&&!j.ok){if(j.code==='AUTH'||j.authExpired){lockJarvis(false);throw new Error(j.error||"Sessione scaduta.")}if(j.code==='RATE'&&retry<1){await new Promise(r=>setTimeout(r,3000));return driveRequest(action,data,timeoutMs,keepalive,{...extra,reqId},retry+1)}}
+    if(j&&!j.ok){if(j.code==='AUTH'||j.authExpired){if(action!=='login')lockJarvis(false);throw new Error(j.error||"Sessione scaduta.")}if(j.code==='RATE'&&retry<1){await new Promise(r=>setTimeout(r,3000));return driveRequest(action,data,timeoutMs,keepalive,{...extra,reqId},retry+1)}}
     return j;
   }finally{clearTimeout(tm)}
 }
@@ -802,7 +791,8 @@ async function unlock(overrideToken=null){
     const res=overrideToken?(S.token=overrideToken,await driveRequest("load",null,20000)):await driveRequest("login",null,25000,false,{email:emailVal,pin:entered});
     if(!res.ok){S.token="";SecureIDB.clearKey();$('lock').classList.remove('hidden');msg.textContent=res.error||"Credenziali non valide.";msg.classList.remove('hidden');btn.disabled=false;btn.textContent="Sblocca";return}
     if(res.sessionToken)S.token=res.sessionToken;S.authEmail=emailVal||res.email||S.authEmail;S.driveLoaded=true;if(S.authEmail&&!S.gmailAddr)S.gmailAddr=S.authEmail;
-    if(!hasRemoteContent(res.data))await driveRequest("save",exportState());else{applyRemoteState(res.data,res.entities||null,res.serverTs||"");if(S.authEmail&&!res.data.gmailAddr){S.gmailAddr=S.authEmail;syncSave()}}
+    if(!hasRemoteContent(res.data)){const sr=await driveRequest("save",exportState());if(sr?.data)applyRemoteState(sr.data)}
+    else{applyRemoteState(res.data,res.entities||null,res.serverTs||"");if(S.authEmail&&!res.data.gmailAddr){S.gmailAddr=S.authEmail;syncSave()}}
     $('loginEmail').value="";$('pin').value="";flushPendingQueue();setDriveBadge('ok');$('lock').classList.add('hidden');primeAudio();renderChatHistory();if(S.charts.length)showChartEntry(S.charts[0]);if(!overrideToken)speak("Bentornato, Signore.");
   }catch(err){msg.textContent=err.message||"Server non raggiungibile.";msg.classList.remove('hidden')}
   btn.disabled=false;btn.textContent="Sblocca";
@@ -812,10 +802,7 @@ async function unlockBiometric(){const idB64=store.get('jarvis_bio_cred_v1'),tok
 
 const ACT={};function regAct(map){Object.assign(ACT,map)}
 function setupDelegation(){document.addEventListener('click',e=>{const el=e.target.closest('[data-act],[data-tab],[data-tr],[data-mn],[data-ag],[data-hb],[data-ef],[data-cat]');if(!el)return;haptic(8);if(el.dataset.tab){tab(el.dataset.tab);return}if(el.dataset.tr){trSub(el.dataset.tr);return}if(el.dataset.mn){mnSub(el.dataset.mn);return}if(el.dataset.ag){agSub(el.dataset.ag);return}if(el.dataset.hb){hbSub(el.dataset.hb);return}if(el.dataset.ef){setExpFilter(el.dataset.ef);return}if(el.dataset.cat){setAssetCat(el.dataset.cat);return}const fn=ACT[el.dataset.act];if(typeof fn==='function')fn(el,e)})}
-/* ===== HTML PART 5/10 END ===== -->
 
-<!-- ===== HTML PART 6/10 START ===== -->
-/* RIFLESSO LIQUID GLASS, PARALLASSE & AMBIENTE ADATTIVO */
 (function initSpecular(){
   const setG=(x,y)=>{document.documentElement.style.setProperty('--gx',x+'%');document.documentElement.style.setProperty('--gy',y+'%')};
   window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)setG(Math.round(e.clientX*100/Math.max(1,innerWidth)),Math.round(e.clientY*100/Math.max(1,innerHeight)))},{passive:true});
@@ -834,7 +821,6 @@ async function updateAdaptiveEnvironment(){
   if($('envBadge'))$('envBadge').textContent=(isRain?'🌧':isDay?'☀️':'🌙')+tempTxt;
 }
 
-/* WEBAUDIO ANALYSER PER REATTIVITÀ CORTICALE */
 let waveFreqBuf=new Uint8Array(32);
 async function attachMicAnalyser(stream){
   try{
@@ -850,7 +836,6 @@ function sampleVoiceLevel(t){
   voiceLevel*=0.88;return voiceLevel;
 }
 
-/* CERVELLO OLOGRAFICO 3D ANATOMICO VOLUMETRICO (THREE.JS — ZERO REATTORE ARC) */
 const Brain=(()=>{
   const NODES=[
     {id:'memoria',label:'Memoria',ico:'🧠',pos:[-1.95,0.95,0.35],anchor:[-0.65,0.45,0.2],tab:'hub',sub:()=>hbSub('skills')},
@@ -907,34 +892,25 @@ const Brain=(()=>{
     return new THREE.CanvasTexture(c);
   }
 
-  /* Generatore anatomico corteccia bilobata (Emisferi, Solchi/Giri, Lobi Temporali, Cervelletto, Tronco) */
   function sampleBrainPoint(i){
     if(i<580){
-      const hemi=(i%2===0)?-1:1,u=Math.random()*2-1,th=Math.random()*Math.PI*2,shell=0.68+0.32*Math.pow(Math.random(),0.35);
-      const s=Math.sqrt(1-u*u);
-      let x=Math.abs(s*Math.cos(th))*shell*0.92+0.11;
-      let y=u*shell*0.86;
-      let z=s*Math.sin(th)*shell*1.32;
-      /* Lobi frontali leggermente affusolati (z>0), temporali espansi lateralmente in basso */
+      const hemi=(i%2===0)?-1:1,u=Math.random()*2-1,th=Math.random()*Math.PI*2,shell=0.68+0.32*Math.pow(Math.random(),0.35),s=Math.sqrt(1-u*u);
+      let x=Math.abs(s*Math.cos(th))*shell*0.92+0.11,y=u*shell*0.86,z=s*Math.sin(th)*shell*1.32;
       if(z>0.2)x*=1.0-0.18*(z-0.2);
       if(y<0&&z>-0.35&&z<0.65){x+=0.18*(1-Math.abs(z-0.15));y-=0.12}
       if(y<-0.35)y*=0.55;
-      /* Modulazione gyri/sulci (pieghe corticali) */
       const fold=0.065*Math.sin(x*10.5+z*7.5)*Math.cos(y*11.0-z*5.0);
       x+=fold;y+=fold*0.7;z+=fold*0.5;
       return{x:hemi*x,y:y+0.18,z,lobe:z>0.35?'frontal':y<0?'temporal':'parietal'};
     }
     if(i<680){
-      /* Cervelletto bilobato posteriore inferiore */
       const hemi=(i%2===0)?-1:1,u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=0.55+0.45*Math.random(),s=Math.sqrt(1-u*u);
       return{x:hemi*(0.12+Math.abs(s*Math.cos(th))*0.48*r),y:-0.48+u*0.28*r,z:-0.78+s*Math.sin(th)*0.42*r,lobe:'cerebellum'};
     }
     if(i<720){
-      /* Corpo calloso (ponte interemisferico) */
       const t=(i-680)/40,ang=t*Math.PI;
       return{x:(Math.random()-0.5)*0.42,y:0.05+Math.sin(ang)*0.24,z:0.45-t*0.9,lobe:'callosum'};
     }
-    /* Tronco encefalico */
     const t=(i-720)/40,a=Math.random()*6.28,r=0.14*(1-t*0.35);
     return{x:Math.cos(a)*r,y:-0.32-t*0.58,z:-0.28-t*0.14+Math.sin(a)*r*0.7,lobe:'stem'};
   }
@@ -964,18 +940,14 @@ const Brain=(()=>{
       neuronPts=new THREE.Points(neuronGeo,new THREE.PointsMaterial({size:0.105,map:glowTex,vertexColors:true,transparent:true,opacity:0.92,depthWrite:false,blending:THREE.AdditiveBlending}));
       brainGrp.add(neuronPts);
 
-      /* Guscio volumetrico cerebrale sottilissimo per definire il contorno anatomico */
-      const shellGeo=new THREE.IcosahedronGeometry(1.12,2);
-      const sPos=shellGeo.attributes.position;
+      const shellGeo=new THREE.IcosahedronGeometry(1.12,2),sPos=shellGeo.attributes.position;
       for(let i=0;i<sPos.count;i++){
-        const vx=sPos.getX(i),vy=sPos.getY(i),vz=sPos.getZ(i);
-        const side=vx>=0?1:-1,fissure=Math.abs(vx)<0.14?0.12:0;
+        const vx=sPos.getX(i),vy=sPos.getY(i),vz=sPos.getZ(i),side=vx>=0?1:-1,fissure=Math.abs(vx)<0.14?0.12:0;
         sPos.setXYZ(i,vx*0.92+side*0.06,vy*0.76+0.15-fissure,vz*1.22);
       }
       cortexWire=new THREE.Mesh(shellGeo,new THREE.MeshBasicMaterial({color:0x8fe3ff,wireframe:true,transparent:true,opacity:0.045}));
       brainGrp.add(cortexWire);
 
-      /* Fibre assonali curve intra-emisferiche e inter-emisferiche */
       const synVerts=[];
       for(let i=0;i<360;i++){
         const a=neuronMeta[i%MAX_NEURONS];let bestJ=-1,bestD=99;
@@ -997,13 +969,11 @@ const Brain=(()=>{
       synMat=new THREE.LineBasicMaterial({color:0x8fe3ff,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false});
       brainGrp.add(new THREE.LineSegments(synGeo,synMat));
 
-      /* Impulsi neurali che percorrono le sinapsi */
       pulsePos=new Float32Array(MAX_PULSES*3);pulseCol=new Float32Array(MAX_PULSES*3);
       for(let i=0;i<MAX_PULSES;i++){pulses.push({pair:synPairs[i%Math.max(1,synPairs.length)]||{a:{x:0,y:0,z:0},b:{x:0,y:0,z:0},mx:0,my:0,mz:0},t:Math.random(),spd:0.008+Math.random()*0.015})}
       pulseGeo=new THREE.BufferGeometry();pulseGeo.setAttribute('position',new THREE.BufferAttribute(pulsePos,3));pulseGeo.setAttribute('color',new THREE.BufferAttribute(pulseCol,3));
       brainGrp.add(new THREE.Points(pulseGeo,new THREE.PointsMaterial({size:0.145,map:glowTex,vertexColors:true,transparent:true,opacity:0.96,depthWrite:false,blending:THREE.AdditiveBlending})));
 
-      /* 8 Nodi HUD fluttuanti con fasci verso i rispettivi lobi cerebrali */
       nodeMeshes=NODES.map(nd=>{
         const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:makeNodeTexture(nd),transparent:true,depthWrite:false}));
         sp.scale.set(0.72,0.72,1);sp.position.set(...nd.pos);brainGrp.add(sp);
@@ -1013,7 +983,6 @@ const Brain=(()=>{
         return{nd,sp,lGeo,lMat};
       });
 
-      /* Grafo dei Fatti permanenti */
       factPos=new Float32Array(MAX_FACTS*3);factGeo=new THREE.BufferGeometry();factGeo.setAttribute('position',new THREE.BufferAttribute(factPos,3));
       brainGrp.add(new THREE.Points(factGeo,new THREE.PointsMaterial({size:0.12,map:glowTex,color:0xffb454,transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending})));
       factLinePos=new Float32Array(MAX_FACTS*2*3);factLineGeo=new THREE.BufferGeometry();factLineGeo.setAttribute('position',new THREE.BufferAttribute(factLinePos,3));
@@ -1066,7 +1035,6 @@ const Brain=(()=>{
     const breath=1+Math.sin(ts*0.0022)*0.018+vl*0.06;
     neuronPts.scale.setScalar(breath);if(cortexWire){cortexWire.scale.setScalar(breath);cortexWire.material.opacity=isThink?0.085:0.042}
 
-    /* Eccitazione regionale dei neuroni corticali */
     for(let i=0;i<activeNeurons;i++){
       const mt=neuronMeta[i],wave=0.5+0.5*Math.sin(ts*(isThink?0.008:0.003)+mt.phase+mt.z*3.0);
       const boost=(isList&&mt.lobe==='temporal')||(isSpk&&mt.lobe==='frontal')||(isThink&&wave>0.7)?0.45:0;
@@ -1175,9 +1143,7 @@ function renderDash(){
   }
   $('dash').innerHTML=t1+t2+t3;
 }
-/* ===== HTML PART 6/10 END ===== -->
 
-<!-- ===== HTML PART 7/10 START ===== -->
 function setAiStage(txt){const el=$('aiStagePill');if(!el)return;if(!txt){el.classList.add('hidden');el.textContent="";return}el.textContent=txt;el.classList.remove('hidden')}
 
 function primeAudio(){try{const a=$('jAudio');if(a&&!a.dataset.ok){a.src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";a.play().then(()=>{a.pause();a.currentTime=0;a.dataset.ok='1'}).catch(()=>{})}if('speechSynthesis'in window&&!window._ssPrimed){const u=new SpeechSynthesisUtterance(" ");u.volume=0;window._utt=u;speechSynthesis.speak(u);window._ssPrimed=true}}catch(e){}}
@@ -1446,7 +1412,7 @@ async function process(text){
     if(parsed.move_demo_be){const mb=await moveDemoBeByFilter(parsed.move_demo_be);if(mb.ok){notes.push("SL a BE");parsed.reply=(parsed.reply||"")+`\n\n🛡 Break-Even applicato: ${mb.msg}`}}
     if(parsed.add_price_alert&&parsed.add_price_alert.symbol&&parsed.add_price_alert.target>0){await addPriceAlert(parsed.add_price_alert.symbol.toUpperCase(),+parsed.add_price_alert.target,false);notes.push("Allarme")}
     if(parsed.sync_gcal&&S.driveUrl){try{const gc=await driveRequest("gcal_sync",{direction:"both"});if(gc.ok&&Array.isArray(gc.tasksDelta))applyEntitiesBundle({tasks:gc.tasksDelta});notes.push("G-Cal")}catch(e){}}
-    if(parsed.sync_notion&&parsed.sync_notion.title&&S.driveUrl){try{await driveRequest("notion_sync",parsed.sync_notion);notes.push("Notion")}catch(e){}}
+    if(parsed.sync_notion&&parsed.sync_notion.title&&S.driveUrl){try{const nr=await driveRequest("notion_sync",parsed.sync_notion);if(nr.ok)notes.push("Notion")}catch(e){}}
     if(parsed.run_backtest_sym&&S.driveUrl){try{const bt=await driveRequest("run_backtest",{symbol:parsed.run_backtest_sym});if(bt.ok){if(Array.isArray(bt.strategies))S.strategies=bt.strategies;parsed.reply=(parsed.reply||"")+"\n\n"+bt.report}}catch(e){}}
     if(parsed.create_doc&&parsed.create_doc.title&&S.driveUrl){try{const dr=await driveRequest("create_doc",{kind:parsed.create_doc.kind||"doc",title:String(parsed.create_doc.title).slice(0,85),prompt:parsed.create_doc.content||text,email:S.gmailAddr||S.authEmail},60000);if(dr.ok){parsed.reply=(parsed.reply||"")+"\n\n📄 **File creato!**\n"+(dr.url?`Link: ${dr.url}`:"")+(dr.pdfUrl?`\nPDF: ${dr.pdfUrl}`:"");notes.push("Doc creato")}}catch(de){notes.push("Doc: "+de.message)}}
 
@@ -1509,9 +1475,7 @@ function renderCmdPalette(rawQ){
   $('cmdResults').innerHTML=window._cmdFns.length?window._cmdFns.map((r,i)=>`<button type="button" data-cmd-idx="${i}" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-[#8fe3ff]/15 border border-white/10 flex items-center gap-2"><span>${r.ico}</span><span class="flex-1 truncate text-[#e8eefc]">${esc(r.txt)}</span><span class="text-[10px] text-[#8fe3ff] mono shrink-0">${esc(r.tag)}</span></button>`).join(''):'<p class="text-[#7d8aa8] p-2">Nessun risultato.</p>';
 }
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if($('cmdPalette').classList.contains('hidden'))openCmdPalette();else closeCmdPalette()}else if(e.key==='Escape')closeCmdPalette()});
-/* ===== HTML PART 7/10 END ===== -->
 
-<!-- ===== HTML PART 8/10 START ===== -->
 /* ===== MERCATI LIVE, TRADINGVIEW IFRAME SAFARI-SAFE & ALERT MULTI-CONDIZIONE ===== */
 function renderWatchBars(){
   const el=$('mktBars');if(!el)return;const curSym=customTvSym?customTvSym.split(':').pop():($('trSym')?.value||'XAUUSD');
@@ -1827,10 +1791,8 @@ function updateEconCountdown(){
 }
 function renderPreNewsBanner(){const b=$('preNewsBanner');if(!b)return;const now=Date.now(),soon=econCache.find(ev=>ev.impact==='High'&&ev.epochMs&&ev.epochMs>now-900000&&ev.epochMs<now+5400000);if(!soon){b.classList.add('hidden');return}const m=Math.max(0,Math.round((soon.epochMs-now)/60000));b.classList.remove('hidden');b.innerHTML=`<div class="font-semibold text-[#ffb454]">⚠️ PRE-NEWS HIGH (${m===0?'ORA':`tra ${m}m`}) — [${esc(soon.country)}] ${esc(soon.title)}</div><div class="text-[11px] text-[#e8eefc]">1) Verifica spread · 2) Stop nuovi ingressi ±30m · 3) Proteggi posizioni a BE.</div>`}
 async function loadEconCal(show=true){const el=$('econList');if(!S.driveUrl)return;if(show)el.textContent="Caricamento...";try{const res=await driveRequest("econ_cal");econCache=Array.isArray(res.events)?res.events:[];updateEconCountdown();renderPreNewsBanner();el.innerHTML=econCache.length?econCache.map(ev=>`<div class="p-3 rounded-2xl border ${ev.impact==='High'?'bg-[#ffb454]/12 border-[#ffb454]/30':'bg-white/5 border-white/10'} flex justify-between gap-2"><div class="min-w-0"><span class="text-[10px] ${ev.impact==='High'?'text-[#ffb454]':'text-[#8fe3ff]'} font-medium">${esc(ev.label)} · ${esc(ev.country)}</span><div class="text-[#e8eefc] text-xs truncate">${esc(ev.title)}</div></div><div class="text-[10px] text-[#7d8aa8] text-right shrink-0">${esc(ev.forecast)}<br>${esc(ev.previous)}</div></div>`).join(''):"Nessun evento."}catch(e){el.textContent="Errore: "+e.message}}
-/* ===== HTML PART 8/10 END ===== -->
 
-<!-- ===== HTML PART 9/10 START ===== -->
-/* ===== SOLDI (SNELLITA: NET WORTH, BUDGET PREDITTIVO, WHAT-IF & AZZERAMENTO 0€) ===== */
+/* ===== SOLDI: NET WORTH, BUDGET PREDITTIVO, WHAT-IF & AZZERAMENTO 0€ ===== */
 function moneyStats(){
   const mo=todayISO().slice(0,7),prevMo=prevMonthISO(mo),moStart=mo+'-01';let inn=0,out=0,prevBal=0,prevIn=0,prevOut=0,byCat={};
   S.expenses.forEach(x=>{const a=+x.amount||0,dt=x.date||'',isIn=x.type==='in';if(dt.startsWith(mo)){if(isIn)inn+=a;else{out+=a;const c=x.cat||'Altro';byCat[c]=(byCat[c]||0)+a}}else if(!dt||dt<moStart)prevBal+=(isIn?a:-a);if(dt.startsWith(prevMo)){if(isIn)prevIn+=a;else prevOut+=a}});
@@ -1973,7 +1935,7 @@ function delPlan(pid){markDeleted('plan',pid);S.plans=S.plans.filter(x=>String(x
 async function exportPlanDoc(pid){const pl=S.plans.find(x=>String(x.id)===String(pid));if(!pl||!S.driveUrl)return;try{const r=await driveRequest("create_doc",{kind:"doc",title:"PLAN - "+pl.title,prompt:`${pl.brainstorm}\n\nRISCHI:\n${pl.risks}\n\nPASSI:\n`+pl.steps.map(s=>(s.done?"[x] ":"[ ] ")+s.text).join("\n"),email:S.gmailAddr||S.authEmail});alert(r.ok?"Doc creato!\n"+(r.url||""):"Errore: "+r.error)}catch(e){alert(e.message)}}
 function renderPlans(){const el=$('plansList');if(!el)return;el.innerHTML=S.plans.map(pl=>{const dn=pl.steps.filter(s=>s.done).length;return`<div class="rb space-y-2"><div class="flex justify-between items-center gap-2"><b class="text-[#8fe3ff]">${esc(pl.title)}</b><div class="flex gap-1.5 items-center"><span class="mono text-[11px]">${dn}/${pl.steps.length}</span><button type="button" data-doc-plan="${pl.id}" class="px-2 py-0.5 rounded-full bg-white/8 text-[11px]">Doc</button><button type="button" data-del-plan="${pl.id}" class="text-[#7d8aa8] px-1">✕</button></div></div><p class="text-xs text-[#7d8aa8]">${esc(pl.brainstorm||'')}</p><p class="text-xs text-[#ffb454]"><b>Rischi:</b> ${esc(pl.risks||'')}</p><div class="space-y-1">${pl.steps.map((s,i)=>`<button type="button" data-tog-plan="${pl.id}:${i}" class="block w-full text-left text-xs ${s.done?'line-through text-[#7d8aa8]':'text-[#e8eefc]'}">${s.done?'☑':'☐'} ${esc(s.text)}</button>`).join('')}</div></div>`}).join('')||'<p class="text-xs text-[#7d8aa8]">Nessun piano.</p>'}
 
-/* ===== SCUOLA SNELLITA (VOTI, PREVISIONE, PLANNER CALCIO, QUIZ VOCALE & SM-2 TELEGRAM) ===== */
+/* ===== SCUOLA: VOTI, PREVISIONE, PLANNER CALCIO, QUIZ VOCALE & SM-2 ===== */
 function getLowGradeSubjects(){const thr=Number(S.targetGrade)||7.0,byS={};S.grades.forEach(g=>{const k=g.subj.trim();(byS[k]=byS[k]||[]).push(+g.val)});return Object.entries(byS).map(([subj,arr])=>({subj,avg:arr.reduce((a,b)=>a+b,0)/arr.length,count:arr.length})).filter(x=>x.avg<thr).sort((a,b)=>a.avg-b.avg)}
 function pomBeep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=0.15;o.start();setTimeout(()=>{o.stop();c.close()},350)}catch(e){}}
 function pomRender(){$('pomDisplay').textContent=`${String(Math.floor(pom.sec/60)).padStart(2,'0')}:${String(pom.sec%60).padStart(2,'0')}`;$('pomBtn').textContent=pom.running?"⏸ Pausa":"▶ Avvia"}
@@ -2008,13 +1970,11 @@ function addQuizBubble(w,t){const d=document.createElement('div');d.className=w=
 function rateSm2Card(id,q){const c=S.flashcardsSm2.find(x=>String(x.id)===String(id));if(!c)return;if(q<3){c.reps=0;c.interval=1}else{c.interval=c.reps===0?1:c.reps===1?6:Math.round((c.interval||1)*(c.ef||2.5));c.reps=(c.reps||0)+1}c.ef=Math.max(1.3,(c.ef||2.5)+(0.1-(5-q)*(0.08+(5-q)*0.02)));c.nextReview=isoOffset(c.interval);sm2ActiveCard=null;markEntityDirty('flashcards',c);renderSm2Queue();syncSave()}
 function renderSm2Queue(){
   const tod=todayISO(),due=(S.flashcardsSm2||[]).filter(c=>!c.nextReview||c.nextReview<=tod);if($('sm2DueCount'))$('sm2DueCount').textContent=`${due.length} oggi`;
-  const area=$('sm2CardArea');if(!area)return;if(!due.length){area.innerHTML='<p class="text-xs text-[#7d8aa8]">Tutto ripassato oggi! Invia foto appunti su Telegram per creare nuove card SM-2.</p>';return}
+  const area=$('sm2CardArea');if(!area)return;if(!due.length){area.innerHTML='<p class="text-xs text-[#7d8aa8]">Tutto ripassato oggi! Invia foto appunti su Telegram con /flashcard per creare nuove card SM-2.</p>';return}
   const c=due[0];sm2ActiveCard=sm2ActiveCard&&String(sm2ActiveCard.id)===String(c.id)?sm2ActiveCard:{...c,showA:false};
   area.innerHTML=`<div class="rb space-y-2"><div class="text-[10px] text-[#ffb454]">${esc(c.subj||'Studio')} · Rep ${c.reps||0}</div><div class="text-xs text-white font-medium">${esc(c.q)}</div>${sm2ActiveCard.showA?`<div class="text-xs text-[#8fe3ff] pt-2 border-t border-white/10">${esc(c.a)}</div><div class="grid grid-cols-4 gap-1.5 pt-1 text-[11px]"><button type="button" data-sm2-rate="${c.id}:1" class="py-1.5 rounded-xl bg-[#ff7a6b]/20 text-[#ff7a6b]">Ripeti</button><button type="button" data-sm2-rate="${c.id}:3" class="py-1.5 rounded-xl bg-[#ffb454]/20 text-[#ffb454]">Difficile</button><button type="button" data-sm2-rate="${c.id}:4" class="py-1.5 rounded-xl bg-[#8fe3ff]/20 text-[#8fe3ff]">Bene</button><button type="button" data-sm2-rate="${c.id}:5" class="py-1.5 rounded-xl bg-[#8fe3ff] text-[#050810] font-semibold">Facile</button></div>`:`<button type="button" data-act="sm2ShowAnswer" class="w-full py-2 rounded-xl bg-white/10 text-xs text-[#8fe3ff]">Mostra risposta</button>`}</div>`;
 }
-/* ===== HTML PART 9/10 END ===== -->
 
-<!-- ===== HTML PART 10/10 START ===== -->
 /* ===== AI CONTROL CENTER (MULTI-KEY VAULT, TEST API & MODEL ROUTING) ===== */
 async function refreshAiCenter(){if(!S.driveUrl||!S.token)return;try{const r=await driveRequest("ai_keys_list",{});if(r.ok){if(Array.isArray(r.keys))S.aiKeys=r.keys;if(r.secretsStatus)S.secretsStatus=r.secretsStatus;renderAiKeysList();updateStatus()}}catch(e){}}
 function renderAiKeysList(){
@@ -2070,7 +2030,7 @@ async function docSubmit(e){
   const kind=$('docKind').value,title=$('docTitle').value.trim(),prompt=$('docPrompt').value.trim(),btn=$('docSubmitBtn'),out=$('docOut');
   btn.disabled=true;btn.textContent="Creazione...";out.classList.remove('hidden');out.textContent="Elaborazione...";
   try{
-    if(kind==='notion'){const nr=await driveRequest("notion_sync",{title,content:prompt});out.innerHTML=nr.ok?"✓ Salvato su Notion!":("Errore Notion: "+nr.error)}
+    if(kind==='notion'){const nr=await driveRequest("notion_sync",{title,content:prompt});out.innerHTML=nr.ok?formatRich(`✓ Salvato su Notion!${nr.url?'\n🔗 '+nr.url:''}`):("Errore Notion: "+nr.error)}
     else{const dr=await driveRequest("create_doc",{kind,title,prompt,email:S.gmailAddr||S.authEmail},60000);out.innerHTML=dr.ok?formatRich(`✓ **${dr.mode}**\n${dr.note}\n🔗 ${dr.url||''}${dr.pdfUrl?'\n📑 '+dr.pdfUrl:''}`):("Errore: "+dr.error)}
   }catch(err){out.textContent=err.message}finally{btn.disabled=false;btn.textContent="Crea & Condividi"}
 }
@@ -2121,7 +2081,7 @@ function delCourt(id){markDeleted('ct',id);S.courtTrials=S.courtTrials.filter(c=
 function renderCourtArchive(){$('courtArchive').innerHTML=S.courtTrials.slice(0,8).map(c=>`<div class="rb space-y-1.5"><div class="flex justify-between items-center gap-2"><b class="text-[#ffb454] truncate">[${esc(c.verdict)}] ${esc(c.topic)}</b><div class="flex gap-1.5 shrink-0"><button type="button" data-ct-rerun="${c.id}" class="px-2 py-0.5 rounded-full bg-[#8fe3ff]/15 text-[#8fe3ff] text-[10px]">Rifai</button><button type="button" data-ct-del="${c.id}" class="text-[#7d8aa8]">✕</button></div></div><p class="text-[#7d8aa8]">${esc(c.judgeNotes||'')}</p>${(c.conditions||[]).map((cd,i)=>`<button type="button" data-ct-cond="${c.id}:${i}" class="block w-full text-left text-[11px] ${cd.done?'line-through text-[#8fe3ff]':'text-[#e8eefc]'}">${cd.done?'☑':'☐'} ${esc(cd.text)}</button>`).join('')}</div>`).join('')}
 
 async function runAgentReach(){const q=$('arQ').value.trim();if(!q||!S.driveUrl)return;const out=$('arOut');out.classList.remove('hidden');out.textContent="Lettura fonte...";try{const r=await driveRequest("agent_reach",{query:q,type:$('arType').value});out.innerHTML=formatRich(r.results||"Nessun risultato.")}catch(e){out.textContent=e.message}}
-async function auditJarvisSecurity(){const out=$('strixOut');out.classList.remove('hidden');out.innerHTML=formatRich(`**Strix Security Audit:**\n• PIN PBKDF2-SHA256 (1000 round) + Token HMAC revocabile (JTI)\n• Chiavi AI solo su server PropertiesService\n• IndexedDB AES-GCM locale\n• Pass 2 Read-Only anti-injection\n• Webhook Telegram con secret_token`)}
+async function auditJarvisSecurity(){const out=$('strixOut');out.classList.remove('hidden');out.innerHTML=formatRich(`**Strix Security Audit:**\n• PIN PBKDF2-SHA256 + Token HMAC revocabile (JTI + revoca globale)\n• Chiavi AI solo su server PropertiesService (AI_VAULT_JSON)\n• IndexedDB AES-GCM locale\n• Pass 2 Read-Only anti-injection\n• Webhook Telegram con secret_token`)}
 async function auditCustomCode(){const t=$('strixIn').value.trim();if(!t||!canUseAi())return;const out=$('strixOut');out.classList.remove('hidden');out.textContent="Audit difensivo...";try{out.innerHTML=formatRich(await callGemini("Strix Security Auditor difensivo: trova vulnerabilità e fix.",[{role:"user",parts:[{text:t}]}],false,900,null,true))}catch(e){out.textContent=e.message}}
 
 function renderLearningPanel(){const l=S.learning||{rules:[],positive:0,negative:0};if($('learnStats'))$('learnStats').textContent=`👍 ${l.positive||0} · 👎 ${l.negative||0}`;if($('learnBadge'))$('learnBadge').textContent=`${(l.rules||[]).length} regole`;const el=$('learnRulesList');if(el)el.innerHTML=(l.rules||[]).map(r=>`<div class="rb flex justify-between gap-2"><span>${esc(r.source||'')} ${esc(r.rule)}</span><button type="button" data-del-rule="${r.id}" class="text-[#7d8aa8]">✕</button></div>`).join('')||'<p class="text-[#7d8aa8]">Usa 👍/👎 in chat.</p>'}
@@ -2142,11 +2102,11 @@ async function autoCompressMemorySilently(){try{const c=await callGemini("Compri
 function savePlaybook(){S.memory=$('memory').value;S.playbook=$('playbook').value||DEFAULT_PLAYBOOK;S.memSections={finance:$('memFinance').value,school:$('memSchool').value,trading:$('memTrading').value,tastes:$('memTastes').value};syncSave();speak("Memoria salvata.",true)}
 function resetPlaybook(){S.playbook=DEFAULT_PLAYBOOK;$('playbook').value=DEFAULT_PLAYBOOK;syncSave()}
 
-/* ===== UTILS, SETTINGS, SHORTCUTS & INIT ===== */
+/* ===== UTILS, SETTINGS, SHORTCUTS & INIT BLINDATO ===== */
 function canUseAi(){return Boolean(S.driveUrl&&S.token)}
 function canUseVision(){return canUseAi()}
 function setDriveBadge(st){const b=$('driveBadge');if(!b)return;b.textContent=st==='saving'?"Sync...":st==='ok'?"Sync OK":st==='err'?"Errore":"Locale";b.className="px-2 py-0.5 rounded-full text-[10px] mono "+(st==='ok'?"bg-[#8fe3ff]/18 text-[#8fe3ff]":st==='err'?"bg-[#ffb454]/20 text-[#ffb454]":"bg-white/8 text-[#7d8aa8]")}
-function updateStatus(){const st=S.secretsStatus||{},any=st.gem1||st.gem2||st.groq||st.grok||st.cerebras||st.custom||(S.aiKeys||[]).some(k=>k.active);if($('keyBanner'))$('keyBanner').classList.toggle('hidden',Boolean(any||!S.token));if($('aiKeysStatus'))$('aiKeysStatus').textContent=`Gem1:${st.gem1?'✓':'✕'} Gem2:${st.gem2?'✓':'✕'} Grok:${st.grok?'✓':'✕'} Groq:${st.groq?'✓':'✕'} TG:${st.tgToken&&st.tgChatId?'✓':'✕'} Notion:${st.notion?'✓':'✕'}`;if($('activeAiPill'))$('activeAiPill').textContent=`${S.aiCfg.preferred||'gemini'} · ${S.model.replace('gemini-','')}`}
+function updateStatus(){const st=S.secretsStatus||{},any=st.gem1||st.gem2||st.groq||st.grok||st.cerebras||st.openrouter||st.custom||(S.aiKeys||[]).some(k=>k.active);if($('keyBanner'))$('keyBanner').classList.toggle('hidden',Boolean(any||!S.token));if($('aiKeysStatus'))$('aiKeysStatus').textContent=`Gem1:${st.gem1?'✓':'✕'} Gem2:${st.gem2?'✓':'✕'} Grok:${st.grok?'✓':'✕'} Groq:${st.groq?'✓':'✕'} TG:${st.tgToken&&st.tgChatId?'✓':'✕'} Notion:${st.notion?'✓':'✕'}`;if($('activeAiPill'))$('activeAiPill').textContent=`${S.aiCfg.preferred||'gemini'} · ${S.model.replace('gemini-','')}`}
 function syncInputs(){$('driveUrl').value=S.driveUrl;$('gmailAddr').value=S.gmailAddr;$('targetGradeInp').value=S.targetGrade;$('tgVal').value=S.targetGrade;$('lotBal').value=S.tradingCfg.bal;$('lotRisk').value=S.tradingCfg.risk;$('rkMaxLoss').value=S.riskCfg.maxDailyLossR;$('rkMaxTrades').value=S.riskCfg.maxDailyTrades;$('rkKillStreak').value=S.riskCfg.killStreak;$('aiPrefHub').value=S.aiCfg.preferred||'gemini';$('modelSelectHub').value=normModel(S.model);if($('rtReason'))$('rtReason').value=S.aiCfg.routing?.reason||'auto';if($('rtFast'))$('rtFast').value=S.aiCfg.routing?.fast||'auto';$('voiceRate').value=S.voiceCfg.rate;$('voiceRateVal').textContent=Number(S.voiceCfg.rate).toFixed(2);$('voicePitch').value=S.voiceCfg.pitch;$('voicePitchVal').textContent=Number(S.voiceCfg.pitch).toFixed(2);$('memFinance').value=S.memSections.finance;$('memSchool').value=S.memSections.school;$('memTrading').value=S.memSections.trading;$('memTastes').value=S.memSections.tastes;$('memory').value=S.memory;$('playbook').value=S.playbook;$('docEmailLbl').textContent=S.gmailAddr||S.authEmail||'non impostata';$('gmAutoBtn').textContent=S.gmailAuto?"ATTIVO":"SPENTO";$('privBtn').textContent=S.aiCfg.strictPrivacy?"BLOCCATO":"LIBERO";$('demoBtn').textContent=S.demoAccount?"DEMO":"REALE";$('nightBtn').textContent=S.nightChartMonitor?"ON":"OFF";$('nCallBtn').textContent=S.nightVoiceCall?"ON":"OFF";$('ttsBtn').textContent=S.tts?"ATTIVO":"SPENTO";populateVoices()}
 function renderAll(){renderDash();renderAgenda();renderWeeklyAgenda();renderPlans();renderGoals();renderHabitsLists();renderJournal();renderMoney();renderGrades();renderSm2Queue();renderStrategies();renderDemoAccounts();renderPriceAlerts();renderTradingVideos();renderPendingEmails();renderTemplates();renderSkills();renderLessons();renderCourtArchive();renderLearningPanel();renderFactsList();renderOcrArchive();renderAiKeysList();renderRiskStatus();renderChecklist();renderChartsHistory();Brain.refresh();updateEconCountdown()}
 function renderChatHistory(){$('chat').innerHTML='';msgStore.length=0;(S.history||[]).forEach(h=>{if(h?.parts?.[0]?.text)addMsg(h.role==='model'?'jarvis':'user',h.parts[0].text,"","",null,null,false,"","",h.usedSources||[])})}
@@ -2215,19 +2175,26 @@ regAct({
 });
 
 function init(){
-  S.deviceId=getDeviceId();S.driveUrl=store.get('jarvis_drive_url_v1')||DEFAULT_DRIVE_URL;S.tts=store.get('jarvis_tts_v1')!=='0';S.syncCursor=store.get('jarvis_sync_cursor_v1')||"";
-  setupDelegation();bindChatDelegation();populateAssetSelect();ensureDefaultDemoAccounts();
+  S.deviceId=getDeviceId();
+  const savedUrl=store.get('jarvis_drive_url_v1')||"";
+  S.driveUrl=/^https:\/\/script\.google\.com\//.test(savedUrl)?savedUrl:DEFAULT_DRIVE_URL;
+  S.tts=store.get('jarvis_tts_v1')!=='0';
+  S.syncCursor=store.get('jarvis_sync_cursor_v1')||"";
+
+  if($('lockForm'))$('lockForm').onsubmit=e=>{e.preventDefault();handleLockSubmit()};
+  setupDelegation();bindChatDelegation();
+
+  try{populateAssetSelect();ensureDefaultDemoAccounts()}catch(e){}
   if(store.get('jarvis_bio_cred_v1')&&store.get('jarvis_bio_tok_v1')&&$('bioBtn'))$('bioBtn').classList.remove('hidden');
-  $('jDate').value=todayISO();$('tDate').value=todayISO();$('gDate').value=todayISO();$('stDate').value=isoOffset(5);
+  if($('jDate'))$('jDate').value=todayISO();if($('tDate'))$('tDate').value=todayISO();if($('gDate'))$('gDate').value=todayISO();if($('stDate'))$('stDate').value=isoOffset(5);
   selectedDate=todayISO();
 
-  $('lockForm').onsubmit=e=>{e.preventDefault();handleLockSubmit()};
   $('chatForm').onsubmit=e=>{e.preventDefault();const t=$('txt').value.trim();if(!t&&!chatAttachment)return;$('txt').value='';addMsg('user',t||(chatAttachment?.name||'Allegato'));process(t||'Analizza questo allegato')};
   $('chatAttachFile').onchange=handleChatAttach;$('improveForm').onsubmit=submitImproveFeedback;$('alertForm').onsubmit=addPriceAlertForm;$('customTickerForm').onsubmit=loadCustomTicker;
   $('trSym').onchange=onAssetChange;$('trTf').onchange=()=>initTV(false);$('chartFile').onchange=analyzePhotoChart;
-  ['lotBal','lotRisk','lotEntry','lotSl','lotTp'].forEach((id,i)=>{$(id).oninput=()=>calcLots(i<2)});
+  ['lotBal','lotRisk','lotEntry','lotSl','lotTp'].forEach((id,i)=>{if($(id))$(id).oninput=()=>calcLots(i<2)});
   $('demoAccSelect').onchange=selectDemoAccount;$('demoOrderForm').onsubmit=placeDemoOrderForm;
-  ['rkMaxLoss','rkMaxTrades','rkKillStreak'].forEach(id=>{$(id).onchange=saveRiskCfg});
+  ['rkMaxLoss','rkMaxTrades','rkKillStreak'].forEach(id=>{if($(id))$(id).onchange=saveRiskCfg});
   $('histCsvFile').onchange=importHistoricalCsv;$('tradeForm').onsubmit=addTrade;$('replayTf').onchange=loadReplayCandles;
   $('receiptFile').onchange=importReceipt;$('expenseForm').onsubmit=addExpenseForm;$('budgetForm').onsubmit=saveBudget;$('savingsForm').onsubmit=saveSavingsGoal;$('whatIfSlider').oninput=renderWhatIf;
   $('taskForm').onsubmit=addTask;$('planForm').onsubmit=createPersistentPlan;$('goalForm').onsubmit=addGoal;$('habitForm').onsubmit=addHabit;$('listForm').onsubmit=addListItem;
@@ -2270,7 +2237,9 @@ function init(){
   document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop-date]'))e.preventDefault()});
   document.addEventListener('drop',e=>{const dz=e.target.closest('[data-drop-date]');if(!dz)return;e.preventDefault();const tid=e.dataTransfer?.getData('text/plain');if(tid)moveTaskToDate(tid,dz.dataset.dropDate)});
 
-  Brain.bind();ensureWeeklyFixed();syncInputs();renderAll();updateStatus();updateAdaptiveEnvironment();
+  try{Brain.bind()}catch(e){}
+  try{ensureWeeklyFixed();syncInputs();renderAll();updateStatus()}catch(e){}
+  try{updateAdaptiveEnvironment()}catch(e){}
   setInterval(()=>{const n=new Date();if($('clock'))$('clock').textContent=n.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});checkDueNotifications();if(n.getMinutes()%30===0&&n.getSeconds()===0)updateAdaptiveEnvironment()},1000);
   setInterval(()=>checkRemoteVersion(false),28000);
   window.addEventListener('pagehide',flushSaveKeepalive);
@@ -2279,4 +2248,3 @@ document.addEventListener('DOMContentLoaded',init);
 </script>
 </body>
 </html>
-<!-- ===== HTML PART 10/10 END ===== -->
