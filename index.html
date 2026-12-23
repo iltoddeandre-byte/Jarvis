@@ -2247,7 +2247,7 @@ function init(){
   document.addEventListener('dragstart',e=>{const el=e.target.closest('[data-drag-task]');if(el&&e.dataTransfer)e.dataTransfer.setData('text/plain',el.dataset.dragTask)});
   document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop-date]'))e.preventDefault()});
   document.addEventListener('drop',e=>{const dz=e.target.closest('[data-drop-date]');if(!dz)return;e.preventDefault();const tid=e.dataTransfer?.getData('text/plain');if(tid)moveTaskToDate(tid,dz.dataset.dropDate)});
-
+  document.body.append($('chatDrawerBackdrop'),$('chatDrawer'));$('chatDrawerBackdrop').style.zIndex=40;$('chatDrawer').style.zIndex=40;
   try{Brain.bind()}catch(e){}
   try{ensureWeeklyFixed();syncInputs();renderAll();updateStatus()}catch(e){}
   try{updateAdaptiveEnvironment()}catch(e){}
